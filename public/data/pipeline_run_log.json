@@ -1,10 +1,10 @@
 {
- "started_at": "2026-11-28T20:56:07+00:00",
+ "started_at": "2026-11-29T08:48:36+00:00",
  "steps": [
   {
    "name": "fetch FRED",
    "status": "ok",
-   "seconds": 12.2
+   "seconds": 16.3
   },
   {
    "name": "fetch Frankfurter",
@@ -14,17 +14,17 @@
   {
    "name": "fetch CoinGecko",
    "status": "ok",
-   "seconds": 12.4
+   "seconds": 12.3
   },
   {
    "name": "fetch GDELT",
    "status": "ok",
-   "seconds": 0.0
+   "seconds": 0.6
   },
   {
    "name": "score",
    "status": "ok",
-   "seconds": 0.3
+   "seconds": 0.6
   },
   {
    "name": "fetch World Bank",
@@ -34,7 +34,7 @@
   {
    "name": "countries",
    "status": "ok",
-   "seconds": 0.3
+   "seconds": 0.5
   },
   {
    "name": "fetch UN Comtrade",
@@ -54,11 +54,11 @@
   {
    "name": "scenarios",
    "status": "ok",
-   "seconds": 0.8
+   "seconds": 1.8
   }
  ],
- "finished_at": "2026-11-28T20:56:33+00:00",
- "seconds": 26.8,
+ "finished_at": "2026-11-29T08:49:09+00:00",
+ "seconds": 33.0,
  "status": "ok",
  "global": 69.6,
  "weather": "Storm Watch",
