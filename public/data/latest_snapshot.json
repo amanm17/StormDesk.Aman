@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-11-29T08:49:06+00:00",
+ "generated_at": "2026-11-29T21:18:37+00:00",
  "as_of": "2026-11-27",
  "product": {
   "name": "StormDesk",
@@ -6881,16 +6881,16 @@
    "note": "Tracks one troy ounce of London gold; used because LBMA prices are no longer free.",
    "available": true,
    "date": "2026-11-29",
-   "value": 3644.556778218135,
-   "change_1d": -0.182,
-   "change_20d": -9.963,
-   "z": -1.51,
-   "P": 2.439,
-   "M": 6.551,
-   "V": 87.465,
+   "value": 3656.420793578936,
+   "change_1d": 0.142,
+   "change_20d": -9.67,
+   "z": -1.464,
+   "P": 2.71,
+   "M": 7.164,
+   "V": 88.022,
    "C": 59.259,
    "N": 44.981,
-   "level_percentile": 2.439,
+   "level_percentile": 2.71,
    "stress": 24.339,
    "stress_5d_ago": 26.96,
    "confidence": 86,
@@ -6899,7 +6899,7 @@
    "reliability": 85,
    "completeness": 49,
    "fetch": "live",
-   "display": "$3,645",
+   "display": "$3,656",
    "weather": "Cloudy",
    "values": [
     4045.4559,
@@ -7021,7 +7021,7 @@
     3571.6224,
     3558.0509,
     3651.2179,
-    3644.5568
+    3656.4208
    ],
    "value_dates": [
     "2026-08-02",
@@ -10632,16 +10632,16 @@
    "note": "",
    "available": true,
    "date": "2026-11-29",
-   "value": 58805.29971720986,
-   "change_1d": -1.781,
-   "change_20d": -21.321,
-   "z": -1.778,
-   "P": 99.458,
-   "M": 96.232,
-   "V": 69.081,
+   "value": 59857.96763289161,
+   "change_1d": -0.023,
+   "change_20d": -19.912,
+   "z": -1.655,
+   "P": 98.374,
+   "M": 95.1,
+   "V": 69.638,
    "C": 59.259,
    "N": 44.981,
-   "level_percentile": 0.542,
+   "level_percentile": 1.626,
    "stress": 84.69,
    "stress_5d_ago": 85.019,
    "confidence": 86,
@@ -10650,7 +10650,7 @@
    "reliability": 85,
    "completeness": 49,
    "fetch": "live",
-   "display": "$58,805",
+   "display": "$59,858",
    "weather": "Severe Storm",
    "values": [
     62772.5773,
@@ -10772,7 +10772,7 @@
     60374.1478,
     60510.3979,
     59871.6691,
-    58805.2997
+    59857.9676
    ],
    "value_dates": [
     "2026-08-02",
@@ -10973,16 +10973,16 @@
    "note": "",
    "available": true,
    "date": "2026-11-29",
-   "value": 1629.2254095305616,
-   "change_1d": -1.919,
-   "change_20d": -23.308,
-   "z": -1.449,
-   "P": 96.477,
-   "M": 92.627,
+   "value": 1653.4440024090404,
+   "change_1d": -0.461,
+   "change_20d": -22.168,
+   "z": -1.372,
+   "P": 96.206,
+   "M": 91.499,
    "V": 60.167,
    "C": 59.259,
    "N": 44.981,
-   "level_percentile": 3.523,
+   "level_percentile": 3.794,
    "stress": 82.187,
    "stress_5d_ago": 81.006,
    "confidence": 86,
@@ -10991,7 +10991,7 @@
    "reliability": 85,
    "completeness": 49,
    "fetch": "live",
-   "display": "$1,629",
+   "display": "$1,653",
    "weather": "Severe Storm",
    "values": [
     1843.4436,
@@ -11113,7 +11113,7 @@
     1690.5179,
     1687.9229,
     1661.109,
-    1629.2254
+    1653.444
    ],
    "value_dates": [
     "2026-08-02",
@@ -11314,7 +11314,7 @@
    "note": "Share of the day's news stories whose links mention inflation, recession, crashes, defaults, layoffs, tariffs and similar terms.",
    "available": true,
    "date": "2026-11-28",
-   "value": 1.9272125723738625,
+   "value": 1.92721,
    "change_1d": -0.335,
    "change_20d": 0.084,
    "z": 0.123,
@@ -11603,7 +11603,7 @@
    "note": "Article-weighted average tone of all events GDELT coded that day; more negative = more stress.",
    "available": true,
    "date": "2026-11-28",
-   "value": -1.819066444660691,
+   "value": -1.81907,
    "change_1d": -0.016,
    "change_20d": -0.22,
    "z": -0.645,
@@ -11892,7 +11892,7 @@
    "note": "Share of events coded as material conflict (CAMEO quad class 4): a geopolitical-risk proxy.",
    "available": true,
    "date": "2026-11-28",
-   "value": 12.740300035185362,
+   "value": 12.7403,
    "change_1d": 0.606,
    "change_20d": 0.827,
    "z": 0.923,
@@ -12256,9 +12256,9 @@
   {
    "key": "gold",
    "label": "Gold",
-   "value": 3644.556778218135,
-   "display": "$3,645",
-   "change": -0.2,
+   "value": 3656.420793578936,
+   "display": "$3,656",
+   "change": 0.1,
    "change_unit": "%",
    "direction": "up",
    "date": "2026-11-29",
@@ -12292,9 +12292,9 @@
   {
    "key": "btc",
    "label": "Bitcoin",
-   "value": 58805.29971720986,
-   "display": "$58,805",
-   "change": -1.8,
+   "value": 59857.96763289161,
+   "display": "$59,858",
+   "change": -0.0,
    "change_unit": "%",
    "direction": "down",
    "date": "2026-11-29",
@@ -12304,9 +12304,9 @@
   {
    "key": "eth",
    "label": "Ether",
-   "value": 1629.2254095305616,
-   "display": "$1,629",
-   "change": -1.9,
+   "value": 1653.4440024090404,
+   "display": "$1,653",
+   "change": -0.5,
    "change_unit": "%",
    "direction": "down",
    "date": "2026-11-29",
@@ -12361,7 +12361,7 @@
    "severity": "high",
    "category": "crypto",
    "date": "2026-11-29",
-   "text": "Bitcoin: 1st pctl (3y) · stress 85",
+   "text": "Bitcoin: 2nd pctl (3y) · stress 85",
    "key": "btc"
   },
   {
@@ -18307,7 +18307,7 @@
     },
     {
      "shock": 15,
-     "global": 68.8,
+     "global": 68.6,
      "classes": {
       "bonds": 56.2,
       "credit": 87.7,
@@ -18315,13 +18315,13 @@
       "liquidity": 75.6,
       "fx": 56.4,
       "commodities": 48.6,
-      "crypto": 73.8,
+      "crypto": 71.5,
       "news": 45.0
      }
     },
     {
      "shock": 30,
-     "global": 66.5,
+     "global": 66.3,
      "classes": {
       "bonds": 56.2,
       "credit": 87.7,
@@ -18329,7 +18329,7 @@
       "liquidity": 75.6,
       "fx": 56.4,
       "commodities": 48.6,
-      "crypto": 55.7,
+      "crypto": 52.6,
       "news": 45.0
      }
     }
@@ -18337,7 +18337,7 @@
   }
  ],
  "event_risk": {
-  "generated_at": "2026-11-29T08:49:07+00:00",
+  "generated_at": "2026-11-29T21:18:38+00:00",
   "source": "Official central-bank calendars",
   "reviewed_on": "2026-11-25",
   "calendar_sources": {

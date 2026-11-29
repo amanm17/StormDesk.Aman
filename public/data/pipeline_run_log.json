@@ -1,10 +1,10 @@
 {
- "started_at": "2026-11-29T08:48:36+00:00",
+ "started_at": "2026-11-29T21:18:12+00:00",
  "steps": [
   {
    "name": "fetch FRED",
    "status": "ok",
-   "seconds": 16.3
+   "seconds": 12.3
   },
   {
    "name": "fetch Frankfurter",
@@ -19,12 +19,12 @@
   {
    "name": "fetch GDELT",
    "status": "ok",
-   "seconds": 0.6
+   "seconds": 0.0
   },
   {
    "name": "score",
    "status": "ok",
-   "seconds": 0.6
+   "seconds": 0.4
   },
   {
    "name": "fetch World Bank",
@@ -34,7 +34,7 @@
   {
    "name": "countries",
    "status": "ok",
-   "seconds": 0.5
+   "seconds": 0.4
   },
   {
    "name": "fetch UN Comtrade",
@@ -54,11 +54,11 @@
   {
    "name": "scenarios",
    "status": "ok",
-   "seconds": 1.8
+   "seconds": 1.1
   }
  ],
- "finished_at": "2026-11-29T08:49:09+00:00",
- "seconds": 33.0,
+ "finished_at": "2026-11-29T21:18:39+00:00",
+ "seconds": 27.4,
  "status": "ok",
  "global": 69.6,
  "weather": "Storm Watch",
