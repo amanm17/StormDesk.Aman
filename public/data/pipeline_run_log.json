@@ -1,10 +1,10 @@
 {
- "started_at": "2026-11-30T09:53:13+00:00",
+ "started_at": "2026-12-01T03:52:35+00:00",
  "steps": [
   {
    "name": "fetch FRED",
    "status": "ok",
-   "seconds": 10.9
+   "seconds": 15.0
   },
   {
    "name": "fetch Frankfurter",
@@ -14,12 +14,12 @@
   {
    "name": "fetch CoinGecko",
    "status": "ok",
-   "seconds": 12.3
+   "seconds": 12.4
   },
   {
    "name": "fetch GDELT",
    "status": "ok",
-   "seconds": 0.4
+   "seconds": 0.1
   },
   {
    "name": "score",
@@ -57,16 +57,16 @@
    "seconds": 1.0
   }
  ],
- "finished_at": "2026-11-30T09:53:39+00:00",
- "seconds": 26.2,
+ "finished_at": "2026-12-01T03:53:05+00:00",
+ "seconds": 30.0,
  "status": "ok",
- "global": 70.6,
+ "global": 68.2,
  "weather": "Storm Watch",
  "health": {
-  "live_count": 7,
-  "proxy_or_partial_count": 0,
+  "live_count": 6,
+  "proxy_or_partial_count": 1,
   "blocked_or_missing_count": 0,
-  "average_confidence": 90,
+  "average_confidence": 89,
   "overall_health": "Operational"
  }
 }
