@@ -1,12 +1,20 @@
-"""Country weather: structural vulnerability (World Bank) + live market and news overlays.
+"""Country weather: IMF/Fitch-style vulnerability blocks + fast market and news signals.
 
-stress = 0.50 structural + 0.20 exposure + 0.20 currency + 0.10 news   (weights re-normalised
-         when a part is unavailable)
+Fundamentals (slow): four blocks, as in the IMF Vulnerability Exercise and the rating agencies.
+  external  reserves cover, short-term debt / reserves, current account + FDI, debt service / exports,
+            external debt / GNI
+  fiscal    government debt, fiscal balance, interest / revenue
+  credit    BIS credit-to-GDP gap (Basel III buffer guide; ~44 economies)
+  macro     inflation, growth
+  Each indicator scores 50% on a logistic curve around a published critical value and 50% on its
+  rank across countries. Data older than a year counts for less (half-life two years). Blocks
+  combine as a quadratic mean, so one acute block is not averaged away. Strong institutions
+  (World Bank government effectiveness) and reserve-currency issuers score lower.
 
-structural  World Bank: trade openness, inflation, growth, current account, external debt, reserves
-exposure    the global asset-class scores this country is most exposed to (oil import, USD debt, ...)
-currency    stress score of the country's own currency vs USD (Frankfurter), else its region's average
-news        GDELT: the country's last-7-day news tone and conflict share vs its own recent history
+Fast: own-currency stress (CISS-style ranks of the FX rate vs USD), market exposure channels,
+GDELT country news.
+
+stress = 0.55 fundamentals + 0.30 fast + 0.15 (fundamentals × fast / 100)
 """
 from __future__ import annotations
 
@@ -17,7 +25,9 @@ import pandas as pd
 
 from .common import PUBLIC_DATA, clamp, read_json, weather_label
 from .registry import Indicator
-from .scoring import combine, components
+from datetime import date
+
+from .scoring import indicator_stress
 
 EURO = {"AUT", "BEL", "HRV", "CYP", "EST", "FIN", "FRA", "DEU", "GRC", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT",
         "NLD", "PRT", "SVK", "SVN", "ESP", "MCO", "SMR", "VAT", "AND", "MNE", "XKX"}
@@ -41,42 +51,89 @@ FOOD_IMPORT = {"EGY", "LBN", "JOR", "YEM", "SOM", "ETH", "KEN", "BGD", "PAK", "N
 CRYPTO = {"SLV", "NGA", "KEN", "TUR", "ARG", "VEN", "UKR", "PHL", "VNM", "IND"}
 
 FX_IND = Indicator("fx_country", "Currency vs USD", "frankfurter", "", None, "up", "pct", "rate")
+EXCLUDE_CCY_SELF = {"USA"}
 
 
-def _scale(v, low, high, invert=False, neutral=50.0):
-    if v is None:
-        return None
+# label: (block, critical value, logistic scale, higher_is_worse, display)
+VULN = {
+    "reserves_months": ("external", 3.0, 1.5, False, "Reserves {:.1f} months of imports"),
+    "st_debt_reserves": ("external", 100.0, 40.0, True, "Short-term debt {:.0f}% of reserves"),
+    "ca_fdi": ("external", -4.0, 3.0, False, "Current account + FDI {:+.1f}% of GDP"),
+    "debt_service_exports": ("external", 25.0, 10.0, True, "Debt service {:.0f}% of exports"),
+    "external_debt_gni": ("external", 60.0, 25.0, True, "External debt {:.0f}% of GNI"),
+    "gov_debt_gdp": ("fiscal", 70.0, 25.0, True, "Government debt {:.0f}% of GDP"),
+    "fiscal_balance_gdp": ("fiscal", -5.0, 2.5, False, "Fiscal balance {:+.1f}% of GDP"),
+    "interest_revenue": ("fiscal", 15.0, 6.0, True, "Interest {:.0f}% of revenue"),
+    "credit_gap": ("credit", 10.0, 5.0, True, "Credit-to-GDP gap {:+.1f}pp"),
+    "inflation": ("macro", 10.0, 5.0, True, "Inflation {:.1f}%"),
+    "gdp_growth": ("macro", 0.0, 2.0, False, "GDP growth {:.1f}%"),
+}
+RESERVE_CCY = {"USA", "JPN", "GBR", "CHE"} | EURO
+
+
+def _val(wb: dict, k: str):
+    v = (wb.get(k) or {}).get("value")
     try:
-        v = float(v)
+        return None if v is None else float(v)
     except (TypeError, ValueError):
         return None
-    x = (v - low) / (high - low) * 100
-    return clamp(100 - x if invert else x)
 
 
-def structural(wb: dict) -> tuple[float | None, list[str], int]:
-    get = lambda k: (wb.get(k) or {}).get("value")  # noqa: E731
-    parts = {
-        "trade": (_scale(get("trade_gdp"), 20, 140), 0.13),
-        "inflation": (_scale(get("inflation"), 0, 20), 0.22),
-        "growth": (_scale(get("gdp_growth"), -5, 8, invert=True), 0.18),
-        "current": (_scale(-get("current_account") if get("current_account") is not None else None, -10, 15), 0.20),
-        "debt": (_scale(get("external_debt_gni"), 10, 120), 0.13),
-        "reserves": (_scale(get("reserves_months"), 1, 12, invert=True), 0.14),
-    }
-    have = {k: v for k, v in parts.items() if v[0] is not None}
-    drivers = []
-    labels = {"trade_gdp": "Trade openness {:.0f}% of GDP", "inflation": "Inflation {:.1f}%",
-              "gdp_growth": "GDP growth {:.1f}%", "current_account": "Current account {:+.1f}% of GDP",
-              "external_debt_gni": "External debt {:.0f}% of GNI", "reserves_months": "Reserves {:.1f} months of imports"}
-    for k, fmt in labels.items():
-        if get(k) is not None:
+def _age_weight(year) -> float:
+    try:
+        y = int(str(year)[:4])
+    except (TypeError, ValueError):
+        return 0.5
+    age = max(0, date.today().year - y - 1)
+    return 0.5 ** (age / 2.0)
+
+
+def _derived(wb: dict) -> dict:
+    wb = dict(wb)
+    ca, fdi = _val(wb, "current_account"), _val(wb, "fdi_gdp")
+    if ca is not None:
+        wb["ca_fdi"] = {"value": ca + (fdi or 0.0), "year": (wb.get("current_account") or {}).get("year")}
+    return wb
+
+
+def vulnerability(all_wb: dict[str, dict]) -> dict[str, dict]:
+    """Fundamentals score per country, with block scores and the drivers behind them."""
+    data = {iso: _derived(v) for iso, v in all_wb.items()}
+    ranks = {}
+    for k, (_, _, _, worse, _) in VULN.items():
+        vals = pd.Series({iso: _val(v, k) for iso, v in data.items()}).dropna()
+        if len(vals) >= 10:
+            r = vals.rank(pct=True) * 100
+            ranks[k] = r if worse else 100 - r
+    out = {}
+    for iso, wb in data.items():
+        blocks: dict[str, list[tuple[float, float]]] = {}
+        drivers = []
+        for k, (block, crit, scale, worse, fmt) in VULN.items():
+            v = _val(wb, k)
+            if v is None:
+                continue
+            x = (v - crit) / scale if worse else (crit - v) / scale
+            logistic = 100 / (1 + math.exp(-x))
+            rank = ranks.get(k, pd.Series(dtype=float)).get(iso)
+            score = logistic if rank is None or pd.isna(rank) else 0.5 * logistic + 0.5 * float(rank)
+            blocks.setdefault(block, []).append((score, _age_weight((wb.get(k) or {}).get("year"))))
             yr = (wb.get(k) or {}).get("year")
-            drivers.append(fmt.format(float(get(k))) + (f" ({yr})" if yr else ""))
-    if not have:
-        return None, ["No World Bank data"], 0
-    tw = sum(w for _, w in have.values())
-    return sum(s * w for s, w in have.values()) / tw, drivers, len(have)
+            drivers.append((score, fmt.format(v) + (f" ({yr})" if yr else "")))
+        bscores = {b: sum(s * w for s, w in xs) / sum(w for _, w in xs) for b, xs in blocks.items() if sum(w for _, w in xs) > 0}
+        if not bscores:
+            continue
+        fund = math.sqrt(sum(v ** 2 for v in bscores.values()) / len(bscores))
+        adj = 0.0
+        ge = _val(wb, "governance")
+        if ge is not None:
+            adj -= clamp(ge * 5, -10, 10)
+        if iso in RESERVE_CCY:
+            adj -= 10
+        out[iso] = {"score": clamp(fund + adj), "blocks": {b: round(v, 1) for b, v in bscores.items()},
+                    "n": sum(len(x) for x in blocks.values()), "governance": ge,
+                    "drivers": [t for _, t in sorted(drivers, key=lambda d: -d[0])]}
+    return out
 
 
 def currency_stress(fx_all: dict[str, pd.Series]) -> dict[str, float]:
@@ -84,10 +141,9 @@ def currency_stress(fx_all: dict[str, pd.Series]) -> dict[str, float]:
     for ccy, s in fx_all.items():
         if s is None or s.dropna().shape[0] < 200:
             continue
-        c = components(s, FX_IND)
-        v = combine({"P": c["P"], "M": c["M"], "V": c["V"]}).iloc[-1]
-        if not math.isnan(v):
-            out[ccy] = float(v)
+        v = indicator_stress(s, FX_IND).dropna()
+        if not v.empty:
+            out[ccy] = float(v.iloc[-1])
     return out
 
 
@@ -142,6 +198,7 @@ def build(wb_values: dict, cls_latest: dict, fx_all: dict, gdelt_countries: pd.D
     coords = read_json(PUBLIC_DATA / "country_coordinates.json", {}).get("countries", [])
     fx_scores = currency_stress(fx_all)
     news = news_stress(gdelt_countries)
+    vuln = vulnerability(wb_values)
     region_fx: dict[str, list[float]] = {}
     for c in coords:
         ccy = CCY.get(c["iso3"])
@@ -149,58 +206,64 @@ def build(wb_values: dict, cls_latest: dict, fx_all: dict, gdelt_countries: pd.D
             region_fx.setdefault(c.get("subregion") or c.get("region"), []).append(fx_scores[ccy])
 
     out = []
+    g_now = cls_latest.get("global", 50.0)
     for c in coords:
         iso = c["iso3"]
         wb = wb_values.get(iso, {})
-        s_struct, s_drivers, n_wb = structural(wb)
-        if n_wb < 3:  # too little World Bank data to call it structural evidence
-            s_struct = None
+        v = vuln.get(iso)
+        s_fund = v["score"] if v and v["n"] >= 4 else None
         s_exp, exp_why = exposure(iso, cls_latest)
         ccy = CCY.get(iso)
         if ccy in fx_scores:
             s_fx, fx_note = fx_scores[ccy], f"{ccy}"
         elif region_fx.get(c.get("subregion") or c.get("region")):
             s_fx, fx_note = float(np.mean(region_fx[c.get("subregion") or c.get("region")])), "regional avg"
-        elif iso == "USA":
+        elif iso in EXCLUDE_CCY_SELF:
             s_fx, fx_note = None, None
         else:
             s_fx, fx_note = cls_latest.get("fx"), "global FX"
         s_news = news.get(iso, {}).get("score")
-        parts = {"structural": (s_struct, 0.50), "exposure": (s_exp, 0.20), "currency": (s_fx, 0.20), "news": (s_news, 0.10)}
-        have = {k: v for k, v in parts.items() if v[0] is not None}
-        tw = sum(w for _, w in have.values())
-        stress = sum(s * w for s, w in have.values()) / tw if tw else 50.0
-        conf = round(0.6 * (30 + 65 * n_wb / 6) + 0.4 * (100 * (len(have) - 1) / 3))
-        thin = s_struct is None
+        fast_parts = {"currency": (s_fx, 0.45), "exposure": (s_exp, 0.35), "news": (s_news, 0.20)}
+        fh = {k: x for k, x in fast_parts.items() if x[0] is not None}
+        fast = sum(a * w for a, w in fh.values()) / sum(w for _, w in fh.values()) if fh else g_now
+        thin = s_fund is None
         if thin:
-            # Without structural data the score is mostly global backdrop: pull it toward the
+            # Without fundamentals the score is mostly the global backdrop: pull it toward the
             # global reading and flag it, rather than ranking a data gap as a storm.
-            stress = 0.5 * stress + 0.5 * cls_latest.get("global", 50.0)
+            stress = 0.5 * fast + 0.5 * g_now
+        else:
+            stress = 0.55 * s_fund + 0.30 * fast + 0.15 * s_fund * fast / 100
+        n = v["n"] if v else 0
+        conf = round(0.6 * (30 + 65 * min(n, 9) / 9) + 0.4 * (100 * len(fh) / 3))
+        if thin:
             conf = min(conf, 45)
         drivers = []
+        if v:
+            drivers += v["drivers"][:4]
         if s_fx is not None:
             drivers.append(f"Currency {s_fx:.0f} ({fx_note})")
         drivers.append(f"Exposure {s_exp:.0f} ({', '.join(exp_why)})")
         if s_news is not None:
             nn = news[iso]
             drivers.append(f"News {s_news:.0f} (7d tone {nn['tone_7d']}, conflict {nn['conflict_7d']}%)")
-        drivers += s_drivers
         out.append({
             **{k: c.get(k) for k in ("iso2", "iso3", "name", "capital", "lat", "lng", "region", "subregion", "population", "flag")},
-            "stress": round(stress, 1), "weather": weather_label(stress), "confidence": conf,
+            "stress": round(clamp(stress), 1), "weather": weather_label(stress), "confidence": conf,
             "confidence_label": "High" if conf >= 75 else "Medium" if conf >= 55 else "Low",
-            "components": {k: (round(v[0], 1) if v[0] is not None else None) for k, v in parts.items()},
+            "components": {"fundamentals": round(s_fund, 1) if s_fund is not None else None, "fast": round(fast, 1),
+                           "currency": round(s_fx, 1) if s_fx is not None else None, "exposure": round(s_exp, 1),
+                           "news": s_news, **({f"block_{b}": x for b, x in v["blocks"].items()} if v else {})},
             "data_quality": "thin" if thin else "ok",
             "currency": ccy, "news": news.get(iso), "drivers": drivers[:9],
-            "source": "World Bank + Frankfurter + GDELT + StormDesk asset scores",
-            "status": "structural + market + news",
+            "source": "IMF WEO + World Bank + BIS + Frankfurter + GDELT",
+            "status": "fundamentals + market + news",
             "indicators": wb,
         })
     return {
         "generated_at": generated_at,
-        "source": "World Bank Indicators, Frankfurter (ECB), GDELT 1.0 events, StormDesk asset-class scores",
+        "source": "IMF WEO (DataMapper), World Bank WDI/IDS/WGI, BIS credit gap, Frankfurter (ECB), GDELT 1.0",
         "count": len(out),
-        "note": "50% structural · 20% exposure · 20% currency · 10% news",
-        "weights": {"structural": 0.5, "exposure": 0.2, "currency": 0.2, "news": 0.1},
+        "note": "0.55 fundamentals + 0.30 fast signals + 0.15 interaction",
+        "weights": {"fundamentals": 0.55, "fast": 0.30, "interaction": 0.15},
         "countries": out,
     }

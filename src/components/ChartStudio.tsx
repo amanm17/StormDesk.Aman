@@ -15,7 +15,7 @@ type ChartMode = 'global' | 'classes' | 'indicator' | 'long' | 'correlation';
 type Win = '3M' | '6M' | '1Y';
 const WIN_DAYS: Record<Win, number> = { '3M': 65, '6M': 130, '1Y': 260 };
 const CLASS_COLOURS = ['#38bdf8', '#f472b6', '#facc15', '#a78bfa', '#34d399', '#fb923c', '#f87171', '#94a3b8'];
-const EPISODES: [string, string][] = [['2015-08-28', 'China devaluation'], ['2016-02-12', 'Oil low'], ['2018-12-28', 'Q4 2018 sell-off'], ['2020-03-20', 'COVID crash'], ['2022-10-14', 'Rate shock'], ['2023-03-17', 'US bank stress'], ['2024-08-09', 'Yen carry unwind'], ['2025-04-11', 'Tariff shock']];
+const EPISODES: [string, string][] = [['2001-09-21', '9/11'], ['2002-10-11', 'Dot-com low'], ['2008-10-10', 'Lehman'], ['2011-08-12', 'Euro crisis'], ['2015-08-28', 'China devaluation'], ['2016-02-12', 'Oil low'], ['2020-03-20', 'Covid crash'], ['2022-10-14', 'Rate shock'], ['2023-03-17', 'US bank stress'], ['2024-08-09', 'Yen carry unwind'], ['2025-04-11', 'Tariff shock']];
 
 
 export default function ChartStudio({ mode, theme, snapshot, initialIndicator }: { mode: Mode; theme: Theme; snapshot: Snapshot | null; initialIndicator?: string | null }) {
@@ -126,8 +126,9 @@ export default function ChartStudio({ mode, theme, snapshot, initialIndicator }:
       const L = snapshot.long_history;
       option = {
         ...base,
+        legend: { top: 4, textStyle: { color: text } },
         xAxis: { ...base.xAxis, data: L.dates },
-        yAxis: { ...base.yAxis, min: 0, max: 100 },
+        yAxis: [{ ...base.yAxis, min: 0, max: 100 }, { type: 'value', scale: true, splitLine: { show: false }, axisLabel: { color: text }, name: 'STLFSI4', nameTextStyle: { color: text } }],
         dataZoom: [{ type: 'inside' }, { type: 'slider', height: 16, bottom: 6, textStyle: { color: text } }],
         grid: { ...base.grid, bottom: 52 },
         series: [{
@@ -140,7 +141,10 @@ export default function ChartStudio({ mode, theme, snapshot, initialIndicator }:
               return i >= 0 ? { name, coord: [L.dates[i], L.global[i]], value: Math.round(L.global[i]) } : null;
             }).filter(Boolean),
           },
-        }],
+        }, ...(L.stlfsi ? [{
+          name: 'St. Louis Fed STLFSI4 (benchmark)', type: 'line', yAxisIndex: 1, data: L.stlfsi, showSymbol: false, connectNulls: true,
+          lineStyle: { width: 1.2, type: 'dashed', color: '#94a3b8' }, itemStyle: { color: '#94a3b8' },
+        }] : [])],
       };
     } else {
       const dates = ind?.value_dates ?? [];
@@ -205,10 +209,10 @@ export default function ChartStudio({ mode, theme, snapshot, initialIndicator }:
       <div ref={el} className="chart-canvas" style={{ height: mode === 'dense' ? 340 : 280 }} />
       {chartMode === 'global' && snapshot?.forecast?.backtest && (
         <p className="muted-note small">
-          1w forecast error {snapshot.forecast.backtest.mae_model} pts vs {snapshot.forecast.backtest.mae_no_change} for no change · {snapshot.forecast.backtest.days}d out of sample
+          1w error {snapshot.forecast.backtest.mae_model} pts vs {snapshot.forecast.backtest.mae_no_change} for no change · 80% band held {snapshot.forecast.backtest.coverage_80 ?? '–'}% · {snapshot.forecast.backtest.days} forecasts since {snapshot.forecast.backtest.since?.slice(0, 4) ?? ''}
         </p>
       )}
-      {chartMode === 'long' && <p className="muted-note small">Markers: known stress episodes</p>}
+      {chartMode === 'long' && <p className="muted-note small">Markers: known stress episodes · dashed: STLFSI4, a published index used only to check StormDesk</p>}
       {chartMode === 'indicator' && ind && <p className="muted-note small">{ind.source?.toUpperCase()} {ind.source_id} · {ind.direction === 'up' ? 'higher = stress' : ind.direction === 'down' ? 'lower = stress' : 'moves either way = stress'}{ind.note ? ` · ${ind.note}` : ''}</p>}
       <div className="chart-exports">
         <button onClick={exportPng}><FileImage size={14} /> PNG</button>

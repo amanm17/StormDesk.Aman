@@ -1,14 +1,19 @@
-"""Trade weather corridors, weighted by real UN Comtrade values.
+"""Trade weather corridors: exposure × hazard, weighted by real UN Comtrade values.
 
-stress = 0.30 origin country + 0.30 destination country + 0.25 channel + 0.15 dependency
+stress = 0.40 endpoint + 0.60 sqrt(exposure × hazard)
 
-channel     the asset-class stress the corridor is most exposed to (energy -> commodities, ...)
-dependency  this corridor's share of the importer's total goods imports (Comtrade), scaled so a
-            12.5% share or more scores 100
+endpoint  mean of origin and destination country scores
+exposure  the corridor's share of the importer's total goods imports (Comtrade), log-scaled so a
+          25% share scores 100. A corridor nobody depends on cannot score high.
+hazard    0.6 channel (the asset-class stress the goods are exposed to: energy -> commodities ...)
+          + 0.4 bilateral politics (GDELT: 30-day article-weighted Goldstein score of the country
+          pair against its own 180-day baseline, plus sanction/coercion events)
 """
 from __future__ import annotations
 
 import math
+
+import pandas as pd
 
 from .common import clamp, weather_label
 
@@ -55,10 +60,43 @@ def comtrade_queries() -> list[dict]:
     return [{"id": c["id"], "reporter": c["to"], "partner": c["from"], "cmd": c["hs"]} for c in CORRIDORS if c["hs"]]
 
 
-def build(countries: list[dict], cls_latest: dict, comtrade: dict, generated_at: str) -> dict:
+def bilateral(pairs: pd.DataFrame) -> dict[str, dict]:
+    """Pair hazard 0-100: worse cooperation than usual and more coercion events score higher."""
+    out = {}
+    if pairs is None or pairs.empty:
+        return out
+    p = pairs[pairs["pair"] != "none"].copy()
+    p["date"] = pd.to_datetime(p["date"])
+    last = p["date"].max()
+    for key, g in p.groupby("pair"):
+        g = g.sort_values("date")
+        recent = g[g["date"] > last - pd.Timedelta(days=30)]
+        base = g[g["date"] <= last - pd.Timedelta(days=30)]
+        if recent["events"].sum() < 20:
+            continue
+        gs = (recent["goldstein"] * recent["events"]).sum() / recent["events"].sum()
+        coerce = recent["coercion"].sum() / recent["events"].sum() * 100
+        if len(base) >= 30 and base["events"].sum() >= 60:
+            mu = (base["goldstein"] * base["events"]).sum() / base["events"].sum()
+            sd = base["goldstein"].std() or 1.0
+            z = (mu - gs) / sd
+            bc = base["coercion"].sum() / base["events"].sum() * 100
+            score = clamp(50 + 15 * z + 2.0 * (coerce - bc))
+            basis = "vs 180-day baseline"
+        else:
+            # Short history: absolute scale (Goldstein −10…+10; +3 is ordinary cooperation).
+            score = clamp(50 + 8 * (1.5 - gs) + 2.0 * coerce)
+            basis = "absolute (baseline building)"
+        out[key] = {"score": round(score, 1), "goldstein_30d": round(float(gs), 2), "coercion_pct_30d": round(float(coerce), 1),
+                    "events_30d": int(recent["events"].sum()), "basis": basis}
+    return out
+
+
+def build(countries: list[dict], cls_latest: dict, comtrade: dict, generated_at: str, pairs: pd.DataFrame | None = None) -> dict:
     by_iso = {c["iso3"]: c for c in countries}
+    bil = bilateral(pairs)
     shares = sorted(v["share_of_reporter_imports"] for v in comtrade.values() if v.get("share_of_reporter_imports") is not None)
-    neutral_dep = clamp(shares[len(shares) // 2] * 8) if shares else 30.0
+    median_share = shares[len(shares) // 2] if shares else 3.0
     rows = []
     for cor in CORRIDORS:
         o, d = by_iso.get(cor["from"]), by_iso.get(cor["to"])
@@ -68,36 +106,40 @@ def build(countries: list[dict], cls_latest: dict, comtrade: dict, generated_at:
         channel = sum(chans) / len(chans) if chans else 50.0
         ct = comtrade.get(cor["id"])
         share = ct.get("share_of_reporter_imports") if ct else None
-        dependency = clamp(share * 8) if share is not None else neutral_dep
-        stress = 0.30 * o["stress"] + 0.30 * d["stress"] + 0.25 * channel + 0.15 * dependency
-        conf = round(min(o["confidence"], d["confidence"]) * 0.6 + (90 if ct else 45) * 0.4)
-        drivers = [
-            f"Origin {o['stress']:.0f}",
-            f"Destination {d['stress']:.0f}",
-            f"Channel {channel:.0f} ({', '.join(CHANNEL[cor['commodity_class']])})",
-        ]
+        exposure = clamp(100 * math.log1p(share if share is not None else median_share) / math.log1p(25))
+        pk = "-".join(sorted((cor["from"], cor["to"])))
+        b = bil.get(pk)
+        hazard = 0.6 * channel + 0.4 * b["score"] if b else channel
+        endpoint = 0.5 * o["stress"] + 0.5 * d["stress"]
+        stress = 0.40 * endpoint + 0.60 * math.sqrt(exposure * hazard)
+        conf = round(min(o["confidence"], d["confidence"]) * 0.5 + (90 if ct else 45) * 0.3 + (90 if b else 40) * 0.2)
+        drivers = [f"Endpoints {endpoint:.0f} ({o['stress']:.0f} / {d['stress']:.0f})",
+                   f"Channel {channel:.0f} ({', '.join(CHANNEL[cor['commodity_class']])})"]
+        if b:
+            drivers.append(f"Bilateral {b['score']:.0f} (Goldstein {b['goldstein_30d']:+.1f}, coercion {b['coercion_pct_30d']:.0f}% of {b['events_30d']} events, 30d)")
         if ct:
-            drivers.append(f"${ct['value_usd'] / 1e9:,.1f}bn ({ct['year']}) · {share:.1f}% of imports")
+            drivers.append(f"${ct['value_usd'] / 1e9:,.1f}bn ({ct['year']}) · {share:.1f}% of {d['name']} imports")
         else:
-            drivers.append("No goods value; median dependency")
+            drivers.append("No goods value; median exposure")
         rows.append({
             **{k: cor[k] for k in ("id", "from", "to", "commodity", "commodity_class", "rationale")},
             "hs_codes": cor["hs"], "ok": True,
             "from_name": o["name"], "to_name": d["name"], "from_lat": o["lat"], "from_lng": o["lng"],
             "to_lat": d["lat"], "to_lng": d["lng"],
             "origin_stress": o["stress"], "destination_stress": d["stress"], "channel_stress": round(channel, 1),
-            "dependency": round(dependency, 1), "trade_value_usd": ct["value_usd"] if ct else None,
+            "bilateral": b, "exposure": round(exposure, 1), "hazard": round(hazard, 1),
+            "dependency": round(exposure, 1), "trade_value_usd": ct["value_usd"] if ct else None,
             "trade_year": ct["year"] if ct else None, "share_of_importer_imports": round(share, 2) if share is not None else None,
             "stress": round(clamp(stress), 1), "weather": weather_label(stress), "confidence": conf,
-            "drivers": drivers, "model": "0.30 origin + 0.30 destination + 0.25 channel + 0.15 dependency",
+            "drivers": drivers, "model": "0.40 endpoint + 0.60 √(exposure × hazard)",
         })
     rows.sort(key=lambda r: r["stress"], reverse=True)
     weights = [math.log10(1 + (r["trade_value_usd"] or 1e9) / 1e9) + 0.1 for r in rows]
     trade_score = sum(r["stress"] * w for r, w in zip(rows, weights)) / sum(weights) if rows else None
     return {
         "generated_at": generated_at,
-        "source": "UN Comtrade public preview API + StormDesk country and asset-class scores",
-        "note": "0.30 origin + 0.30 destination + 0.25 channel + 0.15 dependency",
+        "source": "UN Comtrade public preview, GDELT 1.0 bilateral events, StormDesk country and asset-class scores",
+        "note": "0.40 endpoint + 0.60 √(exposure × hazard)",
         "corridor_count": len(rows),
         "trade_score": round(trade_score, 1) if trade_score is not None else None,
         "corridors": rows,

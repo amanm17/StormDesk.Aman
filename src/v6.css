@@ -72,7 +72,10 @@
   border: 1px solid var(--line); border-radius: 22px;
   background: var(--panel);
 }
-.sd-headline h1 { margin: 0; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; }
+.sd-headline h1 { margin: 2px 0 0; display: flex; align-items: center; gap: 14px; line-height: 1; font-weight: 700; }
+.sd-eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sd-score { font-size: clamp(44px, 4.6vw, 64px); letter-spacing: -0.03em; }
+.sd-band { font-size: 15px; font-weight: 600; padding: 4px 10px; border: 1px solid; border-radius: 999px; letter-spacing: 0.01em; }
 .sd-headline h1 span { font-variant-numeric: tabular-nums; }
 .sd-sub { margin: 10px 0 0; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .sd-leaders { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
@@ -367,3 +370,79 @@ html[data-theme='day'], html[data-theme='day'] body { background: #cbc5ba; }
 .app-shell .sd-globe .region-readout .driver-list li, .app-shell .sd-globe .metric span, .app-shell .sd-globe .region-readout small { color: #b8c4d0 !important; opacity: 1 !important; }
 .app-shell .sd-globe .metric strong { color: #f1f5f9 !important; }
 .app-shell .sd-globe .globe-rank button span { color: #e9f2fb !important; }
+
+/* Refresh-status banner variants */
+.app-shell .stale-banner a { color: inherit; text-decoration: underline; margin-left: 6px; }
+.app-shell .stale-banner.subtle { border-color: rgba(148, 163, 184, 0.35); background: rgba(148, 163, 184, 0.08); color: inherit; opacity: 0.85; }
+.theme-day .stale-banner.bad { color: #7a2a2a; background: rgba(226, 200, 196, 0.6); border-color: rgba(164, 66, 58, 0.4); }
+
+/* Scenario Lab: co-movement toggle and episode replays */
+.app-shell .seg-toggle { display: inline-flex; gap: 2px; padding: 3px; margin: 4px 0 14px; border: 1px solid var(--line, rgba(148,163,184,.25)); border-radius: 9px; }
+.app-shell .seg-toggle button { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 7px; font-size: 12.5px; cursor: pointer; }
+.app-shell .seg-toggle button.active { background: rgba(148, 163, 184, 0.18); color: inherit; font-weight: 600; }
+.app-shell .replay-block { margin: 14px 0 18px; }
+.app-shell .replay-block h3 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.app-shell .replay-block tr { cursor: pointer; }
+.theme-day .seg-toggle button.active { background: rgba(80, 70, 55, 0.12); }
+
+/* ── Key economies: strip, watchlist editor, detail card ─────────────────── */
+.app-shell .eco-wrap { display: grid; gap: 12px; }
+.app-shell .eco-strip { padding: 12px 14px; position: relative; overflow: visible; }
+.app-shell .eco-strip-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: relative; }
+.app-shell .eco-strip-head h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.app-shell .eco-edit { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
+.app-shell .eco-edit:hover { color: inherit; }
+.app-shell .eco-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.app-shell .eco-chip { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 9px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(148, 163, 184, 0.06); color: inherit; cursor: pointer; font-size: 13px; overflow: hidden; }
+.app-shell .eco-chip b { font-variant-numeric: tabular-nums; font-size: 14px; }
+.app-shell .eco-chip i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; opacity: .85; }
+.app-shell .eco-chip:hover, .app-shell .eco-chip.active { background: rgba(148, 163, 184, 0.16); }
+.app-shell .eco-chip.active { box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.5); }
+.app-shell .eco-chip.thin { opacity: .65; }
+.app-shell .eco-flag { font-size: 16px; line-height: 1; }
+.app-shell .eco-name { white-space: nowrap; }
+.app-shell .eco-picker { position: absolute; right: 0; top: 30px; z-index: 30; width: 300px; max-height: 380px; display: flex; flex-direction: column;
+  background: var(--panel-solid, #0d1620); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,.35); padding: 10px; }
+.app-shell .eco-picker-head { display: flex; align-items: center; gap: 8px; padding: 4px 6px 8px; border-bottom: 1px solid var(--line); }
+.app-shell .eco-picker-head input { flex: 1; background: transparent; border: 0; outline: 0; color: inherit; font-size: 13px; }
+.app-shell .eco-picker-head span { font-size: 11px; color: var(--muted); }
+.app-shell .eco-picker ul { list-style: none; margin: 6px 0; padding: 0; overflow-y: auto; flex: 1; }
+.app-shell .eco-picker label { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+.app-shell .eco-picker label:hover { background: rgba(148, 163, 184, 0.1); }
+.app-shell .eco-picker label b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.app-shell .eco-picker .ghost { border: 0; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; padding: 6px; text-align: left; }
+.app-shell .eco-card { padding: 14px 16px; }
+.app-shell .eco-card header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.app-shell .eco-id { display: flex; align-items: center; gap: 10px; }
+.app-shell .eco-id .eco-flag { font-size: 28px; }
+.app-shell .eco-id strong { display: block; font-size: 17px; }
+.app-shell .eco-id small { color: var(--muted); font-size: 12px; }
+.app-shell .eco-score { display: flex; align-items: center; gap: 10px; }
+.app-shell .eco-score b { font-size: 34px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.app-shell .eco-score span { font-size: 13px; font-weight: 600; border: 1px solid; border-radius: 999px; padding: 3px 9px; }
+.app-shell .eco-actions { margin-left: auto; display: flex; gap: 6px; }
+.app-shell .eco-actions button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 8px; padding: 6px 8px; cursor: pointer; display: inline-flex; }
+.app-shell .eco-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; margin-top: 12px; }
+.app-shell .eco-col h4 { margin: 10px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.app-shell .eco-col h4:first-child { margin-top: 0; }
+.app-shell .eco-bar { display: grid; grid-template-columns: 74px 1fr 28px; align-items: center; gap: 8px; font-size: 13px; margin: 4px 0; }
+.app-shell .eco-bar i { height: 6px; border-radius: 3px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+.app-shell .eco-bar i b { display: block; height: 100%; border-radius: 3px; }
+.app-shell .eco-bar em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.app-shell .eco-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin: 0; }
+.app-shell .eco-stats div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 4px 0; font-size: 13px; }
+.app-shell .eco-stats dt { color: var(--muted); }
+.app-shell .eco-stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.app-shell .eco-stats small { color: var(--muted); font-size: 11px; }
+.app-shell .eco-foot { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.app-shell .eco-table-wrap { overflow-x: auto; }
+.app-shell .eco-table tr { cursor: pointer; }
+.app-shell .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sd-globe-page { display: grid; gap: 12px; }
+@media (max-width: 760px) { .app-shell .eco-body { grid-template-columns: 1fr; } .app-shell .eco-picker { width: min(300px, calc(100vw - 40px)); } }
+.theme-day .eco-picker { background: #e6e1d8; box-shadow: 0 18px 40px rgba(60, 50, 35, .18); }
+.theme-day .eco-chip { background: rgba(255, 255, 255, 0.28); }
+.theme-day .eco-chip:hover, .theme-day .eco-chip.active { background: rgba(255, 255, 255, 0.5); }
+.app-shell .eco-wrap, .app-shell .eco-strip, .app-shell .eco-chips { min-width: 0; max-width: 100%; }
+.sd-main > .eco-wrap { overflow: visible; }

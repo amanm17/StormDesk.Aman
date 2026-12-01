@@ -1,16 +1,17 @@
 name: Refresh StormDesk data
 
 # Four runs a day. Cron is UTC; IST = UTC+5:30.
-#   01:17 UTC = 06:47 IST  (after GDELT publishes yesterday's file and Asia opens)
-#   07:17 UTC = 12:47 IST
-#   13:17 UTC = 18:47 IST  (US open data, FRED overnight updates)
-#   19:17 UTC = 00:47 IST  (after US close)
+#   01:41 UTC = 07:11 IST  (Asia open)
+#   07:41 UTC = 13:11 IST  (GDELT publishes yesterday's file at ~07:00 UTC)
+#   13:41 UTC = 19:11 IST  (US open, FRED overnight updates)
+#   19:41 UTC = 01:11 IST  (after US close)
+# GitHub may delay or skip scheduled runs under load; the site warns when data is old.
 # Each run fetches every free source, re-scores, and commits the new JSON. Cloudflare
 # redeploys on every push, so a refresh is a deploy. Cost: zero (no keys, no subscriptions).
 
 on:
   schedule:
-    - cron: "17 1,7,13,19 * * *"
+    - cron: "41 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       skip_gdelt:
@@ -20,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: stormdesk-refresh
@@ -44,6 +46,7 @@ jobs:
         run: python -m unittest discover tests
 
       - name: Run pipeline
+        id: pipeline
         env:
           # Optional, free: adds US CPI/jobs/GDP release dates to Event Watch.
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -54,15 +57,56 @@ jobs:
             python -m pipeline.run
           fi
 
+      - name: Record run status
+        if: always()
+        run: python -m pipeline.status "${{ job.status }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       - name: Commit refreshed data
+        if: always()
         run: |
           git config user.name "stormdesk-bot"
           git config user.email "stormdesk-bot@users.noreply.github.com"
-          git add data public/data
+          if [ "${{ job.status }}" = "success" ]; then
+            git add data public/data
+          else
+            # A failed run may leave half-written files; publish only the status.
+            git checkout -- data public/data 2>/dev/null || true
+            git add public/data/refresh_status.json
+          fi
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
           fi
-          GLOBAL=$(python -c "import json;s=json.load(open('public/data/latest_snapshot.json'));print(f\"{s['global']['score']} {s['global']['weather']}\")")
-          git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) · global ${GLOBAL}"
+          if [ "${{ job.status }}" = "success" ]; then
+            GLOBAL=$(python -c "import json;s=json.load(open('public/data/latest_snapshot.json'));print(f\"{s['global']['score']} {s['global']['weather']}\")")
+            MSG="data: refresh $(date -u +%Y-%m-%dT%H:%MZ) · global ${GLOBAL}"
+          else
+            MSG="status: refresh failed $(date -u +%Y-%m-%dT%H:%MZ)"
+          fi
+          git commit -m "$MSG"
+          git pull --rebase --autostash origin main || true
           git push
+
+      - name: Open or update failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          NUM=$(gh issue list --label refresh-failure --state open --json number -q '.[0].number' 2>/dev/null || true)
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "Failed again: $RUN"
+          else
+            gh label create refresh-failure --color B60205 --force
+            gh issue create --title "Data refresh failing" --label refresh-failure \
+              --body "The scheduled refresh failed: $RUN. The site shows a stale-data warning until a run succeeds."
+          fi
+
+      - name: Close failure issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for NUM in $(gh issue list --label refresh-failure --state open --json number -q '.[].number' 2>/dev/null || true); do
+            gh issue close "$NUM" --comment "Refresh succeeded: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done

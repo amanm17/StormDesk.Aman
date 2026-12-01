@@ -9,7 +9,7 @@ from __future__ import annotations
 import io
 import time
 import zipfile
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import pandas as pd
 
@@ -17,7 +17,19 @@ from . import history
 from .common import CACHE_DIR, HISTORY_DIR, http_get, http_json, now_iso
 from .registry import FRANKFURTER_CCY, INDICATORS
 
-BACKFILL_START = "2012-01-01"
+BACKFILL_START = "2000-01-01"   # deep history so ranks see 2001, 2008 and 2011
+DEEP_MARKER = HISTORY_DIR / "_deep_backfill.json"
+
+
+def _deep_done() -> set:
+    import json
+    return set(json.loads(DEEP_MARKER.read_text())) if DEEP_MARKER.exists() else set()
+
+
+def _mark_deep(key: str) -> None:
+    import json
+    done = _deep_done() | {key}
+    DEEP_MARKER.write_text(json.dumps(sorted(done)))
 
 
 def _status(key: str, label: str, url: str, cadence: str) -> dict:
@@ -39,7 +51,7 @@ def _finish(st: dict) -> dict:
 
 def _start_for(key: str, overlap_days: int = 45) -> str:
     old = history.load(key)
-    if old.empty:
+    if old.empty or key not in _deep_done():
         return BACKFILL_START
     return (old.index.max() - pd.Timedelta(days=overlap_days)).strftime("%Y-%m-%d")
 
@@ -63,6 +75,8 @@ def fetch_fred() -> tuple[dict, dict]:
             if s.empty:
                 raise RuntimeError("no observations returned")
             out[ind.key] = history.merge_save(ind.key, s)
+            if start == BACKFILL_START:
+                _mark_deep(ind.key)
             st["live"].append(ind.key)
         except Exception as exc:
             out[ind.key] = history.load(ind.key)
@@ -87,6 +101,8 @@ def fetch_frankfurter() -> tuple[dict, dict]:
         for ccy in FRANKFURTER_CCY:
             if ccy in frame:
                 history.merge_save(f"fx_{ccy}", frame[ccy])
+        if start == BACKFILL_START:
+            _mark_deep("fx_INR")
         ok = True
     except Exception as exc:
         st["errors"].append(str(exc))
@@ -134,7 +150,34 @@ def fetch_coingecko() -> tuple[dict, dict]:
             (st["cached"] if not out[ind.key].empty else st["failed"]).append(ind.key)
             st["errors"].append(f"{ind.source_id}: {exc}")
         time.sleep(4)
+    if "gold" in out:
+        out["gold"] = _gold_spot(out["gold"], st)
     return out, _finish(st)
+
+
+GOLD_SPOT_URL = "https://api.gold-api.com/price/XAU"
+
+
+def _gold_spot(paxg: pd.Series, st: dict) -> pd.Series:
+    """Spot gold from gold-api.com (keyless). It serves only the current price, so each run's
+    value is stored and the series is built up over time; PAX Gold fills the earlier history."""
+    try:
+        data = http_json(GOLD_SPOT_URL, timeout=20)
+        px = float(data["price"])
+        day = pd.to_datetime(data["updatedAt"]).tz_convert(None).normalize()
+        ref = float(paxg.dropna().iloc[-1]) if not paxg.dropna().empty else px
+        if not 0.85 < px / ref < 1.15:  # sanity check against the token price
+            raise RuntimeError(f"spot {px:.0f} vs PAXG {ref:.0f} outside ±15%")
+        spot = history.merge_save("gold_spot", pd.Series({day: px}))
+        st["notes"] = f"Gold: spot from gold-api.com ({len(spot)} stored days), PAX Gold before that"
+    except Exception as exc:
+        spot = history.load("gold_spot")
+        st["errors"].append(f"gold spot: {exc}")
+    if spot.empty:
+        return paxg
+    combined = paxg.copy()
+    combined.loc[spot.index] = spot.values
+    return combined.sort_index()
 
 
 # ── GDELT 1.0 daily event files (static downloads, no key, no rate limit) ─────
@@ -154,9 +197,9 @@ def _gdelt_day(day: date) -> tuple[dict, pd.DataFrame]:
     raw = http_get(url, timeout=120, retries=2, backoff=5)
     with zipfile.ZipFile(io.BytesIO(raw)) as zf:
         name = zf.namelist()[0]
-        df = pd.read_csv(zf.open(name), sep="\t", header=None, usecols=[7, 17, 29, 33, 34, 57],
-                         names=["a1", "a2", "quad", "articles", "tone", "url"], dtype={7: str, 17: str},
-                         quoting=3, on_bad_lines="skip", low_memory=False)
+        df = pd.read_csv(zf.open(name), sep="\t", header=None, usecols=[7, 17, 28, 29, 30, 33, 34, 57],
+                         names=["a1", "a2", "root", "quad", "goldstein", "articles", "tone", "url"],
+                         dtype={7: str, 17: str, 28: str}, quoting=3, on_bad_lines="skip", low_memory=False)
     df["articles"] = pd.to_numeric(df["articles"], errors="coerce").fillna(1).clip(lower=1)
     df["tone"] = pd.to_numeric(df["tone"], errors="coerce")
     df["quad"] = pd.to_numeric(df["quad"], errors="coerce")
@@ -182,7 +225,34 @@ def _gdelt_day(day: date) -> tuple[dict, pd.DataFrame]:
         "date": day.isoformat(), "iso3": g.index, "events": g["events"].values,
         "tone": (g["wt"] / g["art"]).round(3).values, "conflict": (g["conflict"] * 100).round(2).values,
     })
+    # Bilateral pairs used by the trade corridors: Goldstein cooperation/conflict score and
+    # coercion events (CAMEO root 16 reduce relations incl. sanctions, 17 coerce).
+    df["goldstein"] = pd.to_numeric(df["goldstein"], errors="coerce")
+    a, b = df["a1"].fillna("").astype(str), df["a2"].fillna("").astype(str)
+    df["pair"] = [("-".join(sorted((x, y)))) for x, y in zip(a, b)]
+    pairs = df[df["pair"].isin(PAIR_KEYS) & (a != b)]
+    per_pair = []
+    for key, grp in pairs.groupby("pair"):
+        w = grp["articles"]
+        per_pair.append({"date": day.isoformat(), "pair": key, "events": int(len(grp)),
+                         "goldstein": round(float((grp["goldstein"] * w).sum() / w[grp["goldstein"].notna()].sum()), 3),
+                         "coercion": int(grp["root"].isin(["16", "17"]).sum())})
+    metrics["pairs"] = per_pair
     return metrics, per_country
+
+
+def _pair_keys() -> set:
+    from .corridors import CORRIDORS
+    return {"-".join(sorted((c["from"], c["to"]))) for c in CORRIDORS}
+
+
+PAIR_KEYS = _pair_keys()
+GDELT_PAIR_FILE = HISTORY_DIR / "gdelt_pairs.csv"
+PAIR_BACKFILL_PER_RUN = 8
+
+
+def load_gdelt_pairs() -> pd.DataFrame:
+    return pd.read_csv(GDELT_PAIR_FILE) if GDELT_PAIR_FILE.exists() else pd.DataFrame(columns=["date", "pair", "events", "goldstein", "coercion"])
 
 
 def fetch_gdelt(max_new_days: int | None = None) -> tuple[dict, dict]:
@@ -197,12 +267,16 @@ def fetch_gdelt(max_new_days: int | None = None) -> tuple[dict, dict]:
     # later runs fill older gaps.
     days = [yesterday - timedelta(days=n) for n in range((yesterday - first).days + 1)]
     days = [d for d in days if d not in got]
+    pairs_old = load_gdelt_pairs()
+    pair_got = set(pd.to_datetime(pairs_old["date"]).dt.date) if not pairs_old.empty else set()
+    pair_days = [yesterday - timedelta(days=n) for n in range(60)]
+    pair_missing = [d for d in pair_days if d not in pair_got and d not in days][:PAIR_BACKFILL_PER_RUN]
     if max_new_days:
         days = days[:max_new_days]
-    days.sort()
+    days = sorted(set(days) | set(pair_missing))
 
     rows = {k: {} for k in keys}
-    country_frames = []
+    country_frames, pair_rows = [], []
     for d in days:
         try:
             metrics, per_country = _gdelt_day(d)
@@ -210,6 +284,7 @@ def fetch_gdelt(max_new_days: int | None = None) -> tuple[dict, dict]:
             for k in keys:
                 rows[k][ts] = metrics[k]
             country_frames.append(per_country)
+            pair_rows += metrics["pairs"] or [{"date": d.isoformat(), "pair": "none", "events": 0, "goldstein": None, "coercion": 0}]
         except Exception as exc:
             # Today's/yesterday's file may not be published yet; that is not a failure.
             if d < yesterday:
@@ -219,8 +294,11 @@ def fetch_gdelt(max_new_days: int | None = None) -> tuple[dict, dict]:
     for src_key, ind_key in keys.items():
         fresh = pd.Series(rows[src_key], dtype=float)
         out[ind_key] = history.merge_save(ind_key, fresh if not fresh.empty else None)
-        up_to_date = not out[ind_key].empty and out[ind_key].index.max().date() >= yesterday - timedelta(days=1)
-        if not fresh.empty or (not days and up_to_date):
+        # GDELT publishes day D at about 07:00 UTC on D+1, so before that the day before
+        # yesterday is the newest file that can exist.
+        newest_possible = yesterday if datetime.now(timezone.utc).hour >= 8 else yesterday - timedelta(days=1)
+        up_to_date = not out[ind_key].empty and out[ind_key].index.max().date() >= newest_possible - timedelta(days=1)
+        if not fresh.empty or up_to_date:
             st["live"].append(ind_key)
         elif not out[ind_key].empty:
             st["cached"].append(ind_key)
@@ -235,6 +313,10 @@ def fetch_gdelt(max_new_days: int | None = None) -> tuple[dict, dict]:
         cutoff = (today - timedelta(days=200)).isoformat()
         new = new[new["date"] >= cutoff].sort_values(["date", "iso3"])
         new.to_csv(GDELT_COUNTRY_FILE, index=False)
+    if pair_rows:
+        new = pd.concat([pairs_old, pd.DataFrame(pair_rows)], ignore_index=True).drop_duplicates(["date", "pair"], keep="last")
+        new = new[new["date"] >= (today - timedelta(days=400)).isoformat()].sort_values(["date", "pair"])
+        new.to_csv(GDELT_PAIR_FILE, index=False)
     st["days_fetched"] = len(country_frames)
     return out, _finish(st)
 
@@ -254,7 +336,25 @@ WB_INDICATORS = {
     "current_account": "BN.CAB.XOKA.GD.ZS",
     "external_debt_gni": "DT.DOD.DECT.GN.ZS",
     "reserves_months": "FI.RES.TOTL.MO",
+    "st_debt_reserves": "DT.DOD.DSTC.IR.ZS",
+    "debt_service_exports": "DT.TDS.DECT.EX.ZS",
+    "fdi_gdp": "BX.KLT.DINV.WD.GD.ZS",
+    "gov_debt_gdp": "GC.DOD.TOTL.GD.ZS",
+    "fiscal_balance_gdp": "GC.NLD.TOTL.GD.ZS",
+    "interest_revenue": "GC.XPN.INTP.RV.ZS",
+    "governance": "GOV_WGI_GE.EST?source=3",
 }
+# IMF World Economic Outlook series (DataMapper, keyless). Fresher than World Bank for fiscal and
+# macro data; used when reachable, World Bank otherwise.
+IMF_INDICATORS = {"gov_debt_gdp": "GGXWDG_NGDP", "fiscal_balance_gdp": "GGXCNL_NGDP",
+                  "current_account": "BCA_NGDPD", "inflation": "PCPIPCH", "gdp_growth": "NGDP_RPCH"}
+BIS_CREDIT_GAP = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q..P.A.C?format=csv&startPeriod={start}"
+BIS_ISO2 = {"AR": "ARG", "AT": "AUT", "AU": "AUS", "BE": "BEL", "BR": "BRA", "CA": "CAN", "CH": "CHE", "CL": "CHL",
+            "CN": "CHN", "CO": "COL", "CZ": "CZE", "DE": "DEU", "DK": "DNK", "ES": "ESP", "FI": "FIN", "FR": "FRA",
+            "GB": "GBR", "GR": "GRC", "HK": "HKG", "HU": "HUN", "ID": "IDN", "IE": "IRL", "IL": "ISR", "IN": "IND",
+            "IT": "ITA", "JP": "JPN", "KR": "KOR", "LU": "LUX", "MX": "MEX", "MY": "MYS", "NL": "NLD", "NO": "NOR",
+            "NZ": "NZL", "PL": "POL", "PT": "PRT", "RU": "RUS", "SA": "SAU", "SE": "SWE", "SG": "SGP", "TH": "THA",
+            "TR": "TUR", "US": "USA", "ZA": "ZAF", "XM": "EMU"}
 WB_CACHE = CACHE_DIR / "worldbank.json"
 WB_TTL_DAYS = 30
 
@@ -262,12 +362,12 @@ WB_TTL_DAYS = 30
 def fetch_worldbank() -> tuple[dict, dict]:
     """One bulk call per indicator (all countries, most recent non-empty value). 6 calls total."""
     import json
-    st = _status("worldbank", "World Bank Indicators API", "https://data.worldbank.org/", "annual (re-checked monthly)")
+    st = _status("worldbank", "World Bank, IMF WEO and BIS", "https://data.worldbank.org/", "annual / quarterly (re-checked monthly)")
     cache = {}
     if WB_CACHE.exists():
         cache = json.loads(WB_CACHE.read_text())
         age = (pd.Timestamp.utcnow() - pd.Timestamp(cache.get("fetched_at", "2000-01-01T00:00:00+00:00"))).days
-        if age < WB_TTL_DAYS and cache.get("values"):
+        if age < WB_TTL_DAYS and cache.get("values") and cache.get("schema") == 2:
             st["cached"].append(f"cache {age}d old (refresh every {WB_TTL_DAYS}d)")
             st["fetched_at"] = cache["fetched_at"]
             st = _finish(st)
@@ -276,7 +376,8 @@ def fetch_worldbank() -> tuple[dict, dict]:
     values: dict = {}
     for label, code in WB_INDICATORS.items():
         try:
-            data = http_json(f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&mrnev=1&per_page=400", timeout=60)
+            sep = "&" if "?" in code else "?"
+            data = http_json(f"https://api.worldbank.org/v2/country/all/indicator/{code}{sep}format=json&mrnev=1&per_page=400", timeout=60)
             rows = data[1] if isinstance(data, list) and len(data) > 1 else []
             for row in rows or []:
                 iso3 = row.get("countryiso3code")
@@ -287,9 +388,34 @@ def fetch_worldbank() -> tuple[dict, dict]:
             st["errors"].append(f"{code}: {exc}")
             st["failed"].append(label)
         time.sleep(0.5)
+    # IMF WEO values replace World Bank ones where available (more recent, same definitions).
+    year = date.today().year
+    for label, code in IMF_INDICATORS.items():
+        try:
+            data = http_json(f"https://www.imf.org/external/datamapper/api/v1/{code}?periods={year - 1},{year}", timeout=60)
+            for iso3, by_year in (data.get("values", {}).get(code) or {}).items():
+                for y in (str(year - 1), str(year)):
+                    if by_year.get(y) is not None and len(iso3) == 3:
+                        values.setdefault(iso3, {})[label] = {"value": by_year[y], "year": y, "source": "IMF WEO"}
+            st["live"].append(f"imf:{label}")
+        except Exception as exc:
+            st["errors"].append(f"IMF {code}: {str(exc)[:80]}")
+        time.sleep(0.5)
+    # BIS credit-to-GDP gap (Basel III buffer guide), ~44 economies, quarterly.
+    try:
+        text = http_get(BIS_CREDIT_GAP.format(start=year - 3), timeout=60).decode("utf-8", "replace")
+        bis = pd.read_csv(io.StringIO(text))
+        bis = bis.dropna(subset=["OBS_VALUE"]).sort_values("TIME_PERIOD").groupby("BORROWERS_CTY").last()
+        for iso2, row in bis.iterrows():
+            iso3 = BIS_ISO2.get(iso2)
+            if iso3:
+                values.setdefault(iso3, {})["credit_gap"] = {"value": float(row["OBS_VALUE"]), "year": row["TIME_PERIOD"], "source": "BIS"}
+        st["live"].append("bis:credit_gap")
+    except Exception as exc:
+        st["errors"].append(f"BIS credit gap: {str(exc)[:80]}")
     if values:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        WB_CACHE.write_text(json.dumps({"fetched_at": now_iso(), "values": values}))
+        WB_CACHE.write_text(json.dumps({"fetched_at": now_iso(), "schema": 2, "values": values}))
     elif cache.get("values"):
         values = cache["values"]
         st["cached"].append("stale cache used")

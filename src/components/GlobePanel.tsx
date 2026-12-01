@@ -95,7 +95,10 @@ const ATMO_FRAG = /* glsl */ `
   varying vec3 vWorld;
   void main() {
     vec3 viewDir = normalize(cameraPosition - vWorld);
-    float fres = pow(0.72 - dot(normalize(vNormalW), viewDir), 4.0) * 1.6;
+    // Back faces: d runs from 0 at the outer edge of the halo to negative toward the Earth's limb.
+    // Fade to zero at the edge so the halo is a thin soft glow, not a solid band.
+    float d = dot(normalize(vNormalW), viewDir);
+    float fres = pow(clamp(-d / 0.42, 0.0, 1.0), 1.8) * 0.85;
     float sunSide = 0.45 + 0.55 * smoothstep(-0.4, 0.6, dot(normalize(vNormalW), normalize(sunDir)));
     gl_FragColor = vec4(glow, 1.0) * clamp(fres, 0.0, 1.0) * strength * sunSide;
   }
@@ -155,7 +158,8 @@ export default function GlobePanel({ mode, theme, countries, corridors, focusedC
     const start = subsolarPoint();
     camera.position.copy(viewFor(theme, start));
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Full device resolution up to 3x; capping at 2 softened the map on 3x phones.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
     renderer.setSize(el.clientWidth, el.clientHeight);
     el.appendChild(renderer.domElement);
 
@@ -172,7 +176,9 @@ export default function GlobePanel({ mode, theme, countries, corridors, focusedC
     const dayMap = loader.load(`${base}textures/earth-blue-marble.jpg`);
     const nightMap = loader.load(`${base}textures/earth-night.jpg`);
     // Sampled as raw sRGB and written straight out (ShaderMaterial does no colour-space conversion).
-    [dayMap, nightMap].forEach((t) => { t.anisotropy = 4; });
+    // 4096×2048 maps; full anisotropic filtering keeps the limb sharp at oblique angles.
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    [dayMap, nightMap].forEach((t) => { t.anisotropy = maxAniso; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; });
     const sunVec = toVector3(start.lat, start.lng, 1).normalize();
 
     const earthU = { dayMap: { value: dayMap }, nightMap: { value: nightMap }, sunDir: { value: sunVec.clone() }, uDay: { value: 0 } };
@@ -181,7 +187,7 @@ export default function GlobePanel({ mode, theme, countries, corridors, focusedC
 
     const atmoU = { glow: { value: new THREE.Color('#3b6fff') }, sunDir: { value: sunVec.clone() }, strength: { value: 0.9 } };
     scene.add(new THREE.Mesh(
-      new THREE.SphereGeometry(1.84, 96, 96),
+      new THREE.SphereGeometry(1.8, 128, 128),
       new THREE.ShaderMaterial({ uniforms: atmoU, vertexShader: ATMO_VERT, fragmentShader: ATMO_FRAG, side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }),
     ));
 
@@ -363,10 +369,10 @@ export default function GlobePanel({ mode, theme, countries, corridors, focusedC
             </ul>
             {mode === 'dense' && (
               <div className="dense-grid">
-                <Metric label="Structural 50%" value={sel.components.structural} />
-                <Metric label="Exposure 20%" value={sel.components.exposure} />
-                <Metric label="Currency 20%" value={sel.components.currency} />
-                <Metric label="News 10%" value={sel.components.news} />
+                <Metric label="Fundamentals" value={sel.components.fundamentals} />
+                <Metric label="Fast signals" value={sel.components.fast} />
+                <Metric label="Currency" value={sel.components.currency} />
+                <Metric label="News" value={sel.components.news} />
               </div>
             )}
           </div>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { FlaskConical, RotateCcw } from 'lucide-react';
-import type { Scenario, Snapshot } from '../lib/types';
+import type { Replay, Scenario, Snapshot } from '../lib/types';
 import { CLASS_ORDER, signed, stressColour, weatherLabel } from '../lib/weather';
 
 function interp(sc: Scenario, x: number, pick: (s: Scenario['steps'][number]) => number | undefined) {
@@ -29,8 +29,11 @@ const PRESETS: { name: string; shocks: Record<string, number> }[] = [
 ];
 
 export default function ScenarioLab({ snapshot }: { snapshot: Snapshot | null }) {
-  const scenarios = snapshot?.scenarios ?? [];
+  const scenarios = snapshot?.scenarios?.grids ?? [];
+  const replays = snapshot?.scenarios?.replays ?? [];
   const [shocks, setShocks] = useState<Record<string, number>>({});
+  const [stressed, setStressed] = useState(false);
+  const [replay, setReplay] = useState<Replay | null>(null);
 
   const result = useMemo(() => {
     if (!snapshot) return null;
@@ -44,7 +47,7 @@ export default function ScenarioLab({ snapshot }: { snapshot: Snapshot | null })
       if (!x) return;
       const zero = sc.steps.find((s) => s.shock === 0);
       const g0 = zero?.global ?? sc.base_global;
-      const g = interp(sc, x, (s) => s.global) ?? g0;
+      const g = interp(sc, x, (s) => (stressed ? s.global_stressed ?? s.global : s.global)) ?? g0;
       gDelta += g - g0;
       contributions.push({ label: `${sc.label} ${signed(x, 0, ` ${sc.unit}`)}`, delta: g - g0 });
       Object.keys(classes).forEach((k) => {
@@ -57,7 +60,7 @@ export default function ScenarioLab({ snapshot }: { snapshot: Snapshot | null })
     const scored = Math.max(0, Math.min(100, base + gDelta));
     Object.keys(classes).forEach((k) => { classes[k] = Math.max(0, Math.min(100, classes[k])); });
     return { base, scored, baseClasses, classes, contributions };
-  }, [snapshot, scenarios, shocks]);
+  }, [snapshot, scenarios, shocks, stressed]);
 
   if (!snapshot || !result) return <section className="panel"><p className="muted-note">Loading…</p></section>;
 
@@ -65,13 +68,17 @@ export default function ScenarioLab({ snapshot }: { snapshot: Snapshot | null })
     <section className="focus-page scenario-page">
       <div className="focus-page-copy">
         <h2><FlaskConical size={18} /> Scenario Lab</h2>
-        <p>Instant shock to today's data, re-scored with the live engine. Shocks add linearly.</p>
+        <p>Shock one market; the others move by their estimated co-movement and everything is re-scored. Shocks add linearly.</p>
       </div>
       <div className="scenario-grid">
         <div className="panel scenario-controls-panel">
           <div className="preset-row">
             {PRESETS.map((p) => <button key={p.name} onClick={() => setShocks(p.shocks)}>{p.name}</button>)}
-            <button onClick={() => setShocks({})} className="ghost"><RotateCcw size={13} /> Reset</button>
+            <button onClick={() => { setShocks({}); setReplay(null); }} className="ghost"><RotateCcw size={13} /> Reset</button>
+          </div>
+          <div className="seg-toggle" role="radiogroup" aria-label="Co-movement">
+            <button className={!stressed ? 'active' : ''} onClick={() => setStressed(false)}>Normal co-movement</button>
+            <button className={stressed ? 'active' : ''} onClick={() => setStressed(true)}>Stressed co-movement</button>
           </div>
           {scenarios.map((sc) => {
             const min = sc.steps[0].shock;
@@ -92,19 +99,42 @@ export default function ScenarioLab({ snapshot }: { snapshot: Snapshot | null })
             <div>
               <span>Today</span>
               <strong style={{ color: stressColour(result.base) }}>{Math.round(result.base)}</strong>
-              <em>{weatherLabel(result.base)}</em>
+              <em>{snapshot.global.weather}</em>
             </div>
             <div className="arrow">→</div>
             <div>
               <span>Scenario</span>
               <strong style={{ color: stressColour(result.scored) }}>{Math.round(result.scored)}</strong>
-              <em>{weatherLabel(result.scored)}</em>
+              <em>{Math.abs(result.scored - result.base) < 0.5 ? snapshot.global.weather : weatherLabel(result.scored)}</em>
             </div>
           </div>
           {result.contributions.length > 0 && (
             <ul className="scenario-contrib">
               {result.contributions.map((c) => <li key={c.label}><span>{c.label}</span><b>{signed(c.delta)}</b></li>)}
             </ul>
+          )}
+          {replays.length > 0 && (
+            <div className="replay-block">
+              <h3>Past episodes on today's levels</h3>
+              <table className="indicator-table scenario-table">
+                <thead><tr><th>Episode</th><th>Then</th><th>If today</th></tr></thead>
+                <tbody>
+                  {replays.map((r) => (
+                    <tr key={r.id} className={replay?.id === r.id ? 'active' : ''} onClick={() => setReplay(replay?.id === r.id ? null : r)}>
+                      <td>{r.label}</td>
+                      <td style={{ color: r.global_then === null ? undefined : stressColour(r.global_then) }}>{r.global_then === null ? 'n/a' : Math.round(r.global_then)}</td>
+                      <td style={{ color: stressColour(r.global_if_today) }}>{Math.round(r.global_if_today)} <small>{weatherLabel(r.global_if_today)}</small></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {replay && (
+                <p className="muted-note">
+                  {replay.label}: each market's move from {replay.start} to {replay.end} applied to today ({replay.markets} markets).{' '}
+                  {CLASS_ORDER.filter((k) => replay.classes[k] !== undefined).map((k) => `${snapshot.asset_classes.find((x) => x.key === k)?.title} ${Math.round(replay.classes[k])}`).join(' · ')}
+                </p>
+              )}
+            </div>
           )}
           <table className="indicator-table scenario-table">
             <thead><tr><th>Class</th><th>Today</th><th>Scenario</th><th>Δ</th></tr></thead>

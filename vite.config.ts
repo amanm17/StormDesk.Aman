@@ -7,6 +7,13 @@ export default defineConfig({
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 700,
-    rollupOptions: { output: { manualChunks: { three: ['three'], echarts: ['echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers'] } } },
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/three/')) return 'three';
+          if (id.includes('node_modules/echarts/') || id.includes('node_modules/zrender/')) return 'echarts';
+        },
+      },
+    },
   },
 });

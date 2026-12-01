@@ -10,6 +10,7 @@ import urllib.parse
 from datetime import date
 from pathlib import Path
 
+from . import calendar_scrape
 from .common import http_json, now_iso
 
 SEED = Path(__file__).with_name("calendar_seed.json")
@@ -31,8 +32,19 @@ def _label(p: float) -> str:
 
 def build() -> tuple[dict, dict]:
     seed = json.loads(SEED.read_text())
-    events = list(seed["events"])
-    errors = []
+    stored: dict[str, list[str]] = {}
+    for e in seed["events"]:
+        stored.setdefault(e["source"], []).append(e["date"])
+    scraped, errors, scrape_report = calendar_scrape.scrape(stored)
+    events = []
+    for e in seed["events"]:
+        live = scraped.get(e["source"])
+        # A bank's scraped schedule replaces the hand-entered dates it covers.
+        if live and e["date"] <= max(x["date"] for x in live):
+            continue
+        events.append(e)
+    for evs in scraped.values():
+        events.extend(evs)
     key = os.environ.get("FRED_API_KEY")
     if key:
         for name, (rid, imp) in FRED_RELEASES.items():
@@ -60,11 +72,14 @@ def build() -> tuple[dict, dict]:
     score = round(min(100.0, sum(e["event_pressure"] for e in top) / max(1, min(4, len(top)))), 1)
     within_120 = sum(1 for e in built if e["days_until"] <= 120)
     needs_update = within_120 < 4
+    scraped_ok = sum(1 for r in scrape_report.values() if r["status"] == "scraped")
+    calendar_sources = {**seed["sources"], **{b: m["url"] for b, m in calendar_scrape.BANKS.items()}}
     payload = {
         "generated_at": now_iso(),
         "source": "Official central-bank calendars" + (" + FRED release dates" if key else ""),
         "reviewed_on": seed["reviewed_on"],
-        "calendar_sources": seed["sources"],
+        "calendar_sources": calendar_sources,
+        "scrape_report": scrape_report,
         "event_risk_score": score,
         "event_weather": _label(score),
         "top_events": built[:12],
@@ -74,8 +89,8 @@ def build() -> tuple[dict, dict]:
         "model_note": "Calendar pressure, not an outcome forecast",
     }
     status = {"key": "calendar", "label": "Central-bank calendar", "url": seed["sources"]["Federal Reserve"],
-              "cadence": "reviewed twice a year", "fetched_at": now_iso(),
-              "status": "stale" if needs_update else "live", "live": [], "cached": [], "failed": [], "errors": errors,
+              "cadence": "scraped every run; seed as fallback", "fetched_at": now_iso(),
+              "status": "stale" if needs_update else "live" if not errors else "partial", "live": [], "cached": [], "failed": [], "errors": errors,
               "note": ("< 4 events in next 120d: update pipeline/calendar_seed.json"
-                       if needs_update else f"{within_120} decisions in next 120d · reviewed {seed['reviewed_on']}")}
+                       if needs_update else f"{within_120} decisions in next 120d · {scraped_ok}/{len(scrape_report)} banks scraped live")}
     return payload, status

@@ -5,6 +5,7 @@ import type { Mode, Page, View } from './lib/types';
 import { CLASS_ORDER, setColourTheme, signed, stressColour, updatedText, type Theme } from './lib/weather';
 import CommandSearch from './components/CommandSearch';
 import ScenarioLab from './components/ScenarioLab';
+import EconomyStrip from './components/EconomyStrip';
 import { AlertFeed, DataHealthPanel, EventRiskPanel, Headline, IndicatorTable, StaleBanner, StressTile, TradeCorridorsPanel } from './components/widgets';
 import { GuidePage, SourcesPage } from './pages/pages';
 
@@ -21,7 +22,7 @@ function initialTheme(): Theme {
 }
 
 export default function App() {
-  const { snapshot, countries, corridors, health, error, reload } = useStormData();
+  const { snapshot, countries, corridors, health, status, error, reload } = useStormData();
   const [mode, setMode] = useState<Mode>(() => (storageGet('sd-mode') as Mode) || 'clean');
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [rail, setRail] = useState<boolean>(() => storageGet('sd-rail') !== 'collapsed');
@@ -106,7 +107,7 @@ export default function App() {
       </nav>
 
       <div className="sd-main">
-        <StaleBanner snapshot={snapshot} error={error} />
+        <StaleBanner snapshot={snapshot} status={status} error={error} />
 
         <section className="market-tape">
           {(snapshot?.market_tape ?? []).map((t) => (
@@ -123,6 +124,7 @@ export default function App() {
         {page === 'workbench' && view === 'dashboard' && (
           <>
             <Headline snapshot={snapshot} mode={mode} />
+            <EconomyStrip countries={countryList} mode={mode} onGlobe={(n) => { setFocusCountry(n); goView('globe'); }} />
             <div className="sd-dash">
               <div className="sd-col-main">
                 <Suspense fallback={<Loading />}>
@@ -161,6 +163,7 @@ export default function App() {
         {page === 'workbench' && view === 'globe' && (
           <Suspense fallback={<Loading />}>
             <div className="sd-globe-page">
+              <EconomyStrip countries={countryList} mode={mode} onGlobe={(n) => setFocusCountry(n)} />
               <GlobePanel mode={mode} theme={theme} countries={countryList} corridors={corridorList} focusedCountry={focusCountry} />
             </div>
           </Suspense>
@@ -199,7 +202,7 @@ export default function App() {
         {page === 'sources' && <SourcesPage health={health} snapshot={snapshot} mode={mode} />}
 
         <footer>
-          <span><b>StormDesk by Aman</b> · FRED, ECB, CoinGecko, GDELT, World Bank, UN Comtrade · not financial advice</span>
+          <span><b>StormDesk by Aman</b> · FRED, ECB, CoinGecko, gold-api, GDELT, World Bank, IMF, BIS, UN Comtrade · not financial advice</span>
         </footer>
       </div>
     </main>

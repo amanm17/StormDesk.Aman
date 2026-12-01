@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CalendarClock, Database, ShieldAlert, TrendingDown, TrendingUp, Minus } from 'lucide-react';
-import type { Alert, AssetClass, Corridor, CorridorPayload, HealthPayload, Indicator, Mode, Snapshot } from '../lib/types';
+import type { Alert, AssetClass, Corridor, CorridorPayload, HealthPayload, Indicator, Mode, RefreshStatus, Snapshot } from '../lib/types';
 import { ageHours, ageText, fmt, ordinal, signed, stressColour, usd, weatherLabel } from '../lib/weather';
 
 export function Sparkline({ values, colour, height = 40 }: { values: (number | null)[]; colour: string; height?: number }) {
@@ -84,13 +84,19 @@ export function Headline({ snapshot, mode }: { snapshot: Snapshot | null; mode: 
   const g = snapshot.global;
   const f = snapshot.forecast;
   const colour = stressColour(g.score);
-  const leaders = [...snapshot.asset_classes].filter((a) => a.key !== 'trade').sort((a, b) => b.score - a.score).slice(0, 3);
+  const leaders = [...snapshot.asset_classes].filter((a) => a.core).sort((a, b) => b.score - a.score).slice(0, 3);
+  const r = snapshot.regime;
+  const since = r.since ? new Date(r.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : null;
   return (
     <section className="sd-headline">
       <div className="sd-headline-text">
-        <h1>Global stress is <span style={{ color: colour }}>{Math.round(g.score)}</span>, {g.weather}.</h1>
+        <span className="sd-eyebrow">Global stress</span>
+        <h1>
+          <span className="sd-score" style={{ color: colour }}>{Math.round(g.score)}</span>
+          <span className="sd-band" style={{ borderColor: colour, color: colour }}>{g.weather}</span>
+        </h1>
         <p className="sd-sub">
-          {signed(g.delta_5d)} on the week · {signed(g.delta_20d)} on the month · {ordinal(g.percentile_since_2015)} percentile since 2015
+          {signed(g.delta_5d)} week · {signed(g.delta_20d)} month · {ordinal(g.percentile)} percentile since {g.history_start}
         </p>
         <p className="sd-leaders">
           {leaders.map((l, i) => (
@@ -101,23 +107,23 @@ export function Headline({ snapshot, mode }: { snapshot: Snapshot | null; mode: 
       <div className="sd-kpis">
         <div className="sd-kpi">
           <span>Regime</span>
-          <strong>{snapshot.regime.name}</strong>
-          <small>{snapshot.regime.why}</small>
+          <strong>{r.name}</strong>
+          <small>{mode === 'dense' ? r.why : [since && `since ${since}`, r.driver].filter(Boolean).join(' · ')}</small>
         </div>
         <div className="sd-kpi">
           <span>Next week</span>
           <strong style={{ color: f['1w'] ? stressColour(f['1w'].mean) : undefined }}>{f['1w'] ? Math.round(f['1w'].mean) : 'n/a'}</strong>
-          <small>{f['1w'] ? `80%: ${Math.round(f['1w'].low)}–${Math.round(f['1w'].high)} · ${f.direction}` : ''}</small>
+          <small>{f['1w'] ? `${Math.round(f['1w'].low)}–${Math.round(f['1w'].high)} · ${f.direction}` : ''}</small>
         </div>
         <div className="sd-kpi">
-          <span>Contagion</span>
-          <strong>{ordinal(snapshot.correlation.percentile)}</strong>
-          <small>pctl · adj +{fmt(g.contagion_adj, 1)}</small>
+          <span>Systemic</span>
+          <strong>{fmt(g.systemic_share)}%</strong>
+          <small>{mode === 'dense' ? `CISS ${g.ciss.toFixed(3)} · corr ${ordinal(snapshot.correlation.percentile)} pctl` : 'from co-movement'}</small>
         </div>
         <div className="sd-kpi">
           <span>Confidence</span>
           <strong>{g.confidence}%</strong>
-          <small>{mode === 'dense' ? `breadth ${fmt(g.breadth)}% · raw ${fmt(g.raw_weighted, 1)}` : `as of ${snapshot.as_of}`}</small>
+          <small>{mode === 'dense' ? `breadth ${fmt(g.breadth)}% · ${g.dominant.title} ${fmt(g.dominant.share)}% of index` : `as of ${snapshot.as_of}`}</small>
         </div>
       </div>
     </section>
@@ -275,15 +281,28 @@ export function DataHealthPanel({ health, mode, snapshot }: { health: HealthPayl
   );
 }
 
-export function StaleBanner({ snapshot, error }: { snapshot: Snapshot | null; error: string | null }) {
-  const h = ageHours(snapshot?.generated_at);
+export function StaleBanner({ snapshot, status, error }: { snapshot: Snapshot | null; status?: RefreshStatus | null; error: string | null }) {
   if (error && !snapshot) return <div className="stale-banner bad">Couldn't load data ({error}). Reload the page.</div>;
-  if (h !== null && h > 30) {
+  const age = ageHours(snapshot?.generated_at);
+  const limit = 2 * (status?.expected_interval_hours ?? 6);
+  const link = status?.run_url ? <> <a href={status.run_url} target="_blank" rel="noreferrer">Run log</a></> : null;
+  if (status && status.last_outcome !== 'success' && status.consecutive_failures > 0) {
+    const n = status.consecutive_failures;
     return (
-      <div className="stale-banner">
-        Data last refreshed {ageText(snapshot?.generated_at)}. Check the "Refresh StormDesk data" workflow in GitHub Actions.
+      <div className={`stale-banner${n >= 2 ? ' bad' : ''}`}>
+        Last refresh failed {ageText(status.last_attempt)}{n > 1 ? ` (${n} in a row)` : ''}. Figures are from {ageText(snapshot?.generated_at)}.{link}
       </div>
     );
+  }
+  if (age !== null && age > limit) {
+    return (
+      <div className={`stale-banner${age > 36 ? ' bad' : ''}`}>
+        Data last refreshed {ageText(snapshot?.generated_at)}; refreshes are due every {status?.expected_interval_hours ?? 6} hours.{link}
+      </div>
+    );
+  }
+  if (status?.degraded_sources?.length) {
+    return <div className="stale-banner subtle">Running on stored history for: {status.degraded_sources.join(', ')}.</div>;
   }
   return null;
 }

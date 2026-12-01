@@ -32,6 +32,8 @@ def build(statuses: list[dict], detail: dict) -> dict:
             if (st["live"] or st["cached"] or st["failed"]) else "")
         if stale and status != "stale":
             note += f" Lagging: {', '.join(stale)}."
+        if st.get("notes"):
+            note += f" {st['notes']}."
         sources.append({
             "key": st["key"], "label": st["label"], "url": st.get("url"), "cadence": st.get("cadence"),
             "status": status, "health": health, "confidence": conf if conf is not None else (90 if status == "live" else 40 if status != "failed" else 0),

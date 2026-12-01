@@ -34,24 +34,26 @@ GitHub Actions (4× a day)
 Browser reads the static JSON. No backend, no keys in the browser.
 ```
 
-### Scoring (primer section 4)
+### Scoring (model 3.0, CISS-style)
 
 ```
-Indicator stress = 0.40·P + 0.25·M + 0.20·V + 0.10·C + 0.05·N
+Indicator stress = mean of expanding-window ranks of its raw measures
+CISS             = (w∘s)' C (w∘s)     six core segments, equal weights, C = EWMA correlation (λ 0.93/week)
+Global score     = CISS expanding percentile mapped to the bands (50/75/90/95/99th percentiles)
 ```
 
-- **P** percentile of the level over ~3 years (for “any big move is stress” series, the size of the 20-day move)
-- **M** 20-day momentum as a z-score against its own history
-- **V** percentile of 20-day realised volatility
-- **C** contagion: percentile of average absolute 60-day correlation across 11 core markets
-- **N** GDELT news pressure
+- Raw measures: spread or implied-vol level; drawdown from the 2-year high and realised vol for prices;
+  size of the 20-day move and realised vol for yields and major FX. Ranks never use later data.
+- Core segments: funding, bonds, credit, equities, FX, commodities. Crypto, news and trade are side
+  gauges. STLFSI4 and NFCI are validation benchmarks, not inputs.
+- Forecast: quantile ensemble on the logit score with conformal 80% bands; rolling-origin backtest.
+- Regime: 3-state Markov switching on the weekly CISS (filtered probabilities only).
+- Countries: IMF-style external, fiscal, credit and macro blocks + currency, exposure and news.
+- Corridors: 0.40 endpoints + 0.60 √(exposure × hazard), with GDELT bilateral tone and coercion events.
 
-Asset classes are weighted averages of their indicators; the global index is a weighted average of
-classes plus a contagion adjustment (up to +12). Confidence = 0.40 freshness + 0.25 source reliability
-+ 0.20 completeness + 0.15 fetch stability. Full detail is in the site's Guide.
-
-**Backtest** (`Charts → Since 2015`): ~99 in March 2020, 83 in the October 2022 rate shock, 76 in the
-August 2024 carry unwind, 81 in the April 2025 tariff shock; ~30 in calm spells.
+Validation (history from 2000): Lehman 100, Covid 98, 2022 rate shock 81, 2023 bank stress 58,
+Aug 2024 49, Apr 2025 51; weekly correlation 0.67 with STLFSI4 and 0.72 with NFCI since 2003.
+Full detail is in the site's Guide.
 
 ### Data sources (all free, keyless)
 
@@ -59,11 +61,12 @@ August 2024 carry unwind, 81 in the April 2025 tariff shock; ~30 in calm spells.
 |---|---|---|
 | [FRED](https://fred.stlouisfed.org/) public CSV | yields, curve, breakevens, credit spreads, S&P 500, Nasdaq, VIX, stress indices, dollar, oil, gas | daily / weekly |
 | [Frankfurter](https://frankfurter.dev/) | ECB reference FX for ~30 currencies | daily |
-| [CoinGecko](https://www.coingecko.com/en/api) | Bitcoin, Ether, PAX Gold (gold proxy) | daily |
+| [CoinGecko](https://www.coingecko.com/en/api) | Bitcoin, Ether, PAX Gold (gold history) | daily |
+| [gold-api.com](https://gold-api.com/) | spot gold, stored each run | every run |
 | [GDELT 1.0 daily events](https://www.gdeltproject.org/data.html) | news tone, conflict share, stress-keyword share, per-country news stress | daily |
-| [World Bank](https://data.worldbank.org/) | structural country indicators | annual (cached 30 days) |
+| [World Bank](https://data.worldbank.org/), [IMF WEO](https://www.imf.org/external/datamapper/), [BIS](https://data.bis.org/) | country fundamentals, credit gap | annual / quarterly (cached 30 days) |
 | [UN Comtrade](https://comtradeplus.un.org/) public preview | corridor trade values | annual (cached 30 days) |
-| Central banks | Fed, ECB, BoE, RBI calendars in `pipeline/calendar_seed.json` | review in Dec and Mar |
+| Central banks | Fed, ECB, BoE, BoJ pages and RBI RSS, read every run; `pipeline/calendar_seed.json` is the fallback | every run |
 
 Optional: a free `FRED_API_KEY` GitHub secret adds US CPI / jobs / GDP / PCE release dates to Event Watch.
 
@@ -94,7 +97,7 @@ Optional: a free `FRED_API_KEY` GitHub secret adds US CPI / jobs / GDP / PCE rel
    pick `StormDesk.Aman`. Build command `npm run build`, deploy command `npx wrangler deploy`.
    Every push, including each data refresh, now redeploys the site.
 5. **Run the first refresh**: repo → Actions → *Refresh StormDesk data* → Run workflow. After that it
-   runs by itself at 06:47, 12:47, 18:47 and 00:47 IST.
+   runs by itself at 07:11, 13:11, 19:11 and 01:11 IST.
 
 ## Run locally
 
@@ -127,8 +130,10 @@ docs/                     the two StormDesk primers
 
 ## Maintenance
 
-- **Calendar**: when Data Health shows the calendar as *Stale*, add the next official dates to
-  `pipeline/calendar_seed.json` (RBI publishes its fiscal-year schedule each March).
+- **Calendar**: scraped every run and validated; if a bank changes its page layout, Data Health shows
+  the calendar as *Partly live* and the stored dates are used. Fix the parser in `pipeline/calendar_scrape.py`.
+- **Failed refresh**: the site shows a banner and the workflow opens a `refresh-failure` issue; the next
+  successful run closes it.
 - **A source fails**: the pipeline falls back to stored history and Data Health says so; nothing breaks.
 - **Inactive repo**: GitHub pauses schedules after 60 days without commits; the bot's refresh commits
   keep it active.
@@ -137,7 +142,7 @@ docs/                     the two StormDesk primers
 
 - Free data lags: FRED oil prices trail by about a week; World Bank data is annual.
 - ICE BofA credit spreads are only free for the last three years; crypto history starts at 365 days and grows.
-- Proxies are imperfect: gold uses the PAX Gold token; news stress comes from GDELT tone and link keywords.
+- Proxies are imperfect: gold history before the spot series uses the PAX Gold token; news stress comes from GDELT tone and link keywords.
 - Forecasts project stress levels, not prices. Nothing here is investment advice.
 
 Licence of data belongs to each provider; see the Sources page for attribution terms.

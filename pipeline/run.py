@@ -17,9 +17,9 @@ import pandas as pd
 
 from . import analytics, corridors, countries, events, health, scoring, sources
 from .common import PUBLIC_DATA, load_dotenv, now_iso, r1, weather_bands_payload, weather_label, write_json
-from .registry import ASSET_CLASSES, BY_KEY, INDICATORS, SOURCE_RELIABILITY
+from .registry import ASSET_CLASSES, BY_KEY, CORE_CLASSES, INDICATORS, SOURCE_RELIABILITY
 
-SCHEMA_VERSION = "2.0.0"
+SCHEMA_VERSION = "3.0.0"
 HISTORY_DAYS = 260   # ~1 year of business days in the snapshot
 SPARK_DAYS = 60
 
@@ -34,6 +34,21 @@ def _fmt(ind, value):
         return ind.display.format(value)
     except Exception:
         return f"{value:.2f}"
+
+
+def _long_history(glob: pd.DataFrame, series: dict, reg: dict) -> dict:
+    """Weekly history since the index starts, with the benchmark stress indices for comparison."""
+    wk = glob["global"].resample("W-FRI").last().dropna()
+    out = {"dates": [d.strftime("%Y-%m-%d") for d in wk.index], "global": [round(float(v), 1) for v in wk.values]}
+    for key in ("stlfsi", "nfci"):
+        b = series.get(key)
+        if b is not None and not b.dropna().empty:
+            bb = b.dropna().resample("W-FRI").last().reindex(wk.index).ffill(limit=2)
+            out[key] = [None if pd.isna(v) else round(float(v), 3) for v in bb.values]
+    if reg.get("available"):
+        lab = reg["labels"].reindex(wk.index).ffill()
+        out["regime"] = [v if isinstance(v, str) else None for v in lab.values]
+    return out
 
 
 def main(argv=None) -> int:
@@ -89,8 +104,9 @@ def main(argv=None) -> int:
     res = step("score", lambda: scoring.run(series, fetch_state))
     detail, cls, glob, corr = res["detail"], res["classes"], res["global"], res["correlation"]
     cls_conf = scoring.class_confidence(detail)
-    last = {k: float(v) for k, v in cls.iloc[-1].dropna().items()}
+    last = {k: float(v) for k, v in cls.ffill(limit=10).iloc[-1].dropna().items()}
     gnow = float(glob["global"].iloc[-1])
+    gband = glob["band"].iloc[-1]
     generated = now_iso()
 
     # 3. Countries, corridors, events
@@ -100,20 +116,23 @@ def main(argv=None) -> int:
         wb, {**last, "global": gnow}, sources.load_fx_all(), sources.load_gdelt_countries(), generated))
     ct, ct_status = step("fetch UN Comtrade", lambda: sources.fetch_comtrade(corridors.comtrade_queries()))
     statuses.append(ct_status)
-    corridor_payload = step("corridors", lambda: corridors.build(country_payload["countries"], last, ct, generated))
+    corridor_payload = step("corridors", lambda: corridors.build(country_payload["countries"], last, ct, generated,
+                                                                 sources.load_gdelt_pairs()))
     event_payload, ev_status = step("events", events.build)
     statuses.append(ev_status)
     trade_score = corridor_payload.get("trade_score")
 
     # 4. Health, forecasts, regime, alerts, scenarios
     health_payload = health.build(statuses, detail)
-    forecasts = {"global": analytics.forecast_series(glob["global"])}
+    forecasts = {"global": step("forecast", lambda: analytics.forecast_series(glob["global"], refit_every=40))}
     for k in cls.columns:
-        forecasts[k] = analytics.forecast_series(cls[k])
+        forecasts[k] = analytics.forecast_series(cls[k], refit_every=250)
     C_now = float(corr["C"].iloc[-1])
-    reg = analytics.regime(cls.iloc[-1], gnow, C_now)
-    alerts = analytics.build_alerts(detail, cls, glob["global"], corr["C"], event_payload["top_events"], health_payload["sources"])
+    reg_model = step("regime", lambda: analytics.regime_model(glob["ciss"]))
+    reg = analytics.regime(cls.ffill(limit=10).iloc[-1], reg_model, gnow)
+    alerts = analytics.build_alerts(detail, cls, glob, corr["C"], forecasts["global"], event_payload["top_events"], health_payload["sources"])
     scen = step("scenarios", lambda: analytics.scenario_grids(series, res))
+    validation = scoring.validate(glob, series)
 
     # 5. Assemble snapshot
     hist_idx = cls.index[-HISTORY_DAYS:]
@@ -121,11 +140,11 @@ def main(argv=None) -> int:
     for ind in INDICATORS:
         d = detail.get(ind.key, {})
         if not d.get("available"):
-            indicators_out.append({"key": ind.key, "label": ind.label, "asset_class": ind.asset_class, "available": False})
+            indicators_out.append({"key": ind.key, "label": ind.label, "asset_class": ind.asset_class, "role": ind.role, "available": False})
             continue
         raw = series[ind.key].dropna()
         indicators_out.append({
-            **{k: getattr(ind, k) for k in ("key", "label", "asset_class", "source", "source_id", "direction", "transform", "unit", "freq", "weight", "note")},
+            **{k: getattr(ind, k) for k in ("key", "label", "asset_class", "source", "source_id", "direction", "transform", "unit", "freq", "weight", "note", "role")},
             **d, "display": _fmt(ind, d["value"]), "weather": weather_label(d["stress"]),
             "values": _series_payload(raw, SPARK_DAYS * 2, 4),
             "value_dates": [x.strftime("%Y-%m-%d") for x in raw.index[-SPARK_DAYS * 2:]],
@@ -147,15 +166,17 @@ def main(argv=None) -> int:
         if key not in cls:
             continue
         members = sorted([{"key": i.key, "label": i.label, "stress": r1(detail[i.key]["stress"])}
-                          for i in INDICATORS if i.asset_class == key and detail.get(i.key, {}).get("available")
+                          for i in INDICATORS if i.asset_class == key and i.role in ("core", "side") and detail.get(i.key, {}).get("available")
                           and detail[i.key].get("stress") is not None],
                          key=lambda m: -(m["stress"] or 0))
         srcs = sorted({BY_KEY[m["key"]].source for m in members})
-        s = cls[key]
+        s = cls[key].ffill(limit=10)
         top = members[0] if members else None
+        contrib = glob.get(f"contrib_{key}")
         asset_classes.append({
             "key": key, "title": meta["title"], "score": r1(s.iloc[-1]), "weather": weather_label(s.iloc[-1]),
-            "confidence": cls_conf.get(key), "weight_in_global": meta["weight"],
+            "confidence": cls_conf.get(key), "weight_in_global": round(meta["weight"], 3), "core": bool(meta.get("core")),
+            "share_of_index": r1(contrib.iloc[-1] / glob["ciss"].iloc[-1] * 100) if contrib is not None and not pd.isna(contrib.iloc[-1]) else None,
             "driver": f"{top['label']} {top['stress']:.0f}" if top and top["stress"] is not None else "",
             "source": " + ".join(s_.upper() if s_ == "fred" else s_.capitalize() for s_ in srcs),
             "delta_5d": r1(s.iloc[-1] - s.iloc[-6]) if len(s) > 6 else None,
@@ -166,28 +187,35 @@ def main(argv=None) -> int:
     for ind in INDICATORS:
         d = detail.get(ind.key, {})
         if ind.tape and d.get("available"):
-            tape.append({"key": ind.key, "label": ind.label.replace(" (PAX Gold token)", ""), "value": d["value"],
+            tape.append({"key": ind.key, "label": ind.label.replace(" spot", ""), "value": d["value"],
                          "display": _fmt(ind, d["value"]),
                          "change": r1(d["change_1d"]) if ind.transform == "pct" else (round(d["change_1d"], 2) if d["change_1d"] is not None else None),
                          "change_unit": "%" if ind.transform == "pct" else ind.unit, "direction": ind.direction,
                          "date": d["date"], "source": ind.source.upper() if ind.source == "fred" else ind.source.capitalize(),
                          "weather": weather_label(d["stress"])})
 
-    gconf = round(sum(cls_conf[k] * ASSET_CLASSES[k]["weight"] for k in cls_conf) / sum(ASSET_CLASSES[k]["weight"] for k in cls_conf))
-    dominant = max(((k, v) for k, v in last.items()), key=lambda kv: kv[1])
+    core_conf = [cls_conf[k] for k in CORE_CLASSES if k in cls_conf]
+    gconf = round(sum(core_conf) / len(core_conf))
+    shares = {k: float(glob[f"contrib_{k}"].iloc[-1]) for k in CORE_CLASSES if not pd.isna(glob[f"contrib_{k}"].iloc[-1])}
+    dkey = max(shares, key=shares.get)
+    dominant = (dkey, last.get(dkey, 0.0))
     snapshot = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": generated,
         "as_of": cls.index[-1].strftime("%Y-%m-%d"),
         "product": {"name": "StormDesk", "byline": "by Aman", "full_name": "StormDesk by Aman"},
         "global": {
-            "score": r1(gnow), "weather": weather_label(gnow), "confidence": gconf,
-            "raw_weighted": r1(glob["raw"].iloc[-1]), "contagion_adj": r1(glob["contagion_adj"].iloc[-1]),
+            "score": r1(gnow), "weather": gband, "band_raw": weather_label(gnow), "confidence": gconf,
+            "ciss": round(float(glob["ciss"].iloc[-1]), 4), "systemic_share": r1(glob["systemic_share"].iloc[-1] * 100),
             "breadth": r1(glob["breadth"].iloc[-1] * 100), "delta_5d": r1(gnow - glob["global"].iloc[-6]),
-            "delta_20d": r1(gnow - glob["global"].iloc[-21]), "dominant": {"key": dominant[0], "title": ASSET_CLASSES[dominant[0]]["title"], "score": r1(dominant[1])},
-            "percentile_since_2015": r1((glob["global"].dropna() <= gnow).mean() * 100),
+            "delta_20d": r1(gnow - glob["global"].iloc[-21]),
+            "dominant": {"key": dominant[0], "title": ASSET_CLASSES[dominant[0]]["title"], "score": r1(dominant[1]),
+                         "share": r1(shares[dominant[0]] / glob["ciss"].iloc[-1] * 100)},
+            "percentile": r1(glob["ciss_pct"].iloc[-1]), "history_start": str(glob["ciss"].dropna().index[0].year),
+            "percentile_since_2015": r1(glob["ciss_pct"].iloc[-1]),
         },
         "regime": reg,
+        "validation": validation,
         "forecast": forecasts["global"],
         "correlation": {"avg_abs_corr": round(float(corr["avg_abs_corr"].iloc[-1]), 3), "percentile": r1(C_now),
                         "series": _series_payload(corr["C"], SPARK_DAYS)},
@@ -200,26 +228,26 @@ def main(argv=None) -> int:
         "history": {
             "dates": [d.strftime("%Y-%m-%d") for d in hist_idx],
             "global": _series_payload(glob["global"], HISTORY_DAYS),
-            "classes": {k: _series_payload(cls[k], HISTORY_DAYS) for k in cls.columns},
+            "classes": {k: _series_payload(cls[k].ffill(limit=10), HISTORY_DAYS) for k in cls.columns},
             "correlation": _series_payload(corr["C"], HISTORY_DAYS),
-            "regimes": analytics.regime_history(cls, glob["global"], corr["C"], HISTORY_DAYS),
+            "regimes": analytics.regime_history(reg_model, cls.index, HISTORY_DAYS),
         },
-        "long_history": {  # weekly, since 2015, for the backtest view
-            "dates": [d.strftime("%Y-%m-%d") for d in glob["global"].resample("W-FRI").last().dropna().index],
-            "global": [round(float(v), 1) for v in glob["global"].resample("W-FRI").last().dropna().values],
-        },
+        "long_history": _long_history(glob, series, reg_model),
         "scenarios": scen,
         "event_risk": event_payload,
         "source_status": {s["key"]: s["status"] for s in health_payload["sources"]} | {"errors": [e for s in statuses for e in s.get("errors", [])][:20]},
         "methodology": {
-            "indicator_formula": "0.40 percentile + 0.25 momentum + 0.20 volatility + 0.10 correlation + 0.05 news",
-            "component_weights": scoring.COMPONENT_WEIGHTS,
-            "class_weights": {k: v["weight"] for k, v in ASSET_CLASSES.items()},
+            "version": "3.0 (CISS-style)",
+            "indicator_formula": "mean of expanding-window ranks of the raw stress measures (level, 2-year drawdown, 20-day move, realised volatility)",
+            "global_formula": "CISS = (w∘s)' C (w∘s), equal weights over six core segments, C = EWMA correlation (λ 0.9856/day); score = CISS expanding percentile mapped to bands",
+            "band_percentiles": dict(zip(["Clear", "Cloudy", "Rain", "Storm Watch", "Severe Storm", "Hurricane"],
+                                         ["< 50", "50–75", "75–90", "90–95", "95–99", "> 99"])),
+            "hysteresis_points": scoring.HYSTERESIS,
+            "core_segments": CORE_CLASSES,
             "confidence_formula": "0.40 freshness + 0.25 source reliability + 0.20 completeness + 0.15 fetch stability",
             "source_reliability": SOURCE_RELIABILITY,
-            "global_formula": "confidence-free weighted mean of asset classes + contagion adjustment (up to +6 for correlation above its 60th percentile, up to +6 for breadth of classes in Storm Watch or worse)",
             "weather_bands": weather_bands_payload(),
-            "windows": {"percentile": "756 trading days (~3 years)", "momentum": "20 trading days", "volatility": "20 trading days", "correlation": "60 trading days"},
+            "history_from": str(glob["ciss"].dropna().index[0].date()),
         },
     }
 
@@ -229,9 +257,9 @@ def main(argv=None) -> int:
     write_json(PUBLIC_DATA / "event_risk.json", event_payload)
     write_json(PUBLIC_DATA / "data_health.json", health_payload)
     log.update({"finished_at": now_iso(), "seconds": round(time.time() - t0, 1), "status": "ok",
-                "global": r1(gnow), "weather": weather_label(gnow), "health": health_payload["summary"]})
+                "global": r1(gnow), "weather": gband, "health": health_payload["summary"]})
     write_json(PUBLIC_DATA / "pipeline_run_log.json", log)
-    print(json.dumps({"global": r1(gnow), "weather": weather_label(gnow), "regime": reg["name"],
+    print(json.dumps({"global": r1(gnow), "weather": gband, "regime": reg["name"],
                       "health": health_payload["summary"]["overall_health"],
                       "sources": {s['key']: s['status'] for s in health_payload['sources']}}, indent=1))
     return 0
