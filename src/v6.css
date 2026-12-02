@@ -446,3 +446,32 @@ html[data-theme='day'], html[data-theme='day'] body { background: #cbc5ba; }
 .theme-day .eco-chip:hover, .theme-day .eco-chip.active { background: rgba(255, 255, 255, 0.5); }
 .app-shell .eco-wrap, .app-shell .eco-strip, .app-shell .eco-chips { min-width: 0; max-width: 100%; }
 .sd-main > .eco-wrap { overflow: visible; }
+
+/* Key economies v2: one compact row; detail and compare float over the page */
+.app-shell .eco-wrap { position: relative; display: block; z-index: 20; }
+.app-shell .eco-strip { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 14px; }
+.app-shell .eco-strip > h2 { margin: 0; flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.app-shell .eco-chips { flex: 1 1 auto; gap: 6px; padding: 0; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 94%, transparent); }
+.app-shell .eco-chips::-webkit-scrollbar { display: none; }
+.app-shell .eco-chip { padding: 5px 9px 6px; font-size: 12.5px; gap: 6px; border-radius: 8px; }
+.app-shell .eco-chip b { font-size: 13px; }
+.app-shell .eco-chip small { color: var(--muted); font-size: 11px; }
+.app-shell .eco-flag { font-size: 14px; }
+.app-shell .eco-tools { flex: 0 0 auto; display: flex; gap: 6px; position: relative; }
+.app-shell .eco-tools .eco-edit { margin: 0; }
+.app-shell .eco-edit.on { color: inherit; background: rgba(148, 163, 184, 0.16); }
+.app-shell .eco-picker { top: 34px; }
+.app-shell .eco-pop { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 25; max-height: min(72vh, 640px); overflow: auto;
+  border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.app-shell .eco-pop > .panel { margin: 0; background: var(--panel-solid, #0d1620); }
+.app-shell .eco-compare { padding: 12px 14px; }
+.app-shell .eco-compare header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.app-shell .eco-compare header button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 8px; padding: 5px 7px; cursor: pointer; display: inline-flex; }
+.theme-day .eco-pop > .panel { background: #e3ddd2; }
+.theme-day .eco-pop { box-shadow: 0 24px 60px rgba(60, 50, 35, .25); }
+.dense-mode.theme-night .eco-pop > .panel { background: #14070a; }
+@media (max-width: 760px) {
+  .app-shell .eco-strip { flex-wrap: wrap; row-gap: 8px; }
+  .app-shell .eco-strip > h2 { flex: 1 1 auto; }
+  .app-shell .eco-chips { order: 3; flex-basis: 100%; }
+}

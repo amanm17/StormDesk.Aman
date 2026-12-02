@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Globe2, Pencil, Pin, PinOff, Search, X } from 'lucide-react';
+import { Globe2, Pencil, Pin, PinOff, Search, Table2, X } from 'lucide-react';
 import type { Country, Mode } from '../lib/types';
 import { fmt, stressColour } from '../lib/weather';
 
@@ -141,63 +141,94 @@ function Picker({ countries, watch, toggle, reset, close }: {
   );
 }
 
+function CompareTable({ rows, open, setOpen, onClose }: {
+  rows: Country[]; open: string | null; setOpen: (iso: string | null) => void; onClose: () => void;
+}) {
+  return (
+    <section className="panel eco-compare" aria-label="Compare economies">
+      <header><strong>Compare</strong><button onClick={onClose} title="Close"><X size={14} /></button></header>
+      <div className="eco-table-wrap">
+        <table className="indicator-table eco-table">
+          <thead><tr><th>Economy</th><th>Score</th><th>Fund.</th><th>Ext.</th><th>Fiscal</th><th>Credit</th><th>FX</th><th>News</th><th>Infl.</th><th>Debt</th><th>CA</th></tr></thead>
+          <tbody>
+            {rows.map((c) => {
+              const i = c.indicators ?? {};
+              const n = (k: string, d = 1) => (i[k]?.value != null ? Number(i[k].value).toFixed(d) : '–');
+              const cell = (v: number | null | undefined) => <td style={{ color: v == null ? undefined : stressColour(v) }}>{v == null ? '–' : Math.round(v)}</td>;
+              return (
+                <tr key={c.iso3} className={open === c.iso3 ? 'active' : ''} onClick={() => setOpen(c.iso3)}>
+                  <td><span aria-hidden>{flag(c.iso2)}</span> {c.name}</td>
+                  <td style={{ color: stressColour(c.stress) }}><b>{Math.round(c.stress)}</b></td>
+                  {cell(c.components.fundamentals)}{cell(c.components.block_external)}{cell(c.components.block_fiscal)}
+                  {cell(c.components.block_credit)}{cell(c.components.currency)}{cell(c.components.news)}
+                  <td>{n('inflation')}</td><td>{n('gov_debt_gdp', 0)}</td><td>{n('current_account')}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * One compact row of chips. Detail card and comparison table float over the page below the strip,
+ * so opening them never pushes the globe or the dashboard down.
+ */
 export default function EconomyStrip({ countries, mode, onGlobe }: { countries: Country[]; mode: Mode; onGlobe: (name: string) => void }) {
   const { watch, setWatch, toggle } = useWatchlist();
   const [open, setOpen] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const [comparing, setComparing] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
   const byIso = useMemo(() => new Map(countries.map((c) => [c.iso3, c])), [countries]);
   const rows = watch.map((iso) => byIso.get(iso)).filter((c): c is Country => Boolean(c));
   const sel = open ? byIso.get(open) : undefined;
+
+  useEffect(() => {
+    if (!open && !comparing) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); setComparing(false); } };
+    const onDown = (e: MouseEvent) => { if (wrap.current && !wrap.current.contains(e.target as Node)) { setOpen(null); setComparing(false); } };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown); };
+  }, [open, comparing]);
+
   if (!countries.length) return null;
   return (
-    <div className="eco-wrap">
+    <div className="eco-wrap" ref={wrap}>
       <section className="panel eco-strip" aria-label="Key economies">
-        <div className="eco-strip-head">
-          <h2>Key economies</h2>
-          <button className="eco-edit" onClick={() => setEditing((e) => !e)} aria-expanded={editing}><Pencil size={13} /> Edit</button>
+        <h2>Key economies</h2>
+        <div className="eco-chips" role="list">
+          {rows.map((c) => (
+            <button key={c.iso3} role="listitem" className={`eco-chip${open === c.iso3 ? ' active' : ''}${c.data_quality === 'thin' ? ' thin' : ''}`}
+              onClick={() => { setComparing(false); setOpen(open === c.iso3 ? null : c.iso3); }} title={`${c.name}: ${Math.round(c.stress)} ${c.weather}`}>
+              <span className="eco-flag" aria-hidden>{flag(c.iso2)}</span>
+              <span className="eco-name">{shortName(c)}</span>
+              <b style={{ color: stressColour(c.stress) }}>{Math.round(c.stress)}</b>
+              {mode === 'dense' && c.components.currency != null && <small>FX {Math.round(c.components.currency)}</small>}
+              <i style={{ background: stressColour(c.stress) }} />
+            </button>
+          ))}
+        </div>
+        <div className="eco-tools">
+          <button className={`eco-edit${comparing ? ' on' : ''}`} onClick={() => { setOpen(null); setComparing((v) => !v); }} aria-expanded={comparing} title="Compare in a table">
+            <Table2 size={13} /> Compare
+          </button>
+          <button className="eco-edit" onClick={() => setEditing((e) => !e)} aria-expanded={editing} title="Choose economies"><Pencil size={13} /> Edit</button>
           {editing && <Picker countries={countries} watch={watch} toggle={toggle} reset={() => setWatch(DEFAULT_WATCH)} close={() => setEditing(false)} />}
         </div>
-        {mode === 'dense' ? (
-          <div className="eco-table-wrap">
-            <table className="indicator-table eco-table">
-              <thead><tr><th>Economy</th><th>Score</th><th>Fund.</th><th>Ext.</th><th>Fiscal</th><th>Credit</th><th>FX</th><th>News</th><th>Infl.</th><th>Debt</th><th>CA</th></tr></thead>
-              <tbody>
-                {rows.map((c) => {
-                  const i = c.indicators ?? {};
-                  const n = (k: string, d = 1) => (i[k]?.value != null ? Number(i[k].value).toFixed(d) : '–');
-                  const cell = (v: number | null | undefined) => <td style={{ color: v == null ? undefined : stressColour(v) }}>{v == null ? '–' : Math.round(v)}</td>;
-                  return (
-                    <tr key={c.iso3} className={open === c.iso3 ? 'active' : ''} onClick={() => setOpen(open === c.iso3 ? null : c.iso3)}>
-                      <td><span aria-hidden>{flag(c.iso2)}</span> {c.name}</td>
-                      <td style={{ color: stressColour(c.stress) }}><b>{Math.round(c.stress)}</b></td>
-                      {cell(c.components.fundamentals)}{cell(c.components.block_external)}{cell(c.components.block_fiscal)}
-                      {cell(c.components.block_credit)}{cell(c.components.currency)}{cell(c.components.news)}
-                      <td>{n('inflation')}</td><td>{n('gov_debt_gdp', 0)}</td><td>{n('current_account')}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <div className="eco-chips" role="list">
-            {rows.map((c) => (
-              <button key={c.iso3} role="listitem" className={`eco-chip${open === c.iso3 ? ' active' : ''}${c.data_quality === 'thin' ? ' thin' : ''}`}
-                onClick={() => setOpen(open === c.iso3 ? null : c.iso3)} title={`${c.name}: ${Math.round(c.stress)} ${c.weather}`}>
-                <span className="eco-flag" aria-hidden>{flag(c.iso2)}</span>
-                <span className="eco-name">{shortName(c)}</span>
-                <b style={{ color: stressColour(c.stress) }}>{Math.round(c.stress)}</b>
-                <i style={{ background: stressColour(c.stress) }} />
-              </button>
-            ))}
-          </div>
-        )}
       </section>
-      {sel && (
-        <EconomyCard c={sel} pinned={watch.includes(sel.iso3)} onPin={() => toggle(sel.iso3)}
-          onClose={() => setOpen(null)} onGlobe={() => onGlobe(sel.name)} />
+      {(sel || comparing) && (
+        <div className="eco-pop">
+          {comparing && <CompareTable rows={rows} open={open} setOpen={(iso) => { setComparing(false); setOpen(iso); }} onClose={() => setComparing(false)} />}
+          {sel && !comparing && (
+            <EconomyCard c={sel} pinned={watch.includes(sel.iso3)} onPin={() => toggle(sel.iso3)}
+              onClose={() => setOpen(null)} onGlobe={() => { setOpen(null); onGlobe(sel.name); }} />
+          )}
+        </div>
       )}
-      {sel === undefined && open && <p className="muted-note">No data for {open}.</p>}
       <span className="sr-only">{fmt(rows.length)} economies</span>
     </div>
   );
