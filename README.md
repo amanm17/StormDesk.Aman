@@ -93,11 +93,16 @@ Optional: a free `FRED_API_KEY` GitHub secret adds US CPI / jobs / GDP / PCE rel
    ```
 3. **Allow the bot to commit**: repo → Settings → Actions → General → Workflow permissions →
    *Read and write permissions* → Save.
-4. **Connect Cloudflare** (free): Cloudflare dashboard → Workers & Pages → Create → Import a repository →
-   pick `StormDesk.Aman`. Build command `npm run build`, deploy command `npx wrangler deploy`.
-   Every push, including each data refresh, now redeploys the site.
-5. **Run the first refresh**: repo → Actions → *Refresh StormDesk data* → Run workflow. After that it
-   runs by itself at 07:11, 13:11, 19:11 and 01:11 IST.
+4. **Let GitHub deploy to Cloudflare** (free). Cloudflare → My Profile → API Tokens → Create Token →
+   template *Edit Cloudflare Workers* → copy the token. Then GitHub repo → Settings → Secrets and
+   variables → Actions → add `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID`
+   (Workers & Pages overview, right-hand column). Every data refresh and every code push now deploys.
+5. **On-time refreshes** (free, recommended). GitHub → Settings → Developer settings → Fine-grained
+   tokens → new token, only `StormDesk.Aman`, permission *Actions: Read and write*. Then
+   `npx wrangler secret put GH_TOKEN` and paste it. The Worker's cron starts the refresh on time;
+   GitHub's own schedule stays as a backup.
+6. **Run the first refresh**: repo → Actions → *Refresh StormDesk data* → Run workflow (tick *force*).
+   After that it runs by itself four times a day (about 07:20, 13:20, 19:20 and 01:20 IST).
 
 ## Run locally
 

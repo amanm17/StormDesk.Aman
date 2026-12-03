@@ -1,11 +1,22 @@
 {
-  // Cloudflare Workers static assets (free plan). Cloudflare builds and deploys every push
-  // to main, so each scheduled data refresh redeploys the site. Same setup as HStat.India.
+  // Cloudflare Workers, free plan. The Worker serves the static site from ./dist and, on the
+  // cron below, starts the GitHub data refresh (worker/index.ts). Deploys come from GitHub
+  // Actions (refresh.yml after each data refresh, ci.yml after each code push).
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "stormdesk-aman",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-25",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
+  },
+  "triggers": {
+    // UTC. 07:20, 13:20, 19:20 and 01:20 IST; GitHub's own schedule (:41) is the backup.
+    "crons": ["50 1,7,13,19 * * *"]
+  },
+  "vars": {
+    "GH_REPO": "amanm17/StormDesk.Aman",
+    "GH_WORKFLOW": "refresh.yml"
   }
 }

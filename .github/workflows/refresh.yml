@@ -5,15 +5,20 @@ name: Refresh StormDesk data
 #   07:41 UTC = 13:11 IST  (GDELT publishes yesterday's file at ~07:00 UTC)
 #   13:41 UTC = 19:11 IST  (US open, FRED overnight updates)
 #   19:41 UTC = 01:11 IST  (after US close)
-# GitHub may delay or skip scheduled runs under load; the site warns when data is old.
-# Each run fetches every free source, re-scores, and commits the new JSON. Cloudflare
-# redeploys on every push, so a refresh is a deploy. Cost: zero (no keys, no subscriptions).
+# GitHub delays or drops scheduled runs under load, so the Cloudflare Worker also starts this
+# workflow on the same schedule (worker/index.ts). Whichever arrives second finds a refresh
+# under 3 hours old and stops. Each run fetches every free source, re-scores, commits the
+# JSON, then builds and deploys the site to Cloudflare. Cost: zero.
 
 on:
   schedule:
     - cron: "41 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
+      force:
+        description: "Run even if the last refresh is under 3 hours old"
+        type: boolean
+        default: false
       skip_gdelt:
         description: "Skip GDELT downloads this run (use stored news history)"
         type: boolean
@@ -34,18 +39,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Skip if refreshed recently
+        id: guard
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime, pathlib
+          p = pathlib.Path("public/data/refresh_status.json")
+          fresh = False
+          if p.exists() and "${{ inputs.force }}" != "true":
+              s = json.loads(p.read_text()).get("last_success")
+              if s:
+                  age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(s)
+                  fresh = age < datetime.timedelta(hours=3)
+          print(f"skip={'true' if fresh else 'false'}")
+          PY
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Unit tests
+        if: steps.guard.outputs.skip != 'true'
         run: python -m unittest discover tests
 
       - name: Run pipeline
+        if: steps.guard.outputs.skip != 'true'
         id: pipeline
         env:
           # Optional, free: adds US CPI/jobs/GDP release dates to Event Watch.
@@ -58,11 +82,12 @@ jobs:
           fi
 
       - name: Record run status
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         run: python -m pipeline.status "${{ job.status }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Commit refreshed data
-        if: always()
+        id: commit
+        if: always() && steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "stormdesk-bot"
           git config user.email "stormdesk-bot@users.noreply.github.com"
@@ -75,8 +100,10 @@ jobs:
           fi
           if git diff --cached --quiet; then
             echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           if [ "${{ job.status }}" = "success" ]; then
             GLOBAL=$(python -c "import json;s=json.load(open('public/data/latest_snapshot.json'));print(f\"{s['global']['score']} {s['global']['weather']}\")")
             MSG="data: refresh $(date -u +%Y-%m-%dT%H:%MZ) · global ${GLOBAL}"
@@ -86,6 +113,29 @@ jobs:
           git commit -m "$MSG"
           git pull --rebase --autostash origin main || true
           git push
+
+      # Deploy straight from here: a push made with GITHUB_TOKEN does not start other workflows,
+      # and this does not depend on Cloudflare's Git connection. Needs two repo secrets,
+      # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see README); skipped without them.
+      - uses: actions/setup-node@v4
+        if: success() && steps.commit.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and deploy site
+        if: success() && steps.commit.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN not set; data committed but the site was not deployed."
+            exit 0
+          fi
+          npm ci
+          npm run build
+          npx wrangler deploy
 
       - name: Open or update failure issue
         if: failure()
