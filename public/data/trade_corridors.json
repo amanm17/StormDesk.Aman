@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T09:27:50+00:00",
+ "generated_at": "2026-12-06T21:29:23+00:00",
  "source": "UN Comtrade public preview, GDELT 1.0 bilateral events, StormDesk country and asset-class scores",
  "note": "0.40 endpoint + 0.60 √(exposure × hazard)",
  "corridor_count": 14,
