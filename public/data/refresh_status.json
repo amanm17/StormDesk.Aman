@@ -1,9 +1,9 @@
 {
- "last_attempt": "2026-12-05T21:30:01+00:00",
+ "last_attempt": "2026-12-06T09:28:25+00:00",
  "last_outcome": "success",
- "last_success": "2026-12-05T21:30:01+00:00",
+ "last_success": "2026-12-06T09:28:25+00:00",
  "consecutive_failures": 0,
- "run_url": "https://github.com/amanm17/StormDesk.Aman/actions/runs/47571393409",
+ "run_url": "https://github.com/amanm17/StormDesk.Aman/actions/runs/47633155204",
  "expected_interval_hours": 6,
  "degraded_sources": []
 }
