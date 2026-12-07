@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T21:29:27+00:00",
+ "generated_at": "2026-12-07T10:31:20+00:00",
  "source": "Official central-bank calendars",
  "reviewed_on": "2026-11-25",
  "calendar_sources": {
@@ -44,7 +44,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision + projections",
    "importance": 96,
-   "days_until": 3,
+   "days_until": 2,
    "event_pressure": 69.1,
    "weather": "Rain watch"
   },
@@ -54,7 +54,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 11,
+   "days_until": 10,
    "event_pressure": 23.4,
    "weather": "Background"
   },
@@ -64,7 +64,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 11,
+   "days_until": 10,
    "event_pressure": 22.9,
    "weather": "Background"
   },
@@ -74,7 +74,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 12,
+   "days_until": 11,
    "event_pressure": 21.8,
    "weather": "Background"
   },
@@ -84,7 +84,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 47,
+   "days_until": 46,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -94,7 +94,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 52,
+   "days_until": 51,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -104,7 +104,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 60,
+   "days_until": 59,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -114,7 +114,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 60,
+   "days_until": 59,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -124,7 +124,7 @@
    "source": "Reserve Bank of India",
    "event": "RBI MPC policy decision",
    "importance": 85,
-   "days_until": 61,
+   "days_until": 60,
    "event_pressure": 8.5,
    "weather": "Background"
   },
@@ -134,7 +134,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 101,
+   "days_until": 100,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -144,7 +144,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 102,
+   "days_until": 101,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -154,7 +154,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 102,
+   "days_until": 101,
    "event_pressure": 8.8,
    "weather": "Background"
   }
@@ -166,7 +166,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision + projections",
    "importance": 96,
-   "days_until": 3,
+   "days_until": 2,
    "event_pressure": 69.1,
    "weather": "Rain watch"
   },
@@ -176,7 +176,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 11,
+   "days_until": 10,
    "event_pressure": 23.4,
    "weather": "Background"
   },
@@ -186,7 +186,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 11,
+   "days_until": 10,
    "event_pressure": 22.9,
    "weather": "Background"
   },
@@ -196,7 +196,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 12,
+   "days_until": 11,
    "event_pressure": 21.8,
    "weather": "Background"
   },
@@ -206,7 +206,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 47,
+   "days_until": 46,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -216,7 +216,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 52,
+   "days_until": 51,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -226,7 +226,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 60,
+   "days_until": 59,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -236,7 +236,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 60,
+   "days_until": 59,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -246,7 +246,7 @@
    "source": "Reserve Bank of India",
    "event": "RBI MPC policy decision",
    "importance": 85,
-   "days_until": 61,
+   "days_until": 60,
    "event_pressure": 8.5,
    "weather": "Background"
   },
@@ -256,7 +256,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 101,
+   "days_until": 100,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -266,7 +266,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 102,
+   "days_until": 101,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -276,7 +276,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 102,
+   "days_until": 101,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -286,7 +286,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 102,
+   "days_until": 101,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -296,7 +296,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 143,
+   "days_until": 142,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -306,7 +306,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 143,
+   "days_until": 142,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -316,7 +316,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 144,
+   "days_until": 143,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -326,7 +326,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 144,
+   "days_until": 143,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -336,7 +336,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 185,
+   "days_until": 184,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -346,7 +346,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 186,
+   "days_until": 185,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -356,7 +356,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 187,
+   "days_until": 186,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -366,7 +366,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 193,
+   "days_until": 192,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -376,7 +376,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 228,
+   "days_until": 227,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -386,7 +386,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 228,
+   "days_until": 227,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -396,7 +396,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 234,
+   "days_until": 233,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -406,7 +406,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 235,
+   "days_until": 234,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -416,7 +416,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 277,
+   "days_until": 276,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -426,7 +426,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 283,
+   "days_until": 282,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -436,7 +436,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 284,
+   "days_until": 283,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -446,7 +446,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 290,
+   "days_until": 289,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -456,7 +456,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 325,
+   "days_until": 324,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -466,7 +466,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 326,
+   "days_until": 325,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -476,7 +476,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 327,
+   "days_until": 326,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -486,7 +486,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 333,
+   "days_until": 332,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -496,7 +496,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 346,
+   "days_until": 345,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -506,7 +506,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 375,
+   "days_until": 374,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -516,7 +516,7 @@
    "source": "Bank of England",
    "event": "BoE Bank Rate announcement",
    "importance": 88,
-   "days_until": 375,
+   "days_until": 374,
    "event_pressure": 8.8,
    "weather": "Background"
   },
@@ -526,7 +526,7 @@
    "source": "Bank of Japan",
    "event": "BoJ policy decision",
    "importance": 84,
-   "days_until": 376,
+   "days_until": 375,
    "event_pressure": 8.4,
    "weather": "Background"
   },
@@ -536,7 +536,7 @@
    "source": "Federal Reserve",
    "event": "FOMC decision",
    "importance": 92,
-   "days_until": 416,
+   "days_until": 415,
    "event_pressure": 9.2,
    "weather": "Background"
   },
@@ -546,7 +546,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 424,
+   "days_until": 423,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -556,7 +556,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 473,
+   "days_until": 472,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -566,7 +566,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 515,
+   "days_until": 514,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -576,7 +576,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 550,
+   "days_until": 549,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -586,7 +586,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 592,
+   "days_until": 591,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -596,7 +596,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 641,
+   "days_until": 640,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -606,7 +606,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 676,
+   "days_until": 675,
    "event_pressure": 9.0,
    "weather": "Background"
   },
@@ -616,7 +616,7 @@
    "source": "European Central Bank",
    "event": "ECB policy decision",
    "importance": 90,
-   "days_until": 732,
+   "days_until": 731,
    "event_pressure": 9.0,
    "weather": "Background"
   }
