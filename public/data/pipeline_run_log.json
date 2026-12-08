@@ -1,15 +1,15 @@
 {
- "started_at": "2026-12-07T10:30:33+00:00",
+ "started_at": "2026-12-08T03:10:10+00:00",
  "steps": [
   {
    "name": "fetch FRED",
    "status": "ok",
-   "seconds": 28.1
+   "seconds": 14.6
   },
   {
    "name": "fetch Frankfurter",
    "status": "ok",
-   "seconds": 1.2
+   "seconds": 0.7
   },
   {
    "name": "fetch CoinGecko",
@@ -19,12 +19,12 @@
   {
    "name": "fetch GDELT",
    "status": "ok",
-   "seconds": 0.6
+   "seconds": 0.1
   },
   {
    "name": "score",
    "status": "ok",
-   "seconds": 0.9
+   "seconds": 1.3
   },
   {
    "name": "fetch World Bank",
@@ -34,7 +34,7 @@
   {
    "name": "countries",
    "status": "ok",
-   "seconds": 0.4
+   "seconds": 0.6
   },
   {
    "name": "fetch UN Comtrade",
@@ -49,34 +49,34 @@
   {
    "name": "events",
    "status": "ok",
-   "seconds": 2.8
+   "seconds": 3.4
   },
   {
    "name": "forecast",
    "status": "ok",
-   "seconds": 12.7
+   "seconds": 19.9
   },
   {
    "name": "regime",
    "status": "ok",
-   "seconds": 1.0
+   "seconds": 1.4
   },
   {
    "name": "scenarios",
    "status": "ok",
-   "seconds": 4.2
+   "seconds": 6.8
   }
  ],
- "finished_at": "2026-12-07T10:31:51+00:00",
- "seconds": 77.8,
+ "finished_at": "2026-12-08T03:11:33+00:00",
+ "seconds": 83.4,
  "status": "ok",
- "global": 42.6,
+ "global": 44.4,
  "weather": "Rain",
  "health": {
-  "live_count": 7,
-  "proxy_or_partial_count": 0,
+  "live_count": 6,
+  "proxy_or_partial_count": 1,
   "blocked_or_missing_count": 0,
-  "average_confidence": 90,
+  "average_confidence": 83,
   "overall_health": "Operational"
  }
 }
