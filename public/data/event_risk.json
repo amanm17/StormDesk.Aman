@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T03:10:43+00:00",
+ "generated_at": "2026-12-08T19:46:39+00:00",
  "source": "Official central-bank calendars",
  "reviewed_on": "2026-11-25",
  "calendar_sources": {
@@ -31,8 +31,8 @@
    "through": "2027-12-17"
   },
   "Reserve Bank of India": {
-   "status": "kept stored dates",
-   "reason": "RuntimeError: GET failed after 3 tries: HTTP Error 418: Unknown Code"
+   "status": "no new schedule",
+   "count": 0
   }
  },
  "event_risk_score": 47.5,
@@ -622,8 +622,6 @@
   }
  ],
  "needs_update": false,
- "errors": [
-  "Reserve Bank of India: RuntimeError: GET failed after 3 tries: HTTP Error 418: Unknown Code"
- ],
+ "errors": [],
  "model_note": "Calendar pressure, not an outcome forecast"
 }
