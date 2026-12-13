@@ -1,6 +1,6 @@
 {
  "schema_version": "3.0.0",
- "generated_at": "2026-12-12T10:21:36+00:00",
+ "generated_at": "2026-12-13T05:26:03+00:00",
  "as_of": "2026-12-11",
  "product": {
   "name": "StormDesk",
@@ -11,7 +11,7 @@
   "score": 43.7,
   "weather": "Rain",
   "band_raw": "Rain",
-  "confidence": 98,
+  "confidence": 97,
   "ciss": 0.1381,
   "systemic_share": 50.7,
   "breadth": 66.7,
@@ -345,7 +345,7 @@
    "title": "Funding",
    "score": 65.8,
    "weather": "Storm Watch",
-   "confidence": 95,
+   "confidence": 94,
    "weight_in_global": 0.167,
    "core": true,
    "share_of_index": 21.2,
@@ -1340,7 +1340,7 @@
    "title": "Commodities",
    "score": 62.7,
    "weather": "Storm Watch",
-   "confidence": 96,
+   "confidence": 95,
    "weight_in_global": 0.167,
    "core": true,
    "share_of_index": 5.8,
@@ -1766,7 +1766,7 @@
    "stress_5d_ago": 55.927,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -2108,7 +2108,7 @@
    "stress_5d_ago": 79.315,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -2450,7 +2450,7 @@
    "stress_5d_ago": 66.922,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -2792,7 +2792,7 @@
    "stress_5d_ago": 54.268,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -3134,7 +3134,7 @@
    "stress_5d_ago": 4.4,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -3476,7 +3476,7 @@
    "stress_5d_ago": 92.434,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -3818,7 +3818,7 @@
    "stress_5d_ago": 77.336,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -4160,7 +4160,7 @@
    "stress_5d_ago": 98.991,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -4502,7 +4502,7 @@
    "stress_5d_ago": 83.12,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -4844,7 +4844,7 @@
    "stress_5d_ago": 80.528,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -4937,7 +4937,7 @@
     26702.9,
     26008.9,
     25955.3,
-    26169.38,
+    26169.4,
     26477.81,
     26549.85,
     26184.72,
@@ -5186,7 +5186,7 @@
    "stress_5d_ago": 69.664,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -5528,7 +5528,7 @@
    "stress_5d_ago": 88.077,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -5870,7 +5870,7 @@
    "stress_5d_ago": 77.629,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -6212,7 +6212,7 @@
    "stress_5d_ago": 37.509,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 8,
+   "age_days": 9,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -6554,7 +6554,7 @@
    "stress_5d_ago": 61.779,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 8,
+   "age_days": 9,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -6894,9 +6894,9 @@
    "level_percentile": 84.788,
    "stress": 53.672,
    "stress_5d_ago": 53.672,
-   "confidence": 89,
-   "freshness": 76,
-   "age_days": 8,
+   "confidence": 87,
+   "freshness": 71,
+   "age_days": 9,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -7236,9 +7236,9 @@
    "level_percentile": 77.513,
    "stress": 44.181,
    "stress_5d_ago": 42.972,
-   "confidence": 99,
-   "freshness": 100,
-   "age_days": 4,
+   "confidence": 96,
+   "freshness": 94,
+   "age_days": 5,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -7578,9 +7578,9 @@
    "level_percentile": 87.566,
    "stress": 82.603,
    "stress_5d_ago": 60.555,
-   "confidence": 99,
-   "freshness": 100,
-   "age_days": 4,
+   "confidence": 96,
+   "freshness": 94,
+   "age_days": 5,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -7922,7 +7922,7 @@
    "stress_5d_ago": 67.445,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 2,
+   "age_days": 3,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -8262,9 +8262,9 @@
    "level_percentile": 63.823,
    "stress": 59.712,
    "stress_5d_ago": 41.981,
-   "confidence": 99,
-   "freshness": 100,
-   "age_days": 4,
+   "confidence": 96,
+   "freshness": 94,
+   "age_days": 5,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
@@ -8591,17 +8591,17 @@
    "note": "Spot XAU/USD from gold-api.com, stored each run; PAX Gold token fills the history before that.",
    "role": "core",
    "available": true,
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "value": 3731.419922,
-   "change_1d": 0.375,
-   "change_20d": 5.131,
-   "z": 0.914,
-   "P": 4.188,
-   "M": 81.974,
-   "V": 61.29,
+   "change_1d": -0.0,
+   "change_20d": 4.428,
+   "z": 0.8,
+   "P": 4.178,
+   "M": 78.805,
+   "V": 60.59,
    "C": 41.072,
    "N": null,
-   "level_percentile": 4.188,
+   "level_percentile": 4.178,
    "stress": 71.583,
    "stress_5d_ago": 69.039,
    "confidence": 86,
@@ -8613,7 +8613,6 @@
    "display": "$3,731",
    "weather": "Storm Watch",
    "values": [
-    4376.1385,
     4375.2076,
     4365.2994,
     4415.7615,
@@ -8732,10 +8731,10 @@
     3774.76,
     3784.19,
     3717.47,
+    3731.42,
     3731.4199
    ],
    "value_dates": [
-    "2026-08-15",
     "2026-08-16",
     "2026-08-17",
     "2026-08-18",
@@ -8854,7 +8853,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
    ],
    "stress_series": [
     33.6,
@@ -8948,7 +8948,7 @@
    "stress_5d_ago": 47.133,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -9290,7 +9290,7 @@
    "stress_5d_ago": 37.848,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -9632,7 +9632,7 @@
    "stress_5d_ago": 44.948,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -9974,7 +9974,7 @@
    "stress_5d_ago": 44.535,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -10316,7 +10316,7 @@
    "stress_5d_ago": 49.389,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -10658,7 +10658,7 @@
    "stress_5d_ago": 85.919,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -11000,7 +11000,7 @@
    "stress_5d_ago": 64.078,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -11342,7 +11342,7 @@
    "stress_5d_ago": 86.653,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -11684,7 +11684,7 @@
    "stress_5d_ago": 47.246,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -12026,7 +12026,7 @@
    "stress_5d_ago": 22.65,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
@@ -12353,17 +12353,17 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-12",
-   "value": 47664.31424627605,
-   "change_1d": 1.631,
-   "change_20d": -20.72,
-   "z": -1.577,
-   "P": 98.168,
-   "M": 94.256,
-   "V": 99.731,
+   "date": "2026-12-13",
+   "value": 48383.35638890502,
+   "change_1d": 3.059,
+   "change_20d": -20.906,
+   "z": -1.584,
+   "P": 97.911,
+   "M": 94.337,
+   "V": 99.732,
    "C": 41.072,
    "N": null,
-   "level_percentile": 1.832,
+   "level_percentile": 2.089,
    "stress": 99.586,
    "stress_5d_ago": 96.291,
    "confidence": 86,
@@ -12372,10 +12372,9 @@
    "reliability": 85,
    "completeness": 51,
    "fetch": "live",
-   "display": "$47,664",
+   "display": "$48,383",
    "weather": "Hurricane",
    "values": [
-    62984.2896,
     63031.0483,
     62843.7037,
     64491.3453,
@@ -12494,10 +12493,10 @@
     47300.2762,
     50425.1565,
     46899.5361,
-    47664.3142
+    46947.1386,
+    48383.3564
    ],
    "value_dates": [
-    "2026-08-15",
     "2026-08-16",
     "2026-08-17",
     "2026-08-18",
@@ -12616,7 +12615,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
    ],
    "stress_series": [
     37.4,
@@ -12695,17 +12695,17 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-12",
-   "value": 1461.2408336528147,
-   "change_1d": 0.869,
-   "change_20d": -13.169,
-   "z": -0.719,
-   "P": 98.168,
-   "M": 76.381,
-   "V": 86.828,
+   "date": "2026-12-13",
+   "value": 1485.166774191979,
+   "change_1d": 2.49,
+   "change_20d": -13.734,
+   "z": -0.755,
+   "P": 97.911,
+   "M": 77.481,
+   "V": 86.863,
    "C": 41.072,
    "N": null,
-   "level_percentile": 1.832,
+   "level_percentile": 2.089,
    "stress": 93.649,
    "stress_5d_ago": 76.617,
    "confidence": 86,
@@ -12714,10 +12714,9 @@
    "reliability": 85,
    "completeness": 51,
    "fetch": "live",
-   "display": "$1,461",
+   "display": "$1,485",
    "weather": "Hurricane",
    "values": [
-    1880.3285,
     1880.9592,
     1874.4019,
     1912.2735,
@@ -12836,10 +12835,10 @@
     1428.5799,
     1509.9988,
     1448.6456,
-    1461.2408
+    1449.0855,
+    1485.1668
    ],
    "value_dates": [
-    "2026-08-15",
     "2026-08-16",
     "2026-08-17",
     "2026-08-18",
@@ -12958,7 +12957,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
    ],
    "stress_series": [
     28.2,
@@ -13038,7 +13038,7 @@
    "role": "core",
    "available": true,
    "date": "2026-12-11",
-   "value": 2.0016719301504735,
+   "value": 2.00167,
    "change_1d": -0.047,
    "change_20d": 0.199,
    "z": 0.355,
@@ -13052,7 +13052,7 @@
    "stress_5d_ago": 13.0,
    "confidence": 78,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 70,
    "completeness": 29,
    "fetch": "live",
@@ -13354,7 +13354,7 @@
    "role": "core",
    "available": true,
    "date": "2026-12-11",
-   "value": -1.9470394867504754,
+   "value": -1.94704,
    "change_1d": 0.112,
    "change_20d": 0.739,
    "z": 1.828,
@@ -13368,7 +13368,7 @@
    "stress_5d_ago": 69.0,
    "confidence": 78,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 70,
    "completeness": 29,
    "fetch": "live",
@@ -13670,7 +13670,7 @@
    "role": "core",
    "available": true,
    "date": "2026-12-11",
-   "value": 12.171614403546382,
+   "value": 12.1716,
    "change_1d": -0.557,
    "change_20d": -1.605,
    "z": -1.701,
@@ -13684,7 +13684,7 @@
    "stress_5d_ago": 39.0,
    "confidence": 78,
    "freshness": 100,
-   "age_days": 1,
+   "age_days": 2,
    "reliability": 70,
    "completeness": 29,
    "fetch": "live",
@@ -14062,10 +14062,10 @@
    "label": "Gold",
    "value": 3731.419922,
    "display": "$3,731",
-   "change": 0.4,
+   "change": -0.0,
    "change_unit": "%",
    "direction": "up",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "Coingecko",
    "weather": "Storm Watch"
   },
@@ -14096,24 +14096,24 @@
   {
    "key": "btc",
    "label": "Bitcoin",
-   "value": 47664.31424627605,
-   "display": "$47,664",
-   "change": 1.6,
+   "value": 48383.35638890502,
+   "display": "$48,383",
+   "change": 3.1,
    "change_unit": "%",
    "direction": "down",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "Coingecko",
    "weather": "Hurricane"
   },
   {
    "key": "eth",
    "label": "Ether",
-   "value": 1461.2408336528147,
-   "display": "$1,461",
-   "change": 0.9,
+   "value": 1485.166774191979,
+   "display": "$1,485",
+   "change": 2.5,
    "change_unit": "%",
    "direction": "down",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "source": "Coingecko",
    "weather": "Hurricane"
   }
@@ -14157,7 +14157,7 @@
   {
    "severity": "high",
    "category": "crypto",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "text": "Bitcoin: stress 100, top 5% of its history since 2025",
    "key": "btc"
   }
@@ -25020,7 +25020,7 @@
        "credit": 70.1,
        "equities": 88.4,
        "fx": 65.7,
-       "commodities": 61.4,
+       "commodities": 60.3,
        "crypto": 100.0,
        "news": 25.6
       },
@@ -25035,12 +25035,12 @@
        "credit": 67.8,
        "equities": 86.6,
        "fx": 56.0,
-       "commodities": 60.5,
+       "commodities": 59.4,
        "crypto": 99.1,
        "news": 25.6
       },
-      "global": 49.9,
-      "global_stressed": 54.4
+      "global": 49.8,
+      "global_stressed": 54.3
      },
      {
       "shock": -10,
@@ -25050,12 +25050,12 @@
        "credit": 66.8,
        "equities": 85.5,
        "fx": 51.6,
-       "commodities": 61.0,
-       "crypto": 98.4,
+       "commodities": 60.3,
+       "crypto": 98.5,
        "news": 25.6
       },
-      "global": 46.8,
-      "global_stressed": 50.0
+      "global": 46.7,
+      "global_stressed": 49.9
      },
      {
       "shock": 0,
@@ -25080,12 +25080,12 @@
        "credit": 65.4,
        "equities": 82.9,
        "fx": 46.4,
-       "commodities": 67.9,
+       "commodities": 67.6,
        "crypto": 96.2,
        "news": 25.6
       },
-      "global": 43.6,
-      "global_stressed": 43.8
+      "global": 43.5,
+      "global_stressed": 43.9
      },
      {
       "shock": 20,
@@ -25095,12 +25095,12 @@
        "credit": 65.1,
        "equities": 81.5,
        "fx": 44.3,
-       "commodities": 71.6,
-       "crypto": 96.9,
+       "commodities": 70.8,
+       "crypto": 96.6,
        "news": 25.6
       },
       "global": 42.5,
-      "global_stressed": 44.2
+      "global_stressed": 44.3
      },
      {
       "shock": 30,
@@ -25110,12 +25110,12 @@
        "credit": 65.2,
        "equities": 79.8,
        "fx": 44.4,
-       "commodities": 72.4,
-       "crypto": 96.0,
+       "commodities": 71.7,
+       "crypto": 95.5,
        "news": 25.6
       },
-      "global": 43.1,
-      "global_stressed": 43.5
+      "global": 43.0,
+      "global_stressed": 43.6
      },
      {
       "shock": 50,
@@ -25125,12 +25125,12 @@
        "credit": 65.1,
        "equities": 76.2,
        "fx": 47.5,
-       "commodities": 73.9,
-       "crypto": 91.6,
+       "commodities": 73.2,
+       "crypto": 90.2,
        "news": 25.6
       },
       "global": 46.9,
-      "global_stressed": 47.6
+      "global_stressed": 47.5
      }
     ]
    },
@@ -25150,12 +25150,12 @@
        "credit": 75.9,
        "equities": 87.4,
        "fx": 54.9,
-       "commodities": 62.0,
+       "commodities": 61.3,
        "crypto": 100.0,
        "news": 25.6
       },
       "global": 54.3,
-      "global_stressed": 63.8
+      "global_stressed": 63.7
      },
      {
       "shock": -50,
@@ -25165,7 +25165,7 @@
        "credit": 71.5,
        "equities": 86.0,
        "fx": 50.8,
-       "commodities": 60.8,
+       "commodities": 60.1,
        "crypto": 99.1,
        "news": 25.6
       },
@@ -25180,12 +25180,12 @@
        "credit": 68.6,
        "equities": 85.2,
        "fx": 46.1,
-       "commodities": 60.6,
-       "crypto": 98.0,
+       "commodities": 60.3,
+       "crypto": 98.2,
        "news": 25.6
       },
       "global": 49.6,
-      "global_stressed": 54.0
+      "global_stressed": 53.9
      },
      {
       "shock": 0,
@@ -25210,11 +25210,11 @@
        "credit": 64.2,
        "equities": 83.1,
        "fx": 52.5,
-       "commodities": 64.4,
-       "crypto": 96.2,
+       "commodities": 63.8,
+       "crypto": 96.3,
        "news": 25.6
       },
-      "global": 45.8,
+      "global": 45.7,
       "global_stressed": 49.6
      },
      {
@@ -25225,12 +25225,12 @@
        "credit": 62.5,
        "equities": 81.9,
        "fx": 56.9,
-       "commodities": 66.8,
-       "crypto": 97.0,
+       "commodities": 65.9,
+       "crypto": 96.6,
        "news": 25.6
       },
       "global": 50.5,
-      "global_stressed": 57.8
+      "global_stressed": 57.7
      },
      {
       "shock": 100,
@@ -25240,12 +25240,12 @@
        "credit": 59.6,
        "equities": 79.1,
        "fx": 60.9,
-       "commodities": 70.1,
-       "crypto": 95.1,
+       "commodities": 69.2,
+       "crypto": 94.6,
        "news": 25.6
       },
       "global": 53.3,
-      "global_stressed": 68.2
+      "global_stressed": 68.1
      },
      {
       "shock": 150,
@@ -25255,8 +25255,8 @@
        "credit": 57.2,
        "equities": 75.6,
        "fx": 64.1,
-       "commodities": 71.0,
-       "crypto": 88.7,
+       "commodities": 69.7,
+       "crypto": 87.4,
        "news": 25.6
       },
       "global": 53.6,
@@ -25281,7 +25281,7 @@
        "equities": 61.5,
        "fx": 62.9,
        "commodities": 73.4,
-       "crypto": 96.7,
+       "crypto": 96.5,
        "news": 25.6
       },
       "global": 39.2,
@@ -25295,8 +25295,8 @@
        "credit": 63.2,
        "equities": 75.7,
        "fx": 56.1,
-       "commodities": 69.5,
-       "crypto": 96.1,
+       "commodities": 69.4,
+       "crypto": 96.0,
        "news": 25.6
       },
       "global": 43.5,
@@ -25325,7 +25325,7 @@
        "credit": 68.5,
        "equities": 87.6,
        "fx": 76.2,
-       "commodities": 61.7,
+       "commodities": 60.4,
        "crypto": 97.4,
        "news": 25.6
       },
@@ -25340,8 +25340,8 @@
        "credit": 71.6,
        "equities": 90.5,
        "fx": 91.2,
-       "commodities": 58.9,
-       "crypto": 98.2,
+       "commodities": 58.6,
+       "crypto": 98.3,
        "news": 25.6
       },
       "global": 53.3,
@@ -25395,8 +25395,8 @@
        "credit": 56.8,
        "equities": 61.7,
        "fx": 46.5,
-       "commodities": 59.2,
-       "crypto": 96.2,
+       "commodities": 58.5,
+       "crypto": 96.3,
        "news": 25.6
       },
       "global": 36.9,
@@ -25410,8 +25410,8 @@
        "credit": 62.3,
        "equities": 75.9,
        "fx": 46.3,
-       "commodities": 59.7,
-       "crypto": 95.7,
+       "commodities": 59.4,
+       "crypto": 95.9,
        "news": 25.6
       },
       "global": 40.3,
@@ -25440,12 +25440,12 @@
        "credit": 69.5,
        "equities": 88.9,
        "fx": 54.0,
-       "commodities": 63.3,
+       "commodities": 62.6,
        "crypto": 97.4,
        "news": 25.6
       },
       "global": 48.4,
-      "global_stressed": 53.0
+      "global_stressed": 52.9
      },
      {
       "shock": 10,
@@ -25455,8 +25455,8 @@
        "credit": 72.8,
        "equities": 92.3,
        "fx": 61.9,
-       "commodities": 64.5,
-       "crypto": 98.1,
+       "commodities": 63.6,
+       "crypto": 98.2,
        "news": 25.6
       },
       "global": 52.7,
@@ -25470,7 +25470,7 @@
        "credit": 77.8,
        "equities": 95.8,
        "fx": 76.3,
-       "commodities": 65.4,
+       "commodities": 64.5,
        "crypto": 99.1,
        "news": 25.6
       },
@@ -25485,12 +25485,12 @@
        "credit": 81.1,
        "equities": 97.3,
        "fx": 86.1,
-       "commodities": 63.8,
+       "commodities": 62.5,
        "crypto": 100.0,
        "news": 25.6
       },
-      "global": 62.0,
-      "global_stressed": 82.6
+      "global": 61.9,
+      "global_stressed": 82.5
      }
     ]
    },
@@ -25510,11 +25510,11 @@
        "credit": 59.5,
        "equities": 69.9,
        "fx": 49.0,
-       "commodities": 63.4,
-       "crypto": 95.7,
+       "commodities": 62.5,
+       "crypto": 95.9,
        "news": 25.6
       },
-      "global": 42.5,
+      "global": 42.3,
       "global_stressed": 41.4
      },
      {
@@ -25525,7 +25525,7 @@
        "credit": 62.2,
        "equities": 78.6,
        "fx": 46.5,
-       "commodities": 61.8,
+       "commodities": 60.9,
        "crypto": 95.9,
        "news": 25.6
       },
@@ -25555,12 +25555,12 @@
        "credit": 72.8,
        "equities": 88.1,
        "fx": 56.2,
-       "commodities": 62.5,
-       "crypto": 96.9,
+       "commodities": 61.5,
+       "crypto": 97.2,
        "news": 25.6
       },
-      "global": 51.5,
-      "global_stressed": 56.5
+      "global": 51.4,
+      "global_stressed": 56.4
      },
      {
       "shock": 50,
@@ -25570,8 +25570,8 @@
        "credit": 78.0,
        "equities": 91.4,
        "fx": 67.9,
-       "commodities": 62.9,
-       "crypto": 97.4,
+       "commodities": 61.9,
+       "crypto": 97.5,
        "news": 25.6
       },
       "global": 56.7,
@@ -25585,8 +25585,8 @@
        "credit": 86.7,
        "equities": 95.0,
        "fx": 84.1,
-       "commodities": 63.4,
-       "crypto": 98.5,
+       "commodities": 62.5,
+       "crypto": 98.7,
        "news": 25.6
       },
       "global": 65.7,
@@ -25600,8 +25600,8 @@
        "credit": 98.7,
        "equities": 97.8,
        "fx": 95.3,
-       "commodities": 66.0,
-       "crypto": 99.2,
+       "commodities": 65.3,
+       "crypto": 99.5,
        "news": 25.6
       },
       "global": 72.7,
@@ -25625,7 +25625,7 @@
        "credit": 84.0,
        "equities": 97.9,
        "fx": 91.3,
-       "commodities": 58.9,
+       "commodities": 58.7,
        "crypto": 100.0,
        "news": 25.6
       },
@@ -25640,7 +25640,7 @@
        "credit": 79.8,
        "equities": 96.9,
        "fx": 83.2,
-       "commodities": 61.3,
+       "commodities": 61.0,
        "crypto": 100.0,
        "news": 25.6
       },
@@ -25655,12 +25655,12 @@
        "credit": 74.8,
        "equities": 93.5,
        "fx": 68.6,
-       "commodities": 64.3,
+       "commodities": 63.1,
        "crypto": 99.1,
        "news": 25.6
       },
       "global": 54.1,
-      "global_stressed": 71.1
+      "global_stressed": 71.0
      },
      {
       "shock": -5,
@@ -25670,12 +25670,12 @@
        "credit": 71.5,
        "equities": 90.1,
        "fx": 58.4,
-       "commodities": 63.3,
-       "crypto": 98.5,
+       "commodities": 62.2,
+       "crypto": 98.8,
        "news": 25.6
       },
       "global": 50.6,
-      "global_stressed": 57.1
+      "global_stressed": 57.0
      },
      {
       "shock": 0,
@@ -25700,12 +25700,12 @@
        "credit": 61.4,
        "equities": 78.6,
        "fx": 44.7,
-       "commodities": 61.5,
+       "commodities": 60.8,
        "crypto": 96.0,
        "news": 25.6
       },
-      "global": 41.2,
-      "global_stressed": 44.7
+      "global": 41.1,
+      "global_stressed": 44.9
      },
      {
       "shock": 10,
@@ -25715,8 +25715,8 @@
        "credit": 55.2,
        "equities": 66.7,
        "fx": 46.3,
-       "commodities": 62.1,
-       "crypto": 96.9,
+       "commodities": 61.6,
+       "crypto": 96.4,
        "news": 25.6
       },
       "global": 37.8,
@@ -25740,7 +25740,7 @@
        "credit": 70.4,
        "equities": 91.1,
        "fx": 66.1,
-       "commodities": 47.3,
+       "commodities": 46.3,
        "crypto": 100.0,
        "news": 25.6
       },
@@ -25755,7 +25755,7 @@
        "credit": 68.6,
        "equities": 88.3,
        "fx": 57.7,
-       "commodities": 52.9,
+       "commodities": 52.1,
        "crypto": 100.0,
        "news": 25.6
       },
@@ -25770,12 +25770,12 @@
        "credit": 67.1,
        "equities": 86.3,
        "fx": 51.9,
-       "commodities": 57.1,
+       "commodities": 56.2,
        "crypto": 99.1,
        "news": 25.6
       },
       "global": 47.0,
-      "global_stressed": 46.8
+      "global_stressed": 46.7
      },
      {
       "shock": 0,
@@ -25800,11 +25800,11 @@
        "credit": 64.1,
        "equities": 81.0,
        "fx": 46.1,
-       "commodities": 73.7,
-       "crypto": 95.7,
+       "commodities": 72.9,
+       "crypto": 95.3,
        "news": 25.6
       },
-      "global": 41.9,
+      "global": 41.8,
       "global_stressed": 45.5
      },
      {
@@ -25815,11 +25815,11 @@
        "credit": 62.4,
        "equities": 77.4,
        "fx": 46.8,
-       "commodities": 82.2,
-       "crypto": 89.4,
+       "commodities": 81.5,
+       "crypto": 88.0,
        "news": 25.6
       },
-      "global": 43.1,
+      "global": 43.0,
       "global_stressed": 44.4
      }
     ]
@@ -25982,7 +25982,7 @@
   "method": "Conditional expectation through the covariance of 20-day moves (normal and stressed periods); episodes replay each market's move between the dates on today's levels"
  },
  "event_risk": {
-  "generated_at": "2026-12-12T10:21:40+00:00",
+  "generated_at": "2026-12-13T05:26:07+00:00",
   "source": "Official central-bank calendars",
   "reviewed_on": "2026-11-25",
   "calendar_sources": {
@@ -26027,7 +26027,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 5,
+    "days_until": 4,
     "event_pressure": 43.2,
     "weather": "Cloud watch"
    },
@@ -26037,7 +26037,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 5,
+    "days_until": 4,
     "event_pressure": 42.2,
     "weather": "Cloud watch"
    },
@@ -26047,7 +26047,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 6,
+    "days_until": 5,
     "event_pressure": 40.3,
     "weather": "Cloud watch"
    },
@@ -26057,7 +26057,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 41,
+    "days_until": 40,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26067,7 +26067,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision",
     "importance": 92,
-    "days_until": 46,
+    "days_until": 45,
     "event_pressure": 9.2,
     "weather": "Background"
    },
@@ -26077,7 +26077,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 54,
+    "days_until": 53,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26087,7 +26087,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 54,
+    "days_until": 53,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26097,7 +26097,7 @@
     "source": "Reserve Bank of India",
     "event": "RBI MPC policy decision",
     "importance": 85,
-    "days_until": 55,
+    "days_until": 54,
     "event_pressure": 8.5,
     "weather": "Background"
    },
@@ -26107,7 +26107,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision + projections",
     "importance": 96,
-    "days_until": 95,
+    "days_until": 94,
     "event_pressure": 9.6,
     "weather": "Background"
    },
@@ -26117,7 +26117,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 96,
+    "days_until": 95,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26127,7 +26127,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 96,
+    "days_until": 95,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26137,7 +26137,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 96,
+    "days_until": 95,
     "event_pressure": 8.4,
     "weather": "Background"
    }
@@ -26149,7 +26149,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 5,
+    "days_until": 4,
     "event_pressure": 43.2,
     "weather": "Cloud watch"
    },
@@ -26159,7 +26159,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 5,
+    "days_until": 4,
     "event_pressure": 42.2,
     "weather": "Cloud watch"
    },
@@ -26169,7 +26169,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 6,
+    "days_until": 5,
     "event_pressure": 40.3,
     "weather": "Cloud watch"
    },
@@ -26179,7 +26179,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 41,
+    "days_until": 40,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26189,7 +26189,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision",
     "importance": 92,
-    "days_until": 46,
+    "days_until": 45,
     "event_pressure": 9.2,
     "weather": "Background"
    },
@@ -26199,7 +26199,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 54,
+    "days_until": 53,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26209,7 +26209,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 54,
+    "days_until": 53,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26219,7 +26219,7 @@
     "source": "Reserve Bank of India",
     "event": "RBI MPC policy decision",
     "importance": 85,
-    "days_until": 55,
+    "days_until": 54,
     "event_pressure": 8.5,
     "weather": "Background"
    },
@@ -26229,7 +26229,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision + projections",
     "importance": 96,
-    "days_until": 95,
+    "days_until": 94,
     "event_pressure": 9.6,
     "weather": "Background"
    },
@@ -26239,7 +26239,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 96,
+    "days_until": 95,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26249,7 +26249,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 96,
+    "days_until": 95,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26259,7 +26259,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 96,
+    "days_until": 95,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26269,7 +26269,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision",
     "importance": 92,
-    "days_until": 137,
+    "days_until": 136,
     "event_pressure": 9.2,
     "weather": "Background"
    },
@@ -26279,7 +26279,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 137,
+    "days_until": 136,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26289,7 +26289,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 138,
+    "days_until": 137,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26299,7 +26299,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 138,
+    "days_until": 137,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26309,7 +26309,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision + projections",
     "importance": 96,
-    "days_until": 179,
+    "days_until": 178,
     "event_pressure": 9.6,
     "weather": "Background"
    },
@@ -26319,7 +26319,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 180,
+    "days_until": 179,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26329,7 +26329,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 181,
+    "days_until": 180,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26339,7 +26339,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 187,
+    "days_until": 186,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26349,7 +26349,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 222,
+    "days_until": 221,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26359,7 +26359,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 222,
+    "days_until": 221,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26369,7 +26369,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision",
     "importance": 92,
-    "days_until": 228,
+    "days_until": 227,
     "event_pressure": 9.2,
     "weather": "Background"
    },
@@ -26379,7 +26379,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 229,
+    "days_until": 228,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26389,7 +26389,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 271,
+    "days_until": 270,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26399,7 +26399,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision + projections",
     "importance": 96,
-    "days_until": 277,
+    "days_until": 276,
     "event_pressure": 9.6,
     "weather": "Background"
    },
@@ -26409,7 +26409,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 278,
+    "days_until": 277,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26419,7 +26419,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 284,
+    "days_until": 283,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26429,7 +26429,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision",
     "importance": 92,
-    "days_until": 319,
+    "days_until": 318,
     "event_pressure": 9.2,
     "weather": "Background"
    },
@@ -26439,7 +26439,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 320,
+    "days_until": 319,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26449,7 +26449,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 321,
+    "days_until": 320,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26459,7 +26459,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 327,
+    "days_until": 326,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26469,7 +26469,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision + projections",
     "importance": 96,
-    "days_until": 340,
+    "days_until": 339,
     "event_pressure": 9.6,
     "weather": "Background"
    },
@@ -26479,7 +26479,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 369,
+    "days_until": 368,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26489,7 +26489,7 @@
     "source": "Bank of England",
     "event": "BoE Bank Rate announcement",
     "importance": 88,
-    "days_until": 369,
+    "days_until": 368,
     "event_pressure": 8.8,
     "weather": "Background"
    },
@@ -26499,7 +26499,7 @@
     "source": "Bank of Japan",
     "event": "BoJ policy decision",
     "importance": 84,
-    "days_until": 370,
+    "days_until": 369,
     "event_pressure": 8.4,
     "weather": "Background"
    },
@@ -26509,7 +26509,7 @@
     "source": "Federal Reserve",
     "event": "FOMC decision",
     "importance": 92,
-    "days_until": 410,
+    "days_until": 409,
     "event_pressure": 9.2,
     "weather": "Background"
    },
@@ -26519,7 +26519,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 418,
+    "days_until": 417,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26529,7 +26529,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 467,
+    "days_until": 466,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26539,7 +26539,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 509,
+    "days_until": 508,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26549,7 +26549,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 544,
+    "days_until": 543,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26559,7 +26559,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 586,
+    "days_until": 585,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26569,7 +26569,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 635,
+    "days_until": 634,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26579,7 +26579,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 670,
+    "days_until": 669,
     "event_pressure": 9.0,
     "weather": "Background"
    },
@@ -26589,7 +26589,7 @@
     "source": "European Central Bank",
     "event": "ECB policy decision",
     "importance": 90,
-    "days_until": 726,
+    "days_until": 725,
     "event_pressure": 9.0,
     "weather": "Background"
    }
