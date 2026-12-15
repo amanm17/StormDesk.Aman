@@ -35,6 +35,50 @@ function DeltaIcon({ d }: { d: number | null | undefined }) {
   return d > 0 ? <TrendingUp size={13} /> : <TrendingDown size={13} />;
 }
 
+/**
+ * Asset classes as a compact, scrollable list for the side column. Rows fit the column width,
+ * open to show their member indicators, and a member opens its chart.
+ */
+export function ClassList({ classes, mode, onIndicator }: { classes: AssetClass[]; mode: Mode; onIndicator: (key: string) => void }) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <ul className="class-list">
+      {classes.map((c) => {
+        const colour = stressColour(c.score);
+        const isOpen = open === c.key;
+        return (
+          <li key={c.key} className={`${isOpen ? 'open' : ''}${c.core === false ? ' side' : ''}`}>
+            <button className="class-row" onClick={() => setOpen(isOpen ? null : c.key)} aria-expanded={isOpen}>
+              <span className="class-name">
+                <b>{c.title}</b>
+                <small>{c.weather}{c.core === false ? ' · not in index' : ''}</small>
+              </span>
+              {c.series.length > 1 ? <Sparkline values={c.series.slice(-60)} colour={colour} height={28} /> : <span />}
+              <span className="class-delta"><DeltaIcon d={c.delta_5d} />{c.delta_5d === null ? '' : signed(c.delta_5d)}</span>
+              <span className="class-score" style={{ color: colour }}>{Math.round(c.score)}</span>
+            </button>
+            {isOpen && (
+              <div className="class-detail">
+                <p>{c.driver}{c.share_of_index != null ? ` · ${fmt(c.share_of_index)}% of index` : ''} · conf {c.confidence}%</p>
+                <ul>
+                  {c.members.slice(0, mode === 'dense' ? 12 : 6).map((m) => (
+                    <li key={m.key}>
+                      <button onClick={() => onIndicator(m.key)} title="Open chart">
+                        <span>{m.label}</span>
+                        <b style={{ color: m.stress === null ? undefined : stressColour(m.stress) }}>{m.stress === null ? '–' : Math.round(m.stress)}</b>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function StressTile({ cls, mode, indicators, onOpen }: { cls: AssetClass; mode: Mode; indicators: Indicator[]; onOpen?: (key: string) => void }) {
   const colour = stressColour(cls.score);
   const members = indicators.filter((i) => i.asset_class === cls.key && i.available);

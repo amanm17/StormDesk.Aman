@@ -6,7 +6,7 @@ import { CLASS_ORDER, setColourTheme, signed, stressColour, updatedText, type Th
 import CommandSearch from './components/CommandSearch';
 import ScenarioLab from './components/ScenarioLab';
 import EconomyStrip from './components/EconomyStrip';
-import { AlertFeed, DataHealthPanel, EventRiskPanel, Headline, IndicatorTable, StaleBanner, StressTile, TradeCorridorsPanel } from './components/widgets';
+import { AlertFeed, DataHealthPanel, EventRiskPanel, Headline, IndicatorTable, StaleBanner, ClassList, TradeCorridorsPanel } from './components/widgets';
 import { GuidePage, SourcesPage } from './pages/pages';
 
 const GlobePanel = lazy(() => import('./components/GlobePanel'));
@@ -141,9 +141,10 @@ export default function App() {
               <aside className="sd-col-side">
                 <section className="panel signal-panel">
                   <div className="panel-title"><h2>Asset classes</h2><span>{snapshot ? `conf ${snapshot.global.confidence}%` : ''}</span></div>
-                  <div className="tile-grid">
-                    {classes.map((c) => <StressTile key={c.key} cls={c} mode={mode} indicators={snapshot?.indicators ?? []} />)}
-                  </div>
+                  <ClassList classes={classes} mode={mode} onIndicator={(k) => {
+                    setFocusIndicator(k);
+                    document.querySelector('.chart-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }} />
                 </section>
                 <AlertFeed alerts={snapshot?.alerts ?? []} mode={mode} />
                 <section className="panel trade-panel">
