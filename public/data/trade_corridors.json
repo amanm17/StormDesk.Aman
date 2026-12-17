@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-17T18:41:22+00:00",
+ "generated_at": "2026-12-17T23:06:38+00:00",
  "source": "UN Comtrade public preview, GDELT 1.0 bilateral events, StormDesk country and asset-class scores",
  "note": "0.40 endpoint + 0.60 √(exposure × hazard)",
  "corridor_count": 14,
- "trade_score": 43.5,
+ "trade_score": 43.4,
  "corridors": [
   {
    "id": "are-ind-energy",
@@ -20,9 +20,9 @@
    "from_lng": 54.0,
    "to_lat": 20.0,
    "to_lng": 77.0,
-   "origin_stress": 34.8,
+   "origin_stress": 34.9,
    "destination_stress": 47.3,
-   "channel_stress": 53.5,
+   "channel_stress": 53.4,
    "bilateral": {
     "score": 73.2,
     "goldstein_30d": 0.74,
@@ -31,7 +31,7 @@
     "basis": "vs 180-day baseline"
    },
    "exposure": 59.3,
-   "hazard": 61.4,
+   "hazard": 61.3,
    "dependency": 59.3,
    "trade_value_usd": 44394569761.218994,
    "trade_year": 2025,
@@ -64,7 +64,7 @@
    "to_lng": 77.0,
    "origin_stress": 40.5,
    "destination_stress": 47.3,
-   "channel_stress": 53.5,
+   "channel_stress": 53.4,
    "bilateral": {
     "score": 47.1,
     "goldstein_30d": 1.7,
@@ -105,7 +105,7 @@
    "to_lat": 38.0,
    "to_lng": -97.0,
    "origin_stress": 47.1,
-   "destination_stress": 46.8,
+   "destination_stress": 46.3,
    "channel_stress": 65.9,
    "bilateral": {
     "score": 43.8,
@@ -120,11 +120,11 @@
    "trade_value_usd": 136309439247.0,
    "trade_year": 2025,
    "share_of_importer_imports": 3.89,
-   "stress": 50.4,
+   "stress": 50.3,
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 47 (47 / 47)",
+    "Endpoints 47 (47 / 46)",
     "Channel 66 (fx, equities)",
     "Bilateral 44 (Goldstein +1.2, coercion 5% of 26800 events, 30d)",
     "$136.3bn (2025) · 3.9% of United States imports"
@@ -146,7 +146,7 @@
    "from_lng": 133.0,
    "to_lat": 35.0,
    "to_lng": 105.0,
-   "origin_stress": 43.5,
+   "origin_stress": 43.0,
    "destination_stress": 47.1,
    "channel_stress": 51.6,
    "bilateral": {
@@ -157,16 +157,16 @@
     "basis": "vs 180-day baseline"
    },
    "exposure": 41.4,
-   "hazard": 53.0,
+   "hazard": 52.9,
    "dependency": 41.4,
    "trade_value_usd": 73563057354.0,
    "trade_year": 2025,
    "share_of_importer_imports": 2.85,
-   "stress": 46.2,
+   "stress": 46.1,
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 45 (44 / 47)",
+    "Endpoints 45 (43 / 47)",
     "Channel 52 (commodities, fx)",
     "Bilateral 55 (Goldstein +1.9, coercion 4% of 1747 events, 30d)",
     "$73.6bn (2025) · 2.9% of China imports"
@@ -188,9 +188,9 @@
    "from_lng": 45.0,
    "to_lat": 20.0,
    "to_lng": 77.0,
-   "origin_stress": 41.4,
+   "origin_stress": 41.5,
    "destination_stress": 47.3,
-   "channel_stress": 53.5,
+   "channel_stress": 53.4,
    "bilateral": {
     "score": 49.2,
     "goldstein_30d": 1.24,
@@ -199,7 +199,7 @@
     "basis": "vs 180-day baseline"
    },
    "exposure": 40.0,
-   "hazard": 51.8,
+   "hazard": 51.7,
    "dependency": 40.0,
    "trade_value_usd": 20207611516.161,
    "trade_year": 2025,
@@ -208,52 +208,10 @@
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 44 (41 / 47)",
+    "Endpoints 44 (42 / 47)",
     "Channel 53 (commodities)",
     "Bilateral 49 (Goldstein +1.2, coercion 2% of 100 events, 30d)",
     "$20.2bn (2025) · 2.7% of India imports"
-   ],
-   "model": "0.40 endpoint + 0.60 √(exposure × hazard)"
-  },
-  {
-   "id": "usa-gbr-financial",
-   "from": "USA",
-   "to": "GBR",
-   "commodity": "Financial and business services",
-   "commodity_class": "services",
-   "rationale": "Goods-only data; dependency set to median",
-   "hs_codes": null,
-   "ok": true,
-   "from_name": "United States",
-   "to_name": "United Kingdom",
-   "from_lat": 38.0,
-   "from_lng": -97.0,
-   "to_lat": 54.0,
-   "to_lng": -2.0,
-   "origin_stress": 46.8,
-   "destination_stress": 37.7,
-   "channel_stress": 67.1,
-   "bilateral": {
-    "score": 42.9,
-    "goldstein_30d": 0.94,
-    "coercion_pct_30d": 6.1,
-    "events_30d": 10470,
-    "basis": "vs 180-day baseline"
-   },
-   "exposure": 30.3,
-   "hazard": 57.4,
-   "dependency": 30.3,
-   "trade_value_usd": null,
-   "trade_year": null,
-   "share_of_importer_imports": null,
-   "stress": 41.9,
-   "weather": "Rain",
-   "confidence": 78,
-   "drivers": [
-    "Endpoints 42 (47 / 38)",
-    "Channel 67 (liquidity, credit)",
-    "Bilateral 43 (Goldstein +0.9, coercion 6% of 10470 events, 30d)",
-    "No goods value; median exposure"
    ],
    "model": "0.40 endpoint + 0.60 √(exposure × hazard)"
   },
@@ -272,9 +230,9 @@
    "from_lng": 45.0,
    "to_lat": 35.0,
    "to_lng": 105.0,
-   "origin_stress": 41.4,
+   "origin_stress": 41.5,
    "destination_stress": 47.1,
-   "channel_stress": 53.5,
+   "channel_stress": 53.4,
    "bilateral": {
     "score": 52.5,
     "goldstein_30d": 1.8,
@@ -283,7 +241,7 @@
     "basis": "vs 180-day baseline"
    },
    "exposure": 30.3,
-   "hazard": 53.1,
+   "hazard": 53.0,
    "dependency": 30.3,
    "trade_value_usd": 43389398132.0,
    "trade_year": 2025,
@@ -292,10 +250,52 @@
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 44 (41 / 47)",
+    "Endpoints 44 (42 / 47)",
     "Channel 53 (commodities)",
     "Bilateral 52 (Goldstein +1.8, coercion 0% of 176 events, 30d)",
     "$43.4bn (2025) · 1.7% of China imports"
+   ],
+   "model": "0.40 endpoint + 0.60 √(exposure × hazard)"
+  },
+  {
+   "id": "usa-gbr-financial",
+   "from": "USA",
+   "to": "GBR",
+   "commodity": "Financial and business services",
+   "commodity_class": "services",
+   "rationale": "Goods-only data; dependency set to median",
+   "hs_codes": null,
+   "ok": true,
+   "from_name": "United States",
+   "to_name": "United Kingdom",
+   "from_lat": 38.0,
+   "from_lng": -97.0,
+   "to_lat": 54.0,
+   "to_lng": -2.0,
+   "origin_stress": 46.3,
+   "destination_stress": 37.4,
+   "channel_stress": 67.3,
+   "bilateral": {
+    "score": 42.9,
+    "goldstein_30d": 0.94,
+    "coercion_pct_30d": 6.1,
+    "events_30d": 10470,
+    "basis": "vs 180-day baseline"
+   },
+   "exposure": 30.3,
+   "hazard": 57.6,
+   "dependency": 30.3,
+   "trade_value_usd": null,
+   "trade_year": null,
+   "share_of_importer_imports": null,
+   "stress": 41.8,
+   "weather": "Rain",
+   "confidence": 78,
+   "drivers": [
+    "Endpoints 42 (46 / 37)",
+    "Channel 67 (liquidity, credit)",
+    "Bilateral 43 (Goldstein +0.9, coercion 6% of 10470 events, 30d)",
+    "No goods value; median exposure"
    ],
    "model": "0.40 endpoint + 0.60 √(exposure × hazard)"
   },
@@ -315,7 +315,7 @@
    "to_lat": 38.0,
    "to_lng": -97.0,
    "origin_stress": 32.5,
-   "destination_stress": 46.8,
+   "destination_stress": 46.3,
    "channel_stress": 65.9,
    "bilateral": {
     "score": 28.6,
@@ -330,11 +330,11 @@
    "trade_value_usd": 78942173922.0,
    "trade_year": 2025,
    "share_of_importer_imports": 2.25,
-   "stress": 41.6,
+   "stress": 41.5,
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 40 (32 / 47)",
+    "Endpoints 39 (32 / 46)",
     "Channel 66 (fx, equities)",
     "Bilateral 29 (Goldstein +3.1, coercion 1% of 1441 events, 30d)",
     "$78.9bn (2025) · 2.3% of United States imports"
@@ -356,8 +356,8 @@
    "from_lng": 9.0,
    "to_lat": 38.0,
    "to_lng": -97.0,
-   "origin_stress": 29.4,
-   "destination_stress": 46.8,
+   "origin_stress": 29.1,
+   "destination_stress": 46.3,
    "channel_stress": 65.9,
    "bilateral": {
     "score": 51.2,
@@ -372,11 +372,11 @@
    "trade_value_usd": 58945827540.0,
    "trade_year": 2025,
    "share_of_importer_imports": 1.68,
-   "stress": 40.8,
+   "stress": 40.7,
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 38 (29 / 47)",
+    "Endpoints 38 (29 / 46)",
     "Channel 66 (fx, equities)",
     "Bilateral 51 (Goldstein +0.7, coercion 5% of 2630 events, 30d)",
     "$58.9bn (2025) · 1.7% of United States imports"
@@ -398,8 +398,8 @@
    "from_lng": 138.0,
    "to_lat": 38.0,
    "to_lng": -97.0,
-   "origin_stress": 34.3,
-   "destination_stress": 46.8,
+   "origin_stress": 34.0,
+   "destination_stress": 46.3,
    "channel_stress": 65.9,
    "bilateral": {
     "score": 60.3,
@@ -414,11 +414,11 @@
    "trade_value_usd": 46216306411.0,
    "trade_year": 2025,
    "share_of_importer_imports": 1.32,
-   "stress": 40.5,
+   "stress": 40.4,
    "weather": "Rain",
    "confidence": 89,
    "drivers": [
-    "Endpoints 41 (34 / 47)",
+    "Endpoints 40 (34 / 46)",
     "Channel 66 (fx, equities)",
     "Bilateral 60 (Goldstein +0.8, coercion 2% of 3077 events, 30d)",
     "$46.2bn (2025) · 1.3% of United States imports"
@@ -442,7 +442,7 @@
    "to_lng": 77.0,
    "origin_stress": 47.3,
    "destination_stress": 47.3,
-   "channel_stress": 53.5,
+   "channel_stress": 53.4,
    "bilateral": {
     "score": 100.0,
     "goldstein_30d": -2.24,
@@ -451,7 +451,7 @@
     "basis": "absolute (baseline building)"
    },
    "exposure": 13.7,
-   "hazard": 72.1,
+   "hazard": 72.0,
    "dependency": 13.7,
    "trade_value_usd": 4250460954.533,
    "trade_year": 2025,
@@ -493,7 +493,7 @@
     "basis": "absolute (baseline building)"
    },
    "exposure": 21.7,
-   "hazard": 45.1,
+   "hazard": 45.0,
    "dependency": 21.7,
    "trade_value_usd": 26572857858.0,
    "trade_year": 2025,
@@ -535,12 +535,12 @@
     "basis": "absolute (baseline building)"
    },
    "exposure": 23.3,
-   "hazard": 45.9,
+   "hazard": 45.8,
    "dependency": 23.3,
    "trade_value_usd": 29301080503.0,
    "trade_year": 2025,
    "share_of_importer_imports": 1.14,
-   "stress": 35.9,
+   "stress": 35.8,
    "weather": "Cloudy",
    "confidence": 92,
    "drivers": [
@@ -567,7 +567,7 @@
    "to_lat": 54.0,
    "to_lng": -2.0,
    "origin_stress": 47.3,
-   "destination_stress": 37.7,
+   "destination_stress": 37.4,
    "channel_stress": 65.9,
    "bilateral": {
     "score": 50.8,
@@ -586,7 +586,7 @@
    "weather": "Cloudy",
    "confidence": 92,
    "drivers": [
-    "Endpoints 42 (47 / 38)",
+    "Endpoints 42 (47 / 37)",
     "Channel 66 (fx, equities)",
     "Bilateral 51 (Goldstein +1.4, coercion 6% of 732 events, 30d)",
     "$1.6bn (2025) · 0.2% of United Kingdom imports"
