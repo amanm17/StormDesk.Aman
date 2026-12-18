@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T07:13:37+00:00",
+ "generated_at": "2026-12-18T14:25:57+00:00",
  "source": "Official central-bank calendars",
  "reviewed_on": "2026-11-25",
  "calendar_sources": {
@@ -23,7 +23,7 @@
   "Bank of England": {
    "status": "scraped",
    "count": 16,
-   "through": "2027-12-16"
+   "through": "2028-12-14"
   },
   "Bank of Japan": {
    "status": "scraped",
@@ -521,6 +521,26 @@
    "weather": "Background"
   },
   {
+   "date": "2028-02-03",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 412,
+   "event_pressure": 8.8,
+   "weather": "Background"
+  },
+  {
+   "date": "2028-03-09",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 447,
+   "event_pressure": 8.8,
+   "weather": "Background"
+  },
+  {
    "date": "2028-03-23",
    "region": "Euro Area",
    "source": "European Central Bank",
@@ -528,6 +548,16 @@
    "importance": 90,
    "days_until": 461,
    "event_pressure": 9.0,
+   "weather": "Background"
+  },
+  {
+   "date": "2028-04-27",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 496,
+   "event_pressure": 8.8,
    "weather": "Background"
   },
   {
@@ -551,6 +581,16 @@
    "weather": "Background"
   },
   {
+   "date": "2028-06-15",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 545,
+   "event_pressure": 8.8,
+   "weather": "Background"
+  },
+  {
    "date": "2028-07-20",
    "region": "Euro Area",
    "source": "European Central Bank",
@@ -558,6 +598,16 @@
    "importance": 90,
    "days_until": 580,
    "event_pressure": 9.0,
+   "weather": "Background"
+  },
+  {
+   "date": "2028-08-03",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 594,
+   "event_pressure": 8.8,
    "weather": "Background"
   },
   {
@@ -571,6 +621,16 @@
    "weather": "Background"
   },
   {
+   "date": "2028-09-21",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 643,
+   "event_pressure": 8.8,
+   "weather": "Background"
+  },
+  {
    "date": "2028-10-12",
    "region": "Euro Area",
    "source": "European Central Bank",
@@ -581,6 +641,16 @@
    "weather": "Background"
   },
   {
+   "date": "2028-11-02",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 685,
+   "event_pressure": 8.8,
+   "weather": "Background"
+  },
+  {
    "date": "2028-12-07",
    "region": "Euro Area",
    "source": "European Central Bank",
@@ -588,6 +658,16 @@
    "importance": 90,
    "days_until": 720,
    "event_pressure": 9.0,
+   "weather": "Background"
+  },
+  {
+   "date": "2028-12-14",
+   "region": "UK",
+   "source": "Bank of England",
+   "event": "BoE Bank Rate announcement",
+   "importance": 88,
+   "days_until": 727,
+   "event_pressure": 8.8,
    "weather": "Background"
   }
  ],
