@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T23:06:54+00:00",
+ "generated_at": "2026-12-19T06:58:56+00:00",
  "source": "UN Comtrade public preview, GDELT 1.0 bilateral events, StormDesk country and asset-class scores",
  "note": "0.40 endpoint + 0.60 √(exposure × hazard)",
  "corridor_count": 14,
@@ -272,7 +272,7 @@
    "from_lng": 107.83333333,
    "to_lat": 38.0,
    "to_lng": -97.0,
-   "origin_stress": 32.7,
+   "origin_stress": 32.6,
    "destination_stress": 46.3,
    "channel_stress": 65.3,
    "bilateral": {
@@ -292,7 +292,7 @@
    "weather": "Rain",
    "confidence": 92,
    "drivers": [
-    "Endpoints 40 (33 / 46)",
+    "Endpoints 39 (33 / 46)",
     "Channel 65 (fx, equities)",
     "Bilateral 29 (Goldstein +3.1, coercion 1% of 1445 events, 30d)",
     "$78.9bn (2025) · 2.3% of United States imports"
