@@ -1,6 +1,6 @@
 {
  "schema_version": "3.0.0",
- "generated_at": "2026-12-20T13:48:26+00:00",
+ "generated_at": "2026-12-20T22:50:49+00:00",
  "as_of": "2026-12-18",
  "product": {
   "name": "StormDesk",
@@ -168,7 +168,7 @@
   "1w": {
    "mean": 44.1,
    "low": 32.9,
-   "high": 56.9,
+   "high": 56.8,
    "quantiles": {
     "0.1": 35.2,
     "0.25": 39.2,
@@ -705,7 +705,7 @@
       "dm_stat": -1.12,
       "dm_p": 0.262
      },
-     "p_storm": 31.5
+     "p_storm": 31.4
     },
     "direction": "steady",
     "backtest": {
@@ -12354,16 +12354,16 @@
    "role": "core",
    "available": true,
    "date": "2026-12-20",
-   "value": 47189.70095584655,
-   "change_1d": 3.225,
-   "change_20d": -21.301,
-   "z": -1.546,
-   "P": 97.179,
-   "M": 93.891,
-   "V": 100.0,
+   "value": 45865.8239878319,
+   "change_1d": 0.329,
+   "change_20d": -23.509,
+   "z": -1.726,
+   "P": 97.949,
+   "M": 95.781,
+   "V": 99.737,
    "C": 44.012,
    "N": null,
-   "level_percentile": 2.821,
+   "level_percentile": 2.051,
    "stress": 99.593,
    "stress_5d_ago": 99.586,
    "confidence": 87,
@@ -12372,7 +12372,7 @@
    "reliability": 85,
    "completeness": 52,
    "fetch": "live",
-   "display": "$47,190",
+   "display": "$45,866",
    "weather": "Hurricane",
    "values": [
     77081.023,
@@ -12494,7 +12494,7 @@
     43997.7283,
     44773.9324,
     45715.3626,
-    47189.701
+    45865.824
    ],
    "value_dates": [
     "2026-08-23",
@@ -12696,16 +12696,16 @@
    "role": "core",
    "available": true,
    "date": "2026-12-20",
-   "value": 1566.7218261041662,
-   "change_1d": 3.427,
-   "change_20d": -5.325,
-   "z": -0.175,
-   "P": 95.641,
-   "M": 56.949,
-   "V": 94.211,
+   "value": 1521.888890882734,
+   "change_1d": 0.467,
+   "change_20d": -8.034,
+   "z": -0.357,
+   "P": 95.897,
+   "M": 63.956,
+   "V": 93.158,
    "C": 44.012,
    "N": null,
-   "level_percentile": 4.359,
+   "level_percentile": 4.103,
    "stress": 94.157,
    "stress_5d_ago": 93.649,
    "confidence": 87,
@@ -12714,7 +12714,7 @@
    "reliability": 85,
    "completeness": 52,
    "fetch": "live",
-   "display": "$1,567",
+   "display": "$1,522",
    "weather": "Hurricane",
    "values": [
     2423.4127,
@@ -12836,7 +12836,7 @@
     1359.2633,
     1435.5028,
     1514.8103,
-    1566.7218
+    1521.8889
    ],
    "value_dates": [
     "2026-08-23",
@@ -13038,12 +13038,12 @@
    "role": "core",
    "available": true,
    "date": "2026-12-19",
-   "value": 1.7495468516037511,
+   "value": 1.74955,
    "change_1d": -0.031,
    "change_20d": -0.324,
    "z": -0.57,
    "P": 2.609,
-   "M": 28.448,
+   "M": 28.449,
    "V": 0.909,
    "C": 44.012,
    "N": null,
@@ -13370,7 +13370,7 @@
    "role": "core",
    "available": true,
    "date": "2026-12-19",
-   "value": -2.7865810207674917,
+   "value": -2.78658,
    "change_1d": -0.555,
    "change_20d": -0.797,
    "z": -1.994,
@@ -13702,7 +13702,7 @@
    "role": "core",
    "available": true,
    "date": "2026-12-19",
-   "value": 13.891695892528086,
+   "value": 13.8917,
    "change_1d": 1.126,
    "change_20d": 2.14,
    "z": 2.28,
@@ -14144,9 +14144,9 @@
   {
    "key": "btc",
    "label": "Bitcoin",
-   "value": 47189.70095584655,
-   "display": "$47,190",
-   "change": 3.2,
+   "value": 45865.8239878319,
+   "display": "$45,866",
+   "change": 0.3,
    "change_unit": "%",
    "direction": "down",
    "date": "2026-12-20",
@@ -14156,9 +14156,9 @@
   {
    "key": "eth",
    "label": "Ether",
-   "value": 1566.7218261041662,
-   "display": "$1,567",
-   "change": 3.4,
+   "value": 1521.888890882734,
+   "display": "$1,522",
+   "change": 0.5,
    "change_unit": "%",
    "direction": "down",
    "date": "2026-12-20",
@@ -25113,7 +25113,7 @@
        "equities": 79.5,
        "fx": 46.2,
        "commodities": 57.6,
-       "crypto": 95.9,
+       "crypto": 96.6,
        "news": 36.6
       },
       "global": 43.1,
@@ -25128,7 +25128,7 @@
        "equities": 77.7,
        "fx": 45.6,
        "commodities": 63.8,
-       "crypto": 94.6,
+       "crypto": 95.2,
        "news": 36.6
       },
       "global": 43.1,
@@ -25143,7 +25143,7 @@
        "equities": 75.5,
        "fx": 46.2,
        "commodities": 68.6,
-       "crypto": 93.8,
+       "crypto": 94.4,
        "news": 36.6
       },
       "global": 44.5,
@@ -25158,7 +25158,7 @@
        "equities": 70.7,
        "fx": 49.1,
        "commodities": 72.1,
-       "crypto": 87.6,
+       "crypto": 89.6,
        "news": 36.6
       },
       "global": 47.7,
@@ -25243,7 +25243,7 @@
        "equities": 79.6,
        "fx": 51.7,
        "commodities": 53.2,
-       "crypto": 95.9,
+       "crypto": 96.6,
        "news": 36.6
       },
       "global": 45.9,
@@ -25258,7 +25258,7 @@
        "equities": 77.8,
        "fx": 55.8,
        "commodities": 55.1,
-       "crypto": 94.6,
+       "crypto": 95.2,
        "news": 36.6
       },
       "global": 52.2,
@@ -25273,7 +25273,7 @@
        "equities": 74.0,
        "fx": 59.8,
        "commodities": 59.9,
-       "crypto": 91.0,
+       "crypto": 92.1,
        "news": 36.6
       },
       "global": 53.8,
@@ -25288,7 +25288,7 @@
        "equities": 69.3,
        "fx": 63.1,
        "commodities": 65.3,
-       "crypto": 84.6,
+       "crypto": 86.2,
        "news": 36.6
       },
       "global": 54.0,
@@ -25313,7 +25313,7 @@
        "equities": 53.0,
        "fx": 61.6,
        "commodities": 66.9,
-       "crypto": 94.6,
+       "crypto": 95.4,
        "news": 36.6
       },
       "global": 39.6,
@@ -25328,7 +25328,7 @@
        "equities": 70.3,
        "fx": 52.1,
        "commodities": 61.3,
-       "crypto": 96.1,
+       "crypto": 96.4,
        "news": 36.6
       },
       "global": 44.0,
@@ -25358,7 +25358,7 @@
        "equities": 85.6,
        "fx": 75.8,
        "commodities": 53.2,
-       "crypto": 98.1,
+       "crypto": 98.6,
        "news": 36.6
       },
       "global": 52.1,
@@ -25388,7 +25388,7 @@
        "equities": 92.1,
        "fx": 96.4,
        "commodities": 57.1,
-       "crypto": 99.5,
+       "crypto": 99.2,
        "news": 36.6
       },
       "global": 55.8,
@@ -25428,7 +25428,7 @@
        "equities": 53.7,
        "fx": 47.3,
        "commodities": 48.6,
-       "crypto": 96.1,
+       "crypto": 96.5,
        "news": 36.6
       },
       "global": 36.9,
@@ -25443,7 +25443,7 @@
        "equities": 70.6,
        "fx": 45.7,
        "commodities": 50.2,
-       "crypto": 97.0,
+       "crypto": 96.9,
        "news": 36.6
       },
       "global": 39.8,
@@ -25473,7 +25473,7 @@
        "equities": 87.4,
        "fx": 54.3,
        "commodities": 52.8,
-       "crypto": 97.9,
+       "crypto": 98.5,
        "news": 36.6
       },
       "global": 49.5,
@@ -25488,7 +25488,7 @@
        "equities": 91.7,
        "fx": 62.6,
        "commodities": 54.3,
-       "crypto": 98.5,
+       "crypto": 98.7,
        "news": 36.6
       },
       "global": 53.6,
@@ -25503,7 +25503,7 @@
        "equities": 95.5,
        "fx": 74.7,
        "commodities": 56.8,
-       "crypto": 99.7,
+       "crypto": 99.5,
        "news": 36.6
       },
       "global": 59.1,
@@ -25543,7 +25543,7 @@
        "equities": 63.1,
        "fx": 50.3,
        "commodities": 51.8,
-       "crypto": 96.2,
+       "crypto": 96.9,
        "news": 36.6
       },
       "global": 43.4,
@@ -25558,7 +25558,7 @@
        "equities": 73.8,
        "fx": 46.1,
        "commodities": 51.0,
-       "crypto": 97.0,
+       "crypto": 97.1,
        "news": 36.6
       },
       "global": 41.3,
@@ -25588,7 +25588,7 @@
        "equities": 86.2,
        "fx": 57.0,
        "commodities": 53.2,
-       "crypto": 97.8,
+       "crypto": 98.2,
        "news": 36.6
       },
       "global": 52.3,
@@ -25603,7 +25603,7 @@
        "equities": 90.4,
        "fx": 67.9,
        "commodities": 55.3,
-       "crypto": 98.3,
+       "crypto": 98.6,
        "news": 36.6
       },
       "global": 58.1,
@@ -25733,7 +25733,7 @@
        "equities": 73.7,
        "fx": 45.4,
        "commodities": 51.9,
-       "crypto": 96.3,
+       "crypto": 96.8,
        "news": 36.6
       },
       "global": 40.7,
@@ -25748,7 +25748,7 @@
        "equities": 59.2,
        "fx": 47.5,
        "commodities": 52.3,
-       "crypto": 94.6,
+       "crypto": 95.7,
        "news": 36.6
       },
       "global": 38.5,
@@ -25803,7 +25803,7 @@
        "equities": 83.3,
        "fx": 50.5,
        "commodities": 48.1,
-       "crypto": 100.0,
+       "crypto": 99.9,
        "news": 36.6
       },
       "global": 47.6,
@@ -25833,7 +25833,7 @@
        "equities": 77.2,
        "fx": 47.5,
        "commodities": 63.9,
-       "crypto": 93.9,
+       "crypto": 94.7,
        "news": 36.6
       },
       "global": 41.5,
@@ -25848,7 +25848,7 @@
        "equities": 73.0,
        "fx": 48.7,
        "commodities": 75.4,
-       "crypto": 86.1,
+       "crypto": 88.4,
        "news": 36.6
       },
       "global": 44.6,
@@ -26014,7 +26014,7 @@
   "method": "Conditional expectation through the covariance of 20-day moves (normal and stressed periods); episodes replay each market's move between the dates on today's levels"
  },
  "event_risk": {
-  "generated_at": "2026-12-20T13:48:28+00:00",
+  "generated_at": "2026-12-20T22:50:52+00:00",
   "source": "Official central-bank calendars",
   "reviewed_on": "2026-11-25",
   "calendar_sources": {
