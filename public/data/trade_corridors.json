@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:40:06+00:00",
+ "generated_at": "2026-12-24T23:47:11+00:00",
  "source": "UN Comtrade public preview, GDELT 1.0 bilateral events, StormDesk country and asset-class scores",
  "note": "0.40 endpoint + 0.60 √(exposure × hazard)",
  "corridor_count": 14,
@@ -288,7 +288,7 @@
    "trade_value_usd": null,
    "trade_year": null,
    "share_of_importer_imports": null,
-   "stress": 40.2,
+   "stress": 40.3,
    "weather": "Rain",
    "confidence": 78,
    "drivers": [
@@ -356,7 +356,7 @@
    "from_lng": 107.83333333,
    "to_lat": 38.0,
    "to_lng": -97.0,
-   "origin_stress": 32.1,
+   "origin_stress": 32.2,
    "destination_stress": 43.3,
    "channel_stress": 52.0,
    "bilateral": {
