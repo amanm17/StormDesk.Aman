@@ -1,10 +1,10 @@
 {
- "started_at": "2026-12-24T23:46:42+00:00",
+ "started_at": "2026-12-25T08:04:12+00:00",
  "steps": [
   {
    "name": "fetch FRED",
    "status": "ok",
-   "seconds": 14.5
+   "seconds": 13.4
   },
   {
    "name": "fetch Frankfurter",
@@ -14,17 +14,17 @@
   {
    "name": "fetch CoinGecko",
    "status": "ok",
-   "seconds": 12.5
+   "seconds": 12.6
   },
   {
    "name": "fetch GDELT",
    "status": "ok",
-   "seconds": 0.0
+   "seconds": 0.6
   },
   {
    "name": "score",
    "status": "ok",
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "name": "fetch World Bank",
@@ -34,7 +34,7 @@
   {
    "name": "countries",
    "status": "ok",
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "name": "fetch UN Comtrade",
@@ -49,26 +49,26 @@
   {
    "name": "events",
    "status": "ok",
-   "seconds": 2.6
+   "seconds": 1.6
   },
   {
    "name": "forecast",
    "status": "ok",
-   "seconds": 12.4
+   "seconds": 10.2
   },
   {
    "name": "regime",
    "status": "ok",
-   "seconds": 1.0
+   "seconds": 0.8
   },
   {
    "name": "scenarios",
    "status": "ok",
-   "seconds": 4.6
+   "seconds": 4.2
   }
  ],
- "finished_at": "2026-12-24T23:47:45+00:00",
- "seconds": 62.5,
+ "finished_at": "2026-12-25T08:05:08+00:00",
+ "seconds": 55.7,
  "status": "ok",
  "global": 38.4,
  "weather": "Rain",
