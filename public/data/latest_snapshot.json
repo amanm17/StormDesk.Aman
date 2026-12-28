@@ -1,6 +1,6 @@
 {
  "schema_version": "3.0.0",
- "generated_at": "2026-12-28T08:50:52+00:00",
+ "generated_at": "2026-12-28T23:31:08+00:00",
  "as_of": "2026-12-28",
  "product": {
   "name": "StormDesk",
@@ -8,32 +8,32 @@
   "full_name": "StormDesk by Aman"
  },
  "global": {
-  "score": 38.5,
-  "weather": "Rain",
+  "score": 36.6,
+  "weather": "Cloudy",
   "band_raw": "Cloudy",
-  "confidence": 95,
-  "ciss": 0.1171,
-  "systemic_share": 52.9,
-  "breadth": 33.3,
-  "delta_5d": -0.3,
-  "delta_20d": -1.9,
+  "confidence": 98,
+  "ciss": 0.1093,
+  "systemic_share": 52.1,
+  "breadth": 16.7,
+  "delta_5d": -2.1,
+  "delta_20d": -3.8,
   "dominant": {
-   "key": "liquidity",
-   "title": "Funding",
-   "score": 65.8,
-   "share": 24.6
+   "key": "credit",
+   "title": "Credit",
+   "score": 63.4,
+   "share": 24.3
   },
-  "percentile": 73.1,
+  "percentile": 70.8,
   "history_start": "2000",
-  "percentile_since_2015": 73.1
+  "percentile_since_2015": 70.8
  },
  "regime": {
   "name": "Elevated",
   "why": "P = 1.00 · 3-state Markov switching on the weekly CISS",
   "probabilities": {
    "Calm": 0.0,
-   "Elevated": 0.996,
-   "High stress": 0.004
+   "Elevated": 0.997,
+   "High stress": 0.003
   },
   "since": "2026-10-02",
   "driver": "Broad-based",
@@ -41,12 +41,12 @@
   "states": {
    "Calm": {
     "mean_ciss": 0.035,
-    "mean_percentile": 21.6,
+    "mean_percentile": 21.5,
     "sd": 0.014,
     "share_of_weeks": 43.3
    },
    "Elevated": {
-    "mean_ciss": 0.092,
+    "mean_ciss": 0.091,
     "mean_percentile": 64.1,
     "sd": 0.028,
     "share_of_weeks": 37.1
@@ -153,7 +153,7 @@
   ],
   "share_of_days": {
    "Clear": 44.3,
-   "Cloudy": 29.0,
+   "Cloudy": 29.1,
    "Rain": 14.7,
    "Severe Storm": 5.0,
    "Storm Watch": 4.8,
@@ -163,18 +163,18 @@
  },
  "forecast": {
   "available": true,
-  "current": 38.5,
+  "current": 36.6,
   "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
   "1w": {
-   "mean": 37.7,
-   "low": 27.4,
-   "high": 50.4,
+   "mean": 35.9,
+   "low": 25.9,
+   "high": 48.5,
    "quantiles": {
-    "0.1": 29.5,
-    "0.25": 33.2,
-    "0.5": 37.7,
-    "0.75": 42.6,
-    "0.9": 47.9
+    "0.1": 27.9,
+    "0.25": 31.4,
+    "0.5": 35.9,
+    "0.75": 40.7,
+    "0.9": 45.9
    },
    "weather": "Cloudy",
    "horizon_days": 5,
@@ -182,33 +182,33 @@
     "days": 469,
     "since": "2018-01-01",
     "mae_model": 4.26,
-    "mae_no_change": 4.3,
+    "mae_no_change": 4.31,
     "pinball_model": 1.54,
     "pinball_no_change_band": 1.55,
     "coverage_80_raw": 72.5,
     "coverage_80": 80.0,
-    "dm_stat": -0.95,
-    "dm_p": 0.343
+    "dm_stat": -1.03,
+    "dm_p": 0.302
    },
-   "p_storm": 6.8
+   "p_storm": 6.4
   },
   "2w": {
-   "mean": 37.2,
-   "low": 22.9,
-   "high": 55.3,
+   "mean": 35.4,
+   "low": 21.6,
+   "high": 53.3,
    "quantiles": {
-    "0.1": 25.5,
-    "0.25": 30.9,
-    "0.5": 37.2,
-    "0.75": 44.4,
-    "0.9": 51.7
+    "0.1": 24.1,
+    "0.25": 29.3,
+    "0.5": 35.4,
+    "0.75": 42.5,
+    "0.9": 49.7
    },
    "weather": "Cloudy",
    "horizon_days": 10,
    "backtest": {
     "days": 468,
     "since": "2018-01-01",
-    "mae_model": 6.3,
+    "mae_model": 6.31,
     "mae_no_change": 6.45,
     "pinball_model": 2.26,
     "pinball_no_change_band": 2.3,
@@ -217,18 +217,18 @@
     "dm_stat": -1.37,
     "dm_p": 0.17
    },
-   "p_storm": 7.6
+   "p_storm": 7.2
   },
   "1m": {
-   "mean": 35.3,
-   "low": 20.2,
-   "high": 60.0,
+   "mean": 33.8,
+   "low": 19.1,
+   "high": 58.4,
    "quantiles": {
-    "0.1": 21.7,
-    "0.25": 27.8,
-    "0.5": 35.3,
-    "0.75": 46.8,
-    "0.9": 57.8
+    "0.1": 20.5,
+    "0.25": 26.5,
+    "0.5": 33.8,
+    "0.75": 45.2,
+    "0.9": 56.2
    },
    "weather": "Cloudy",
    "horizon_days": 20,
@@ -241,23 +241,23 @@
     "pinball_no_change_band": 3.32,
     "coverage_80_raw": 71.7,
     "coverage_80": 80.0,
-    "dm_stat": -2.37,
-    "dm_p": 0.018
+    "dm_stat": -2.41,
+    "dm_p": 0.016
    },
-   "p_storm": 9.0
+   "p_storm": 8.6
   },
   "direction": "steady",
   "backtest": {
    "days": 469,
    "since": "2018-01-01",
    "mae_model": 4.26,
-   "mae_no_change": 4.3,
+   "mae_no_change": 4.31,
    "pinball_model": 1.54,
    "pinball_no_change_band": 1.55,
    "coverage_80_raw": 72.5,
    "coverage_80": 80.0,
-   "dm_stat": -0.95,
-   "dm_p": 0.343
+   "dm_stat": -1.03,
+   "dm_p": 0.302
   }
  },
  "correlation": {
@@ -327,31 +327,31 @@
   ]
  },
  "scores": {
-  "global": 38.5,
-  "liquidity": 65.8,
-  "bonds": 51.4,
-  "credit": 63.6,
-  "equities": 57.3,
-  "fx": 46.4,
-  "commodities": 58.3,
-  "crypto": 85.9,
+  "global": 36.6,
+  "liquidity": 57.6,
+  "bonds": 53.5,
+  "credit": 63.4,
+  "equities": 54.4,
+  "fx": 48.7,
+  "commodities": 57.6,
+  "crypto": 85.0,
   "news": 92.2,
-  "trade": 43.1,
+  "trade": 43.0,
   "event": 17.8
  },
  "asset_classes": [
   {
    "key": "liquidity",
    "title": "Funding",
-   "score": 65.8,
-   "weather": "Storm Watch",
-   "confidence": 91,
+   "score": 57.6,
+   "weather": "Rain",
+   "confidence": 98,
    "weight_in_global": 0.167,
    "core": true,
-   "share_of_index": 24.6,
-   "driver": "3M commercial paper minus fed funds 81",
+   "share_of_index": 21.6,
+   "driver": "3M commercial paper minus fed funds 67",
    "source": "FRED",
-   "delta_5d": 2.3,
+   "delta_5d": -5.9,
    "series": [
     72.8,
     73.0,
@@ -407,52 +407,52 @@
     66.1,
     63.3,
     62.6,
-    63.5,
-    65.8,
-    65.8,
-    65.8,
-    65.8,
-    65.8
+    63.4,
+    63.9,
+    58.3,
+    57.6,
+    57.6,
+    57.6
    ],
    "members": [
     {
      "key": "cp_spread",
      "label": "3M commercial paper minus fed funds",
-     "stress": 81.3
+     "stress": 66.6
     },
     {
      "key": "tbill3m",
      "label": "US 3M Treasury bill",
-     "stress": 61.9
+     "stress": 60.1
     },
     {
      "key": "usd_broad",
      "label": "Broad US dollar index",
-     "stress": 52.7
+     "stress": 47.0
     }
    ],
    "forecast": {
     "available": true,
-    "current": 65.8,
+    "current": 57.6,
     "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
     "1w": {
-     "mean": 65.8,
-     "low": 54.9,
-     "high": 75.4,
+     "mean": 58.1,
+     "low": 47.1,
+     "high": 68.9,
      "quantiles": {
-      "0.1": 55.4,
-      "0.25": 61.2,
-      "0.5": 65.8,
-      "0.75": 70.4,
-      "0.9": 75.1
+      "0.1": 47.6,
+      "0.25": 53.3,
+      "0.5": 58.1,
+      "0.75": 63.3,
+      "0.9": 68.5
      },
-     "weather": "Storm Watch",
+     "weather": "Rain",
      "horizon_days": 5,
      "backtest": {
       "days": 469,
       "since": "2018-01-01",
-      "mae_model": 5.62,
-      "mae_no_change": 5.72,
+      "mae_model": 5.63,
+      "mae_no_change": 5.73,
       "pinball_model": 2.02,
       "pinball_no_change_band": 2.08,
       "coverage_80_raw": 75.7,
@@ -460,68 +460,68 @@
       "dm_stat": -2.24,
       "dm_p": 0.025
      },
-     "p_storm": 75.5
+     "p_storm": 36.2
     },
     "2w": {
-     "mean": 65.7,
-     "low": 52.3,
-     "high": 78.2,
+     "mean": 58.4,
+     "low": 45.1,
+     "high": 72.2,
      "quantiles": {
-      "0.1": 52.2,
-      "0.25": 58.9,
-      "0.5": 65.7,
-      "0.75": 72.3,
-      "0.9": 78.3
+      "0.1": 45.0,
+      "0.25": 51.6,
+      "0.5": 58.4,
+      "0.75": 65.6,
+      "0.9": 72.3
      },
-     "weather": "Storm Watch",
+     "weather": "Rain",
      "horizon_days": 10,
      "backtest": {
       "days": 468,
       "since": "2018-01-01",
-      "mae_model": 7.49,
-      "mae_no_change": 7.7,
-      "pinball_model": 2.64,
+      "mae_model": 7.5,
+      "mae_no_change": 7.72,
+      "pinball_model": 2.65,
       "pinball_no_change_band": 2.75,
       "coverage_80_raw": 76.9,
       "coverage_80": 80.0,
-      "dm_stat": -2.07,
-      "dm_p": 0.039
+      "dm_stat": -2.08,
+      "dm_p": 0.038
      },
-     "p_storm": 67.2
+     "p_storm": 41.0
     },
     "1m": {
-     "mean": 64.8,
-     "low": 50.0,
-     "high": 79.5,
+     "mean": 59.7,
+     "low": 44.6,
+     "high": 75.3,
      "quantiles": {
-      "0.1": 47.5,
-      "0.25": 55.9,
-      "0.5": 64.8,
-      "0.75": 73.7,
-      "0.9": 81.1
+      "0.1": 42.2,
+      "0.25": 50.5,
+      "0.5": 59.7,
+      "0.75": 69.1,
+      "0.9": 77.1
      },
-     "weather": "Storm Watch",
+     "weather": "Rain",
      "horizon_days": 20,
      "backtest": {
       "days": 466,
       "since": "2018-01-01",
-      "mae_model": 9.51,
-      "mae_no_change": 10.41,
-      "pinball_model": 3.4,
-      "pinball_no_change_band": 3.67,
+      "mae_model": 9.53,
+      "mae_no_change": 10.43,
+      "pinball_model": 3.41,
+      "pinball_no_change_band": 3.68,
       "coverage_80_raw": 75.5,
       "coverage_80": 80.0,
       "dm_stat": -4.19,
       "dm_p": 0.0
      },
-     "p_storm": 60.7
+     "p_storm": 46.4
     },
     "direction": "steady",
     "backtest": {
      "days": 469,
      "since": "2018-01-01",
-     "mae_model": 5.62,
-     "mae_no_change": 5.72,
+     "mae_model": 5.63,
+     "mae_no_change": 5.73,
      "pinball_model": 2.02,
      "pinball_no_change_band": 2.08,
      "coverage_80_raw": 75.7,
@@ -534,15 +534,15 @@
   {
    "key": "bonds",
    "title": "Bonds",
-   "score": 51.4,
+   "score": 53.5,
    "weather": "Rain",
-   "confidence": 95,
+   "confidence": 99,
    "weight_in_global": 0.167,
    "core": true,
-   "share_of_index": 18.2,
-   "driver": "US 2Y Treasury yield 67",
+   "share_of_index": 20.1,
+   "driver": "US 2Y Treasury yield 68",
    "source": "FRED",
-   "delta_5d": 2.7,
+   "delta_5d": 4.8,
    "series": [
     66.2,
     65.5,
@@ -600,42 +600,42 @@
     41.9,
     48.6,
     50.4,
-    51.4,
-    51.4,
-    51.4,
-    51.4
+    53.3,
+    56.0,
+    56.0,
+    53.5
    ],
    "members": [
     {
      "key": "us2y",
      "label": "US 2Y Treasury yield",
-     "stress": 66.9
+     "stress": 68.1
     },
     {
      "key": "us10y",
      "label": "US 10Y Treasury yield",
-     "stress": 47.3
+     "stress": 58.2
     },
     {
      "key": "breakeven10y",
      "label": "10Y breakeven inflation",
-     "stress": 32.2
+     "stress": 21.2
     }
    ],
    "forecast": {
     "available": true,
-    "current": 51.4,
+    "current": 53.5,
     "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
     "1w": {
-     "mean": 50.8,
-     "low": 36.4,
-     "high": 65.7,
+     "mean": 52.6,
+     "low": 38.1,
+     "high": 67.3,
      "quantiles": {
-      "0.1": 36.1,
-      "0.25": 43.3,
-      "0.5": 50.8,
-      "0.75": 58.7,
-      "0.9": 66.1
+      "0.1": 37.7,
+      "0.25": 45.0,
+      "0.5": 52.6,
+      "0.75": 60.4,
+      "0.9": 67.7
      },
      "weather": "Rain",
      "horizon_days": 5,
@@ -651,18 +651,18 @@
       "dm_stat": -0.51,
       "dm_p": 0.613
      },
-     "p_storm": 20.3
+     "p_storm": 23.8
     },
     "2w": {
-     "mean": 50.7,
-     "low": 33.3,
-     "high": 69.8,
+     "mean": 52.4,
+     "low": 34.7,
+     "high": 71.3,
      "quantiles": {
-      "0.1": 32.4,
-      "0.25": 40.6,
-      "0.5": 50.7,
-      "0.75": 61.7,
-      "0.9": 70.6
+      "0.1": 33.8,
+      "0.25": 42.2,
+      "0.5": 52.4,
+      "0.75": 63.3,
+      "0.9": 72.0
      },
      "weather": "Rain",
      "horizon_days": 10,
@@ -670,7 +670,7 @@
       "days": 468,
       "since": "2018-01-01",
       "mae_model": 10.68,
-      "mae_no_change": 10.8,
+      "mae_no_change": 10.79,
       "pinball_model": 3.67,
       "pinball_no_change_band": 3.77,
       "coverage_80_raw": 77.6,
@@ -678,18 +678,18 @@
       "dm_stat": -0.56,
       "dm_p": 0.573
      },
-     "p_storm": 26.7
+     "p_storm": 30.3
     },
     "1m": {
-     "mean": 50.6,
-     "low": 30.8,
-     "high": 73.0,
+     "mean": 52.1,
+     "low": 32.0,
+     "high": 74.0,
      "quantiles": {
-      "0.1": 28.8,
-      "0.25": 38.7,
-      "0.5": 50.6,
-      "0.75": 63.9,
-      "0.9": 74.9
+      "0.1": 29.9,
+      "0.25": 40.0,
+      "0.5": 52.1,
+      "0.75": 65.2,
+      "0.9": 75.8
      },
      "weather": "Rain",
      "horizon_days": 20,
@@ -697,7 +697,7 @@
       "days": 466,
       "since": "2018-01-01",
       "mae_model": 13.59,
-      "mae_no_change": 14.17,
+      "mae_no_change": 14.16,
       "pinball_model": 4.65,
       "pinball_no_change_band": 4.89,
       "coverage_80_raw": 76.4,
@@ -705,7 +705,7 @@
       "dm_stat": -1.15,
       "dm_p": 0.251
      },
-     "p_storm": 30.5
+     "p_storm": 33.0
     },
     "direction": "steady",
     "backtest": {
@@ -725,15 +725,15 @@
   {
    "key": "credit",
    "title": "Credit",
-   "score": 63.6,
+   "score": 63.4,
    "weather": "Storm Watch",
-   "confidence": 96,
+   "confidence": 98,
    "weight_in_global": 0.167,
    "core": true,
-   "share_of_index": 23.3,
+   "share_of_index": 24.3,
    "driver": "US CCC & lower spread 96",
    "source": "FRED",
-   "delta_5d": -0.0,
+   "delta_5d": -0.3,
    "series": [
     43.6,
     44.1,
@@ -792,9 +792,9 @@
     63.7,
     64.6,
     63.6,
-    63.6,
-    63.6,
-    63.6
+    63.4,
+    63.4,
+    63.4
    ],
    "members": [
     {
@@ -805,7 +805,7 @@
     {
      "key": "hy_oas",
      "label": "US high-yield spread",
-     "stress": 91.0
+     "stress": 90.1
     },
     {
      "key": "ig_oas",
@@ -820,18 +820,18 @@
    ],
    "forecast": {
     "available": true,
-    "current": 63.6,
+    "current": 63.4,
     "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
     "1w": {
-     "mean": 61.9,
-     "low": 46.0,
-     "high": 75.8,
+     "mean": 61.6,
+     "low": 45.7,
+     "high": 75.6,
      "quantiles": {
-      "0.1": 52.8,
-      "0.25": 57.8,
-      "0.5": 61.9,
-      "0.75": 65.4,
-      "0.9": 70.5
+      "0.1": 52.5,
+      "0.25": 57.6,
+      "0.5": 61.6,
+      "0.75": 65.2,
+      "0.9": 70.3
      },
      "weather": "Storm Watch",
      "horizon_days": 5,
@@ -844,23 +844,23 @@
       "pinball_no_change_band": 1.5,
       "coverage_80_raw": 60.3,
       "coverage_80": 80.0,
-      "dm_stat": -0.32,
-      "dm_p": 0.75
+      "dm_stat": -0.36,
+      "dm_p": 0.72
      },
-     "p_storm": 55.3
+     "p_storm": 53.7
     },
     "2w": {
-     "mean": 60.0,
-     "low": 35.8,
-     "high": 80.2,
+     "mean": 59.7,
+     "low": 35.6,
+     "high": 80.1,
      "quantiles": {
-      "0.1": 46.3,
-      "0.25": 54.8,
-      "0.5": 60.0,
-      "0.75": 65.6,
-      "0.9": 72.4
+      "0.1": 46.0,
+      "0.25": 54.5,
+      "0.5": 59.7,
+      "0.75": 65.3,
+      "0.9": 72.2
      },
-     "weather": "Storm Watch",
+     "weather": "Rain",
      "horizon_days": 10,
      "backtest": {
       "days": 468,
@@ -874,18 +874,18 @@
       "dm_stat": -0.38,
       "dm_p": 0.701
      },
-     "p_storm": 45.5
+     "p_storm": 44.3
     },
     "1m": {
-     "mean": 55.5,
-     "low": 26.6,
-     "high": 83.4,
+     "mean": 55.2,
+     "low": 26.4,
+     "high": 83.3,
      "quantiles": {
-      "0.1": 37.8,
-      "0.25": 48.8,
-      "0.5": 55.5,
-      "0.75": 64.6,
-      "0.9": 74.9
+      "0.1": 37.6,
+      "0.25": 48.5,
+      "0.5": 55.2,
+      "0.75": 64.4,
+      "0.9": 74.7
      },
      "weather": "Rain",
      "horizon_days": 20,
@@ -898,10 +898,10 @@
       "pinball_no_change_band": 3.28,
       "coverage_80_raw": 60.5,
       "coverage_80": 80.0,
-      "dm_stat": -1.0,
-      "dm_p": 0.317
+      "dm_stat": -1.01,
+      "dm_p": 0.311
      },
-     "p_storm": 35.0
+     "p_storm": 34.3
     },
     "direction": "steady",
     "backtest": {
@@ -913,23 +913,23 @@
      "pinball_no_change_band": 1.5,
      "coverage_80_raw": 60.3,
      "coverage_80": 80.0,
-     "dm_stat": -0.32,
-     "dm_p": 0.75
+     "dm_stat": -0.36,
+     "dm_p": 0.72
     }
    }
   },
   {
    "key": "equities",
    "title": "Equities",
-   "score": 57.3,
+   "score": 54.4,
    "weather": "Rain",
-   "confidence": 97,
+   "confidence": 99,
    "weight_in_global": 0.167,
    "core": true,
-   "share_of_index": 21.9,
-   "driver": "S&P 500 76",
+   "share_of_index": 21.4,
+   "driver": "S&P 500 74",
    "source": "FRED",
-   "delta_5d": -7.5,
+   "delta_5d": -10.5,
    "series": [
     24.9,
     27.9,
@@ -988,15 +988,15 @@
     64.8,
     63.4,
     57.6,
-    57.3,
-    57.3,
-    57.3
+    54.4,
+    54.4,
+    54.4
    ],
    "members": [
     {
      "key": "spx",
      "label": "S&P 500",
-     "stress": 75.7
+     "stress": 74.1
     },
     {
      "key": "nasdaq",
@@ -1006,23 +1006,23 @@
     {
      "key": "vix",
      "label": "VIX volatility index",
-     "stress": 35.9
+     "stress": 29.8
     }
    ],
    "forecast": {
     "available": true,
-    "current": 57.3,
+    "current": 54.4,
     "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
     "1w": {
-     "mean": 55.8,
-     "low": 46.3,
-     "high": 68.2,
+     "mean": 53.2,
+     "low": 43.5,
+     "high": 66.0,
      "quantiles": {
-      "0.1": 44.6,
-      "0.25": 50.0,
-      "0.5": 55.8,
-      "0.75": 62.8,
-      "0.9": 69.7
+      "0.1": 42.0,
+      "0.25": 47.3,
+      "0.5": 53.2,
+      "0.75": 60.2,
+      "0.9": 67.3
      },
      "weather": "Rain",
      "horizon_days": 5,
@@ -1030,26 +1030,26 @@
       "days": 469,
       "since": "2018-01-01",
       "mae_model": 7.37,
-      "mae_no_change": 7.51,
+      "mae_no_change": 7.52,
       "pinball_model": 2.64,
-      "pinball_no_change_band": 2.67,
+      "pinball_no_change_band": 2.68,
       "coverage_80_raw": 86.4,
       "coverage_80": 80.0,
       "dm_stat": -1.31,
       "dm_p": 0.192
      },
-     "p_storm": 31.5
+     "p_storm": 23.4
     },
     "2w": {
-     "mean": 55.4,
-     "low": 41.1,
-     "high": 73.0,
+     "mean": 53.0,
+     "low": 38.7,
+     "high": 71.0,
      "quantiles": {
-      "0.1": 40.4,
-      "0.25": 47.4,
-      "0.5": 55.4,
-      "0.75": 64.3,
-      "0.9": 73.6
+      "0.1": 38.0,
+      "0.25": 45.0,
+      "0.5": 53.0,
+      "0.75": 61.9,
+      "0.9": 71.6
      },
      "weather": "Rain",
      "horizon_days": 10,
@@ -1057,33 +1057,33 @@
       "days": 468,
       "since": "2018-01-01",
       "mae_model": 10.24,
-      "mae_no_change": 10.53,
+      "mae_no_change": 10.54,
       "pinball_model": 3.63,
-      "pinball_no_change_band": 3.7,
+      "pinball_no_change_band": 3.71,
       "coverage_80_raw": 82.7,
       "coverage_80": 80.0,
       "dm_stat": -1.45,
       "dm_p": 0.147
      },
-     "p_storm": 34.3
+     "p_storm": 27.6
     },
     "1m": {
-     "mean": 54.5,
-     "low": 38.2,
-     "high": 76.8,
+     "mean": 52.3,
+     "low": 36.0,
+     "high": 75.2,
      "quantiles": {
-      "0.1": 35.1,
-      "0.25": 43.8,
-      "0.5": 54.5,
-      "0.75": 67.7,
-      "0.9": 79.1
+      "0.1": 33.0,
+      "0.25": 41.5,
+      "0.5": 52.3,
+      "0.75": 65.6,
+      "0.9": 77.6
      },
      "weather": "Rain",
      "horizon_days": 20,
      "backtest": {
       "days": 466,
       "since": "2018-01-01",
-      "mae_model": 13.51,
+      "mae_model": 13.52,
       "mae_no_change": 14.36,
       "pinball_model": 4.77,
       "pinball_no_change_band": 4.98,
@@ -1092,16 +1092,16 @@
       "dm_stat": -2.37,
       "dm_p": 0.018
      },
-     "p_storm": 37.7
+     "p_storm": 33.7
     },
     "direction": "steady",
     "backtest": {
      "days": 469,
      "since": "2018-01-01",
      "mae_model": 7.37,
-     "mae_no_change": 7.51,
+     "mae_no_change": 7.52,
      "pinball_model": 2.64,
-     "pinball_no_change_band": 2.67,
+     "pinball_no_change_band": 2.68,
      "coverage_80_raw": 86.4,
      "coverage_80": 80.0,
      "dm_stat": -1.31,
@@ -1112,15 +1112,15 @@
   {
    "key": "fx",
    "title": "FX Pressure",
-   "score": 46.4,
+   "score": 48.7,
    "weather": "Rain",
    "confidence": 98,
    "weight_in_global": 0.167,
    "core": true,
-   "share_of_index": 4.7,
-   "driver": "USD/CNY 68",
+   "share_of_index": 5.9,
+   "driver": "USD/CNY 70",
    "source": "Frankfurter",
-   "delta_5d": 0.4,
+   "delta_5d": 2.7,
    "series": [
     51.0,
     54.3,
@@ -1181,74 +1181,74 @@
     45.8,
     46.4,
     46.4,
-    46.4
+    48.7
    ],
    "members": [
     {
      "key": "usdcny",
      "label": "USD/CNY",
-     "stress": 68.4
+     "stress": 69.7
     },
     {
      "key": "usdinr",
      "label": "USD/INR",
-     "stress": 60.2
+     "stress": 61.8
     },
     {
      "key": "usdbrl",
      "label": "USD/BRL",
-     "stress": 55.7
-    },
-    {
-     "key": "usdmxn",
-     "label": "USD/MXN",
-     "stress": 51.2
+     "stress": 56.5
     },
     {
      "key": "usdkrw",
      "label": "USD/KRW",
-     "stress": 47.0
+     "stress": 55.1
     },
     {
-     "key": "eurusd",
-     "label": "USD/EUR",
-     "stress": 40.5
+     "key": "usdmxn",
+     "label": "USD/MXN",
+     "stress": 52.1
     },
     {
      "key": "usdgbp",
      "label": "USD/GBP",
-     "stress": 40.2
+     "stress": 40.8
+    },
+    {
+     "key": "eurusd",
+     "label": "USD/EUR",
+     "stress": 40.6
     },
     {
      "key": "usdzar",
      "label": "USD/ZAR",
-     "stress": 33.1
+     "stress": 39.3
     },
     {
      "key": "usdjpy",
      "label": "USD/JPY",
-     "stress": 32.5
+     "stress": 35.5
     },
     {
      "key": "usdidr",
      "label": "USD/IDR",
-     "stress": 25.7
+     "stress": 28.3
     }
    ],
    "forecast": {
     "available": true,
-    "current": 46.4,
+    "current": 48.7,
     "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
     "1w": {
-     "mean": 46.5,
-     "low": 38.0,
-     "high": 55.3,
+     "mean": 48.6,
+     "low": 39.9,
+     "high": 57.4,
      "quantiles": {
-      "0.1": 38.0,
-      "0.25": 42.3,
-      "0.5": 46.5,
-      "0.75": 50.9,
-      "0.9": 55.3
+      "0.1": 39.9,
+      "0.25": 44.3,
+      "0.5": 48.6,
+      "0.75": 53.0,
+      "0.9": 57.4
      },
      "weather": "Rain",
      "horizon_days": 5,
@@ -1257,25 +1257,25 @@
       "since": "2018-01-01",
       "mae_model": 5.27,
       "mae_no_change": 5.44,
-      "pinball_model": 1.89,
+      "pinball_model": 1.9,
       "pinball_no_change_band": 1.97,
       "coverage_80_raw": 79.3,
       "coverage_80": 80.0,
       "dm_stat": -3.26,
       "dm_p": 0.001
      },
-     "p_storm": 8.4
+     "p_storm": 8.9
     },
     "2w": {
-     "mean": 46.3,
-     "low": 36.2,
-     "high": 59.4,
+     "mean": 48.3,
+     "low": 37.8,
+     "high": 61.3,
      "quantiles": {
-      "0.1": 35.7,
-      "0.25": 40.2,
-      "0.5": 46.3,
-      "0.75": 52.5,
-      "0.9": 59.9
+      "0.1": 37.3,
+      "0.25": 42.0,
+      "0.5": 48.3,
+      "0.75": 54.4,
+      "0.9": 61.8
      },
      "weather": "Rain",
      "horizon_days": 10,
@@ -1288,21 +1288,21 @@
       "pinball_no_change_band": 2.76,
       "coverage_80_raw": 81.2,
       "coverage_80": 80.0,
-      "dm_stat": -4.74,
+      "dm_stat": -4.73,
       "dm_p": 0.0
      },
-     "p_storm": 9.6
+     "p_storm": 11.6
     },
     "1m": {
-     "mean": 45.6,
-     "low": 34.6,
-     "high": 62.7,
+     "mean": 46.9,
+     "low": 35.7,
+     "high": 63.9,
      "quantiles": {
-      "0.1": 33.1,
-      "0.25": 38.1,
-      "0.5": 45.6,
-      "0.75": 54.6,
-      "0.9": 64.3
+      "0.1": 34.2,
+      "0.25": 39.3,
+      "0.5": 46.9,
+      "0.75": 55.9,
+      "0.9": 65.5
      },
      "weather": "Rain",
      "horizon_days": 20,
@@ -1318,7 +1318,7 @@
       "dm_stat": -7.66,
       "dm_p": 0.0
      },
-     "p_storm": 15.1
+     "p_storm": 17.0
     },
     "direction": "steady",
     "backtest": {
@@ -1326,7 +1326,7 @@
      "since": "2018-01-01",
      "mae_model": 5.27,
      "mae_no_change": 5.44,
-     "pinball_model": 1.89,
+     "pinball_model": 1.9,
      "pinball_no_change_band": 1.97,
      "coverage_80_raw": 79.3,
      "coverage_80": 80.0,
@@ -1338,15 +1338,15 @@
   {
    "key": "commodities",
    "title": "Commodities",
-   "score": 58.3,
+   "score": 57.6,
    "weather": "Rain",
-   "confidence": 93,
+   "confidence": 94,
    "weight_in_global": 0.167,
    "core": true,
-   "share_of_index": 7.3,
+   "share_of_index": 6.8,
    "driver": "Henry Hub natural gas 79",
    "source": "Coingecko + FRED",
-   "delta_5d": -1.9,
+   "delta_5d": -2.6,
    "series": [
     66.2,
     66.8,
@@ -1405,9 +1405,9 @@
     60.2,
     66.3,
     63.2,
-    58.4,
-    58.3,
-    58.3
+    57.6,
+    57.5,
+    57.6
    ],
    "members": [
     {
@@ -1428,28 +1428,28 @@
     {
      "key": "oil_vol",
      "label": "Crude oil volatility (OVX)",
-     "stress": 58.1
+     "stress": 54.1
     },
     {
      "key": "gold",
      "label": "Gold spot",
-     "stress": 16.4
+     "stress": 16.7
     }
    ],
    "forecast": {
     "available": true,
-    "current": 58.3,
+    "current": 57.6,
     "method": "Quantile ensemble (no change, OLS, quantile regression) on the logit score, conformal bands",
     "1w": {
-     "mean": 57.7,
-     "low": 46.5,
-     "high": 68.8,
+     "mean": 57.0,
+     "low": 45.8,
+     "high": 68.2,
      "quantiles": {
-      "0.1": 48.2,
-      "0.25": 52.9,
-      "0.5": 57.7,
-      "0.75": 62.2,
-      "0.9": 67.3
+      "0.1": 47.5,
+      "0.25": 52.3,
+      "0.5": 57.0,
+      "0.75": 61.5,
+      "0.9": 66.7
      },
      "weather": "Rain",
      "horizon_days": 5,
@@ -1465,18 +1465,18 @@
       "dm_stat": -1.75,
       "dm_p": 0.079
      },
-     "p_storm": 31.5
+     "p_storm": 27.9
     },
     "2w": {
-     "mean": 56.7,
-     "low": 43.1,
-     "high": 71.2,
+     "mean": 56.0,
+     "low": 42.5,
+     "high": 70.6,
      "quantiles": {
-      "0.1": 44.6,
-      "0.25": 50.4,
-      "0.5": 56.7,
-      "0.75": 63.4,
-      "0.9": 70.0
+      "0.1": 44.0,
+      "0.25": 49.7,
+      "0.5": 56.0,
+      "0.75": 62.7,
+      "0.9": 69.4
      },
      "weather": "Rain",
      "horizon_days": 10,
@@ -1492,18 +1492,18 @@
       "dm_stat": -1.56,
       "dm_p": 0.118
      },
-     "p_storm": 33.8
+     "p_storm": 31.5
     },
     "1m": {
-     "mean": 55.4,
-     "low": 35.4,
-     "high": 77.8,
+     "mean": 54.9,
+     "low": 35.0,
+     "high": 77.4,
      "quantiles": {
-      "0.1": 39.5,
-      "0.25": 46.8,
-      "0.5": 55.4,
-      "0.75": 64.8,
-      "0.9": 74.6
+      "0.1": 39.1,
+      "0.25": 46.3,
+      "0.5": 54.9,
+      "0.75": 64.3,
+      "0.9": 74.2
      },
      "weather": "Rain",
      "horizon_days": 20,
@@ -1511,7 +1511,7 @@
       "days": 466,
       "since": "2018-01-01",
       "mae_model": 10.5,
-      "mae_no_change": 11.23,
+      "mae_no_change": 11.22,
       "pinball_model": 3.67,
       "pinball_no_change_band": 3.96,
       "coverage_80_raw": 77.7,
@@ -1519,7 +1519,7 @@
       "dm_stat": -2.45,
       "dm_p": 0.014
      },
-     "p_storm": 35.0
+     "p_storm": 33.7
     },
     "direction": "steady",
     "backtest": {
@@ -1539,7 +1539,7 @@
   {
    "key": "crypto",
    "title": "Crypto",
-   "score": 85.9,
+   "score": 85.0,
    "weather": "Severe Storm",
    "confidence": 87,
    "weight_in_global": 0.0,
@@ -1547,7 +1547,7 @@
    "share_of_index": null,
    "driver": "Bitcoin 92",
    "source": "Coingecko",
-   "delta_5d": -11.3,
+   "delta_5d": -12.1,
    "series": [
     26.6,
     27.0,
@@ -1608,18 +1608,18 @@
     96.6,
     96.5,
     90.2,
-    85.9
+    85.0
    ],
    "members": [
     {
      "key": "btc",
      "label": "Bitcoin",
-     "stress": 92.0
+     "stress": 91.8
     },
     {
      "key": "eth",
      "label": "Ether",
-     "stress": 78.6
+     "stress": 76.9
     }
    ],
    "forecast": {
@@ -1724,10 +1724,10 @@
   {
    "key": "trade",
    "title": "Trade Weather",
-   "score": 43.1,
+   "score": 43.0,
    "weather": "Rain",
    "confidence": 91,
-   "driver": "Russia → India 54",
+   "driver": "Russia → India 53",
    "source": "UN Comtrade + country layer",
    "weight_in_global": 0.0,
    "series": [],
@@ -1751,30 +1751,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-22",
-   "value": 5.02,
-   "change_1d": 0.0,
-   "change_20d": 0.1,
-   "z": 0.391,
-   "P": 37.302,
-   "M": 30.451,
-   "V": 66.071,
-   "C": 44.567,
+   "date": "2026-12-24",
+   "value": 5.04,
+   "change_1d": 0.01,
+   "change_20d": 0.19,
+   "z": 0.809,
+   "P": 65.079,
+   "M": 58.121,
+   "V": 58.598,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 95.966,
-   "stress": 47.349,
+   "level_percentile": 96.098,
+   "stress": 58.2,
    "stress_5d_ago": 47.348,
-   "confidence": 94,
-   "freshness": 88,
-   "age_days": 6,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "5.02%",
+   "display": "5.04%",
    "weather": "Rain",
    "values": [
-    4.48,
-    4.49,
     4.48,
     4.55,
     4.56,
@@ -1892,11 +1890,11 @@
     4.99,
     4.98,
     5.02,
-    5.02
+    5.02,
+    5.03,
+    5.04
    ],
    "value_dates": [
-    "2026-07-01",
-    "2026-07-02",
     "2026-07-06",
     "2026-07-07",
     "2026-07-08",
@@ -2014,7 +2012,9 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     77.6,
@@ -2073,10 +2073,10 @@
     45.1,
     47.3,
     47.3,
-    47.3,
-    47.3,
-    47.3,
-    47.3
+    51.0,
+    58.2,
+    58.2,
+    58.2
    ]
   },
   {
@@ -2093,30 +2093,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "value": 4.85,
    "change_1d": -0.01,
-   "change_20d": 0.22,
-   "z": 0.946,
-   "P": 66.534,
-   "M": 65.592,
-   "V": 35.053,
-   "C": 44.567,
+   "change_20d": 0.24,
+   "z": 1.027,
+   "P": 71.362,
+   "M": 69.561,
+   "V": 34.127,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 95.106,
-   "stress": 66.942,
+   "level_percentile": 94.907,
+   "stress": 68.137,
    "stress_5d_ago": 68.153,
-   "confidence": 94,
-   "freshness": 88,
-   "age_days": 6,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
    "display": "4.85%",
    "weather": "Storm Watch",
    "values": [
-    4.17,
-    4.14,
     4.13,
     4.19,
     4.21,
@@ -2234,11 +2232,11 @@
     4.81,
     4.81,
     4.86,
+    4.85,
+    4.86,
     4.85
    ],
    "value_dates": [
-    "2026-07-01",
-    "2026-07-02",
     "2026-07-06",
     "2026-07-07",
     "2026-07-08",
@@ -2356,7 +2354,9 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     85.5,
@@ -2415,10 +2415,10 @@
     49.0,
     68.2,
     66.9,
-    66.9,
-    66.9,
-    66.9,
-    66.9
+    68.2,
+    68.1,
+    68.1,
+    68.1
    ]
   },
   {
@@ -2435,29 +2435,28 @@
    "note": "Inversion (negative) has preceded most US recessions. A recession lead, so not in the stress index.",
    "role": "outlook",
    "available": true,
-   "date": "2026-12-24",
-   "value": 0.58,
-   "change_1d": 0.01,
-   "change_20d": 0.07,
-   "z": 0.105,
-   "P": 23.28,
-   "M": 45.822,
-   "V": 64.153,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 0.54,
+   "change_1d": -0.04,
+   "change_20d": -0.05,
+   "z": -0.44,
+   "P": 27.381,
+   "M": 66.995,
+   "V": 56.878,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 76.72,
-   "stress": 68.917,
+   "level_percentile": 72.619,
+   "stress": 70.366,
    "stress_5d_ago": 69.214,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "0.58pp",
+   "display": "0.54pp",
    "weather": "Storm Watch",
    "values": [
-    0.61,
     0.69,
     0.69,
     0.71,
@@ -2576,10 +2575,10 @@
     0.57,
     0.57,
     0.57,
-    0.58
+    0.58,
+    0.54
    ],
    "value_dates": [
-    "2026-07-06",
     "2026-07-07",
     "2026-07-08",
     "2026-07-09",
@@ -2698,7 +2697,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     59.5,
@@ -2760,7 +2760,7 @@
     69.2,
     68.9,
     68.9,
-    68.9
+    70.4
    ]
   },
   {
@@ -2777,29 +2777,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "value": 2.17,
    "change_1d": 0.0,
-   "change_20d": 0.05,
-   "z": 0.601,
-   "P": 42.791,
-   "M": 45.239,
-   "V": 54.034,
-   "C": 44.567,
+   "change_20d": 0.02,
+   "z": 0.256,
+   "P": 18.386,
+   "M": 20.167,
+   "V": 43.915,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 8.532,
-   "stress": 32.235,
+   "level_percentile": 8.598,
+   "stress": 21.222,
    "stress_5d_ago": 18.311,
    "confidence": 99,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
    "display": "2.17%",
    "weather": "Cloudy",
    "values": [
-    2.24,
     2.25,
     2.25,
     2.23,
@@ -2918,10 +2917,10 @@
     2.15,
     2.16,
     2.17,
+    2.17,
     2.17
    ],
    "value_dates": [
-    "2026-07-06",
     "2026-07-07",
     "2026-07-08",
     "2026-07-09",
@@ -3040,7 +3039,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     15.0,
@@ -3102,7 +3102,7 @@
     32.2,
     32.2,
     32.2,
-    32.2
+    21.2
    ]
   },
   {
@@ -3127,7 +3127,7 @@
    "P": 41.534,
    "M": 39.697,
    "V": 87.698,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 41.534,
    "stress": 5.407,
@@ -3461,29 +3461,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-23",
-   "value": 3.55,
-   "change_1d": -0.03,
-   "change_20d": -0.22,
-   "z": -0.751,
-   "P": 93.651,
-   "M": 22.64,
-   "V": 74.868,
-   "C": 44.567,
+   "date": "2026-12-24",
+   "value": 3.53,
+   "change_1d": -0.02,
+   "change_20d": -0.24,
+   "z": -0.817,
+   "P": 93.188,
+   "M": 20.704,
+   "V": 74.735,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 93.651,
-   "stress": 91.005,
+   "level_percentile": 93.188,
+   "stress": 90.149,
    "stress_5d_ago": 91.729,
-   "confidence": 96,
-   "freshness": 94,
-   "age_days": 5,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "3.55%",
+   "display": "3.53%",
    "weather": "Hurricane",
    "values": [
-    2.7,
     2.69,
     2.69,
     2.72,
@@ -3602,10 +3601,10 @@
     3.65,
     3.57,
     3.58,
-    3.55
+    3.55,
+    3.53
    ],
    "value_dates": [
-    "2026-07-09",
     "2026-07-10",
     "2026-07-13",
     "2026-07-14",
@@ -3724,7 +3723,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     52.9,
@@ -3784,9 +3784,9 @@
     91.7,
     91.9,
     91.0,
-    91.0,
-    91.0,
-    91.0
+    90.1,
+    90.1,
+    90.1
    ]
   },
   {
@@ -3803,29 +3803,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "value": 0.96,
-   "change_1d": -0.01,
+   "change_1d": 0.0,
    "change_20d": -0.03,
-   "z": -0.411,
-   "P": 85.979,
-   "M": 34.059,
-   "V": 84.392,
-   "C": 44.567,
+   "z": -0.412,
+   "P": 86.045,
+   "M": 34.013,
+   "V": 84.325,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 85.979,
-   "stress": 80.745,
+   "level_percentile": 86.045,
+   "stress": 80.707,
    "stress_5d_ago": 80.884,
-   "confidence": 96,
-   "freshness": 94,
-   "age_days": 5,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
    "display": "0.96%",
    "weather": "Severe Storm",
    "values": [
-    0.76,
     0.77,
     0.78,
     0.79,
@@ -3944,10 +3943,10 @@
     0.97,
     0.96,
     0.97,
+    0.96,
     0.96
    ],
    "value_dates": [
-    "2026-07-09",
     "2026-07-10",
     "2026-07-13",
     "2026-07-14",
@@ -4066,7 +4065,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     47.1,
@@ -4145,29 +4145,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-23",
-   "value": 13.32,
-   "change_1d": -0.09,
-   "change_20d": -0.85,
-   "z": -1.373,
+   "date": "2026-12-24",
+   "value": 13.36,
+   "change_1d": 0.04,
+   "change_20d": -0.81,
+   "z": -1.313,
    "P": 96.296,
-   "M": 8.488,
-   "V": 64.947,
-   "C": 44.567,
+   "M": 9.462,
+   "V": 66.27,
+   "C": 44.61,
    "N": null,
    "level_percentile": 96.296,
-   "stress": 96.526,
+   "stress": 96.53,
    "stress_5d_ago": 96.891,
-   "confidence": 96,
-   "freshness": 94,
-   "age_days": 5,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "13.32%",
+   "display": "13.36%",
    "weather": "Hurricane",
    "values": [
-    9.74,
     9.7,
     9.72,
     9.73,
@@ -4286,10 +4285,10 @@
     13.49,
     13.42,
     13.41,
-    13.32
+    13.32,
+    13.36
    ],
    "value_dates": [
-    "2026-07-09",
     "2026-07-10",
     "2026-07-13",
     "2026-07-14",
@@ -4408,7 +4407,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     99.9,
@@ -4487,29 +4487,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-23",
-   "value": 7378.44,
-   "change_1d": 0.825,
-   "change_20d": 2.463,
-   "z": 0.326,
-   "P": 16.799,
-   "M": 37.204,
+   "date": "2026-12-24",
+   "value": 7430.93,
+   "change_1d": 0.711,
+   "change_20d": 3.455,
+   "z": 0.598,
+   "P": 14.418,
+   "M": 27.486,
    "V": 90.741,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 83.201,
-   "stress": 75.708,
+   "level_percentile": 85.582,
+   "stress": 74.107,
    "stress_5d_ago": 80.987,
-   "confidence": 96,
-   "freshness": 94,
-   "age_days": 5,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "7,378",
-   "weather": "Severe Storm",
+   "display": "7,431",
+   "weather": "Storm Watch",
    "values": [
-    7503.85,
     7482.71,
     7543.64,
     7575.39,
@@ -4628,10 +4627,10 @@
     7301.33,
     7349.16,
     7318.07,
-    7378.44
+    7378.44,
+    7430.93
    ],
    "value_dates": [
-    "2026-07-07",
     "2026-07-08",
     "2026-07-09",
     "2026-07-10",
@@ -4750,7 +4749,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     21.2,
@@ -4810,9 +4810,9 @@
     81.0,
     77.2,
     75.7,
-    75.7,
-    75.7,
-    75.7
+    74.1,
+    74.1,
+    74.1
    ]
   },
   {
@@ -4837,7 +4837,7 @@
    "P": 16.27,
    "M": 15.622,
    "V": 86.772,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 83.73,
    "stress": 68.95,
@@ -5171,29 +5171,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-23",
-   "value": 15.68,
-   "change_1d": -1.67,
-   "change_20d": -12.61,
-   "z": -2.524,
-   "P": 32.804,
-   "M": 0.581,
-   "V": 83.995,
-   "C": 44.567,
+   "date": "2026-12-24",
+   "value": 14.82,
+   "change_1d": -0.86,
+   "change_20d": -11.98,
+   "z": -2.388,
+   "P": 20.503,
+   "M": 0.848,
+   "V": 83.862,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 32.804,
-   "stress": 35.865,
+   "level_percentile": 20.503,
+   "stress": 29.834,
    "stress_5d_ago": 45.351,
-   "confidence": 96,
-   "freshness": 94,
-   "age_days": 5,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "15.7",
+   "display": "14.8",
    "weather": "Cloudy",
    "values": [
-    15.84,
     15.03,
     17.16,
     16.5,
@@ -5312,10 +5311,10 @@
     17.39,
     17.0,
     17.35,
-    15.68
+    15.68,
+    14.82
    ],
    "value_dates": [
-    "2026-07-09",
     "2026-07-10",
     "2026-07-13",
     "2026-07-14",
@@ -5434,7 +5433,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     31.4,
@@ -5494,9 +5494,9 @@
     45.4,
     47.6,
     35.9,
-    35.9,
-    35.9,
-    35.9
+    29.8,
+    29.8,
+    29.8
    ]
   },
   {
@@ -5513,29 +5513,28 @@
    "note": "Short-term corporate funding premium; spikes when money markets seize up.",
    "role": "core",
    "available": true,
-   "date": "2026-12-22",
-   "value": 0.25,
-   "change_1d": 0.07,
-   "change_20d": 0.1,
-   "z": 0.494,
-   "P": 71.164,
-   "M": 68.925,
-   "V": 71.164,
-   "C": 44.567,
+   "date": "2026-12-23",
+   "value": 0.15,
+   "change_1d": -0.1,
+   "change_20d": -0.07,
+   "z": -0.415,
+   "P": 56.746,
+   "M": 33.898,
+   "V": 71.958,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 71.164,
-   "stress": 81.3,
+   "level_percentile": 56.746,
+   "stress": 66.625,
    "stress_5d_ago": 71.564,
-   "confidence": 94,
-   "freshness": 88,
-   "age_days": 6,
+   "confidence": 96,
+   "freshness": 94,
+   "age_days": 5,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "0.25pp",
-   "weather": "Severe Storm",
+   "display": "0.15pp",
+   "weather": "Storm Watch",
    "values": [
-    0.02,
     0.02,
     0.05,
     0.04,
@@ -5654,10 +5653,10 @@
     0.21,
     0.22,
     0.18,
-    0.25
+    0.25,
+    0.15
    ],
    "value_dates": [
-    "2026-02-13",
     "2026-02-25",
     "2026-02-27",
     "2026-03-02",
@@ -5776,7 +5775,8 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
    "stress_series": [
     73.5,
@@ -5835,10 +5835,10 @@
     71.6,
     71.6,
     81.3,
-    81.3,
-    81.3,
-    81.3,
-    81.3
+    66.6,
+    66.6,
+    66.6,
+    66.6
    ]
   },
   {
@@ -5855,30 +5855,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "value": 4.34,
    "change_1d": 0.0,
-   "change_20d": 0.16,
-   "z": 1.634,
-   "P": 86.111,
-   "M": 89.783,
-   "V": 48.016,
-   "C": 44.567,
+   "change_20d": 0.18,
+   "z": 1.798,
+   "P": 87.897,
+   "M": 92.784,
+   "V": 41.799,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 67.46,
-   "stress": 61.855,
+   "level_percentile": 67.593,
+   "stress": 60.072,
    "stress_5d_ago": 68.007,
-   "confidence": 94,
-   "freshness": 88,
-   "age_days": 6,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
    "display": "4.34%",
    "weather": "Storm Watch",
    "values": [
-    3.71,
-    3.68,
     3.74,
     3.73,
     3.73,
@@ -5996,11 +5994,11 @@
     4.29,
     4.3,
     4.34,
+    4.34,
+    4.34,
     4.34
    ],
    "value_dates": [
-    "2026-07-01",
-    "2026-07-02",
     "2026-07-06",
     "2026-07-07",
     "2026-07-08",
@@ -6118,7 +6116,9 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     82.0,
@@ -6178,9 +6178,9 @@
     68.0,
     61.9,
     61.9,
-    61.9,
-    61.9,
-    61.9
+    60.1,
+    60.1,
+    60.1
    ]
   },
   {
@@ -6205,7 +6205,7 @@
    "P": 92.949,
    "M": 25.677,
    "V": 95.513,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 92.949,
    "stress": 51.031,
@@ -6547,7 +6547,7 @@
    "P": 63.462,
    "M": 38.449,
    "V": 81.41,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 63.462,
    "stress": 58.884,
@@ -6881,32 +6881,28 @@
    "note": "Dollar strength tightens global funding conditions.",
    "role": "core",
    "available": true,
-   "date": "2026-12-18",
-   "value": 125.8799,
-   "change_1d": 0.078,
-   "change_20d": 1.906,
-   "z": 1.375,
-   "P": 87.302,
-   "M": 91.544,
-   "V": 14.947,
-   "C": 44.567,
+   "date": "2026-12-24",
+   "value": 125.3748,
+   "change_1d": -0.265,
+   "change_20d": 1.024,
+   "z": 0.695,
+   "P": 85.45,
+   "M": 75.641,
+   "V": 22.354,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 87.302,
-   "stress": 52.706,
-   "stress_5d_ago": 52.706,
-   "confidence": 85,
-   "freshness": 65,
-   "age_days": 10,
+   "level_percentile": 85.45,
+   "stress": 47.041,
+   "stress_5d_ago": 52.57,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "125.9",
+   "display": "125.4",
    "weather": "Rain",
    "values": [
-    120.953,
-    120.925,
-    121.145,
-    120.69,
     120.835,
     120.814,
     121.131,
@@ -7022,13 +7018,13 @@
     125.573,
     126.1337,
     125.7824,
-    125.8799
+    125.8799,
+    125.6953,
+    125.6654,
+    125.7082,
+    125.3748
    ],
    "value_dates": [
-    "2026-06-29",
-    "2026-06-30",
-    "2026-07-01",
-    "2026-07-02",
     "2026-07-06",
     "2026-07-07",
     "2026-07-08",
@@ -7144,7 +7140,11 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     66.7,
@@ -7201,12 +7201,12 @@
     55.7,
     55.0,
     52.7,
-    52.7,
-    52.7,
-    52.7,
-    52.7,
-    52.7,
-    52.7
+    52.6,
+    47.6,
+    47.9,
+    47.0,
+    47.0,
+    47.0
    ]
   },
   {
@@ -7231,7 +7231,7 @@
    "P": 81.878,
    "M": 68.601,
    "V": 64.683,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 81.878,
    "stress": 68.163,
@@ -7573,7 +7573,7 @@
    "P": 82.275,
    "M": 50.027,
    "V": 84.656,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 82.275,
    "stress": 71.698,
@@ -7907,29 +7907,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-23",
-   "value": 38.04,
-   "change_1d": -1.7,
-   "change_20d": -11.35,
-   "z": -0.918,
-   "P": 55.886,
-   "M": 17.927,
-   "V": 24.603,
-   "C": 44.567,
+   "date": "2026-12-24",
+   "value": 36.79,
+   "change_1d": -1.25,
+   "change_20d": -11.25,
+   "z": -0.909,
+   "P": 50.463,
+   "M": 18.171,
+   "V": 24.471,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 55.886,
-   "stress": 58.128,
+   "level_percentile": 50.463,
+   "stress": 54.088,
    "stress_5d_ago": 59.893,
-   "confidence": 96,
-   "freshness": 94,
-   "age_days": 5,
+   "confidence": 99,
+   "freshness": 100,
+   "age_days": 4,
    "reliability": 95,
    "completeness": 100,
    "fetch": "live",
-   "display": "38.0",
+   "display": "36.8",
    "weather": "Rain",
    "values": [
-    47.59,
     50.45,
     45.99,
     44.67,
@@ -8048,10 +8047,10 @@
     37.86,
     38.7,
     39.74,
-    38.04
+    38.04,
+    36.79
    ],
    "value_dates": [
-    "2026-07-07",
     "2026-07-08",
     "2026-07-09",
     "2026-07-10",
@@ -8170,7 +8169,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "stress_series": [
     83.2,
@@ -8230,9 +8230,9 @@
     59.9,
     63.0,
     58.1,
-    58.1,
-    58.1,
-    58.1
+    54.1,
+    54.1,
+    54.1
    ]
   },
   {
@@ -8257,7 +8257,7 @@
    "P": 65.476,
    "M": 36.581,
    "V": 73.148,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 33.399,
    "stress": 79.25,
@@ -8592,17 +8592,17 @@
    "role": "core",
    "available": true,
    "date": "2026-12-28",
-   "value": 3602.51001,
-   "change_1d": -0.915,
-   "change_20d": -4.383,
-   "z": -0.623,
+   "value": 3596.840088,
+   "change_1d": -1.071,
+   "change_20d": -4.533,
+   "z": -0.648,
    "P": 2.513,
-   "M": 26.649,
-   "V": 9.536,
-   "C": 44.567,
+   "M": 25.852,
+   "V": 10.052,
+   "C": 44.61,
    "N": null,
    "level_percentile": 2.513,
-   "stress": 16.408,
+   "stress": 16.666,
    "stress_5d_ago": 49.814,
    "confidence": 87,
    "freshness": 100,
@@ -8610,7 +8610,7 @@
    "reliability": 85,
    "completeness": 53,
    "fetch": "live",
-   "display": "$3,603",
+   "display": "$3,597",
    "weather": "Clear",
    "values": [
     4453.4088,
@@ -8732,7 +8732,7 @@
     3636.99,
     3636.99,
     3635.78,
-    3602.51
+    3596.8401
    ],
    "value_dates": [
     "2026-08-31",
@@ -8916,7 +8916,7 @@
     41.4,
     16.9,
     16.4,
-    16.4
+    16.7
    ]
   },
   {
@@ -8933,29 +8933,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 0.93502,
-   "change_1d": -0.158,
-   "change_20d": 2.619,
-   "z": 1.427,
+   "date": "2026-12-28",
+   "value": 0.93659,
+   "change_1d": 0.168,
+   "change_20d": 2.622,
+   "z": 1.424,
    "P": 86.64,
-   "M": 84.628,
-   "V": 20.635,
-   "C": 44.567,
+   "M": 84.565,
+   "V": 20.767,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 87.5,
-   "stress": 40.535,
+   "level_percentile": 88.624,
+   "stress": 40.558,
    "stress_5d_ago": 37.833,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "0.9350",
+   "display": "0.9366",
    "weather": "Rain",
    "values": [
-    0.8749,
     0.8753,
     0.8768,
     0.8767,
@@ -9074,10 +9073,10 @@
     0.934,
     0.9355,
     0.9365,
-    0.935
+    0.935,
+    0.9366
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -9196,7 +9195,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     45.6,
@@ -9258,7 +9258,7 @@
     39.4,
     40.5,
     40.5,
-    40.5
+    40.6
    ]
   },
   {
@@ -9275,29 +9275,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 161.95,
-   "change_1d": 0.117,
-   "change_20d": 1.689,
-   "z": 0.54,
-   "P": 52.91,
-   "M": 41.107,
-   "V": 13.36,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 162.57,
+   "change_1d": 0.383,
+   "change_20d": 1.899,
+   "z": 0.623,
+   "P": 58.598,
+   "M": 46.67,
+   "V": 14.683,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 97.222,
-   "stress": 32.501,
+   "level_percentile": 98.81,
+   "stress": 35.493,
    "stress_5d_ago": 31.614,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "161.95",
+   "display": "162.57",
    "weather": "Cloudy",
    "values": [
-    161.87,
     162.14,
     162.22,
     162.39,
@@ -9416,10 +9415,10 @@
     161.62,
     161.68,
     161.76,
-    161.95
+    161.95,
+    162.57
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -9538,7 +9537,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     56.7,
@@ -9600,7 +9600,7 @@
     30.6,
     32.5,
     32.5,
-    32.5
+    35.5
    ]
   },
   {
@@ -9617,29 +9617,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 0.78278,
-   "change_1d": -0.101,
-   "change_20d": 2.574,
-   "z": 1.53,
-   "P": 87.434,
-   "M": 87.389,
-   "V": 18.122,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 0.78241,
+   "change_1d": -0.047,
+   "change_20d": 2.664,
+   "z": 1.577,
+   "P": 89.153,
+   "M": 88.529,
+   "V": 17.063,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 73.148,
-   "stress": 40.151,
+   "level_percentile": 73.016,
+   "stress": 40.792,
    "stress_5d_ago": 38.344,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "0.7828",
+   "display": "0.7824",
    "weather": "Rain",
    "values": [
-    0.745,
     0.7469,
     0.7472,
     0.746,
@@ -9758,10 +9757,10 @@
     0.7821,
     0.7821,
     0.7836,
-    0.7828
+    0.7828,
+    0.7824
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -9880,7 +9879,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     34.8,
@@ -9942,7 +9942,7 @@
     38.7,
     40.2,
     40.2,
-    40.2
+    40.8
    ]
   },
   {
@@ -9959,29 +9959,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 92.89,
-   "change_1d": 0.043,
-   "change_20d": 0.476,
-   "z": 0.18,
-   "P": 76.653,
-   "M": 57.134,
-   "V": 77.381,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 93.5,
+   "change_1d": 0.657,
+   "change_20d": 0.538,
+   "z": 0.238,
+   "P": 79.365,
+   "M": 59.39,
+   "V": 78.836,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 76.653,
-   "stress": 60.245,
+   "level_percentile": 79.365,
+   "stress": 61.784,
    "stress_5d_ago": 44.972,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "92.89",
+   "display": "93.50",
    "weather": "Storm Watch",
    "values": [
-    95.34,
     95.62,
     96.2,
     96.26,
@@ -10100,10 +10099,10 @@
     92.38,
     92.8,
     92.85,
-    92.89
+    92.89,
+    93.5
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -10222,7 +10221,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     55.2,
@@ -10284,7 +10284,7 @@
     63.0,
     60.2,
     60.2,
-    60.2
+    61.8
    ]
   },
   {
@@ -10301,29 +10301,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 6.6791,
-   "change_1d": -0.357,
-   "change_20d": 0.284,
-   "z": 0.65,
-   "P": 5.159,
-   "M": 74.223,
-   "V": 51.852,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 6.6831,
+   "change_1d": 0.06,
+   "change_20d": 0.431,
+   "z": 0.858,
+   "P": 5.556,
+   "M": 80.448,
+   "V": 51.058,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 5.159,
-   "stress": 68.446,
+   "level_percentile": 5.556,
+   "stress": 69.694,
    "stress_5d_ago": 69.025,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "6.679",
+   "display": "6.683",
    "weather": "Storm Watch",
    "values": [
-    6.7745,
     6.7776,
     6.7801,
     6.7743,
@@ -10442,10 +10441,10 @@
     6.7042,
     6.7065,
     6.703,
-    6.6791
+    6.6791,
+    6.6831
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -10564,7 +10563,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     36.2,
@@ -10626,7 +10626,7 @@
     67.2,
     68.4,
     68.4,
-    68.4
+    69.7
    ]
   },
   {
@@ -10643,29 +10643,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 5.6492,
-   "change_1d": -0.05,
-   "change_20d": -2.01,
-   "z": -0.753,
-   "P": 75.661,
-   "M": 22.574,
-   "V": 90.608,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 5.6777,
+   "change_1d": 0.504,
+   "change_20d": 3.261,
+   "z": 0.864,
+   "P": 79.101,
+   "M": 80.611,
+   "V": 55.291,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 75.661,
-   "stress": 55.697,
+   "level_percentile": 79.101,
+   "stress": 56.517,
    "stress_5d_ago": 47.55,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "5.649",
+   "display": "5.678",
    "weather": "Rain",
    "values": [
-    5.1185,
     5.1155,
     5.1233,
     5.081,
@@ -10784,10 +10783,10 @@
     5.6755,
     5.6769,
     5.652,
-    5.6492
+    5.6492,
+    5.6777
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -10906,7 +10905,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     48.3,
@@ -10968,7 +10968,7 @@
     48.7,
     55.7,
     55.7,
-    55.7
+    56.5
    ]
   },
   {
@@ -10985,29 +10985,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 17.7504,
-   "change_1d": -0.202,
-   "change_20d": 1.123,
-   "z": 0.502,
-   "P": 53.968,
-   "M": 69.222,
-   "V": 17.989,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 17.8648,
+   "change_1d": 0.644,
+   "change_20d": 3.051,
+   "z": 1.273,
+   "P": 58.598,
+   "M": 89.847,
+   "V": 9.524,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 53.968,
-   "stress": 33.087,
+   "level_percentile": 58.598,
+   "stress": 39.328,
    "stress_5d_ago": 34.567,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "17.75",
+   "display": "17.86",
    "weather": "Cloudy",
    "values": [
-    16.3217,
     16.3636,
     16.4619,
     16.3826,
@@ -11126,10 +11125,10 @@
     17.7283,
     17.8659,
     17.7864,
-    17.7504
+    17.7504,
+    17.8648
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -11248,7 +11247,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     41.2,
@@ -11310,7 +11310,7 @@
     31.2,
     33.1,
     33.1,
-    33.1
+    39.3
    ]
   },
   {
@@ -11327,29 +11327,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 19.9364,
-   "change_1d": -0.542,
-   "change_20d": 1.349,
-   "z": 0.301,
-   "P": 83.201,
-   "M": 61.824,
-   "V": 38.889,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 19.9579,
+   "change_1d": 0.108,
+   "change_20d": 2.287,
+   "z": 0.609,
+   "P": 83.598,
+   "M": 72.869,
+   "V": 31.614,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 83.201,
-   "stress": 51.226,
+   "level_percentile": 83.598,
+   "stress": 52.146,
    "stress_5d_ago": 75.972,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "19.94",
+   "display": "19.96",
    "weather": "Rain",
    "values": [
-    17.5276,
     17.4908,
     17.5,
     17.4303,
@@ -11468,10 +11467,10 @@
     19.9776,
     20.032,
     20.045,
-    19.9364
+    19.9364,
+    19.9579
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -11590,7 +11589,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     74.5,
@@ -11652,7 +11652,7 @@
     52.0,
     51.2,
     51.2,
-    51.2
+    52.1
    ]
   },
   {
@@ -11669,29 +11669,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 18429.0,
-   "change_1d": 0.016,
-   "change_20d": 0.19,
-   "z": -0.181,
-   "P": 99.735,
-   "M": 42.838,
+   "date": "2026-12-28",
+   "value": 18448.0,
+   "change_1d": 0.103,
+   "change_20d": 0.381,
+   "z": -0.055,
+   "P": 100.0,
+   "M": 47.797,
    "V": 0.132,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 99.735,
-   "stress": 25.742,
+   "level_percentile": 100.0,
+   "stress": 28.344,
    "stress_5d_ago": 36.6,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "18,429",
+   "display": "18,448",
    "weather": "Cloudy",
    "values": [
-    18077.0,
     18048.0,
     18060.0,
     18071.0,
@@ -11810,10 +11809,10 @@
     18380.0,
     18430.0,
     18426.0,
-    18429.0
+    18429.0,
+    18448.0
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -11932,7 +11931,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     60.2,
@@ -11994,7 +11994,7 @@
     30.1,
     25.7,
     25.7,
-    25.7
+    28.3
    ]
   },
   {
@@ -12011,29 +12011,28 @@
    "note": "",
    "role": "core",
    "available": true,
-   "date": "2026-12-24",
-   "value": 1334.75,
-   "change_1d": -0.295,
-   "change_20d": -0.736,
-   "z": -0.352,
-   "P": 10.714,
-   "M": 36.246,
-   "V": 50.661,
-   "C": 44.567,
+   "date": "2026-12-28",
+   "value": 1339.4,
+   "change_1d": 0.348,
+   "change_20d": 0.337,
+   "z": 0.114,
+   "P": 15.608,
+   "M": 54.526,
+   "V": 41.27,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 10.714,
-   "stress": 47.011,
+   "level_percentile": 15.608,
+   "stress": 55.057,
    "stress_5d_ago": 42.079,
    "confidence": 98,
    "freshness": 100,
-   "age_days": 4,
+   "age_days": 0,
    "reliability": 92,
    "completeness": 100,
    "fetch": "live",
-   "display": "1,335",
+   "display": "1,339",
    "weather": "Rain",
    "values": [
-    1504.92,
     1494.09,
     1495.49,
     1492.17,
@@ -12152,10 +12151,10 @@
     1333.26,
     1338.88,
     1338.7,
-    1334.75
+    1334.75,
+    1339.4
    ],
    "value_dates": [
-    "2026-07-10",
     "2026-07-13",
     "2026-07-14",
     "2026-07-15",
@@ -12274,7 +12273,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-28"
    ],
    "stress_series": [
     64.9,
@@ -12336,7 +12336,7 @@
     48.7,
     47.0,
     47.0,
-    47.0
+    55.1
    ]
   },
   {
@@ -12354,17 +12354,17 @@
    "role": "core",
    "available": true,
    "date": "2026-12-28",
-   "value": 48206.02985120293,
-   "change_1d": -2.225,
-   "change_20d": 1.662,
-   "z": 0.351,
+   "value": 48807.00126081763,
+   "change_1d": -1.006,
+   "change_20d": 2.929,
+   "z": 0.455,
    "P": 94.975,
-   "M": 36.276,
-   "V": 88.918,
-   "C": 44.567,
+   "M": 32.465,
+   "V": 88.66,
+   "C": 44.61,
    "N": null,
    "level_percentile": 5.025,
-   "stress": 91.952,
+   "stress": 91.823,
    "stress_5d_ago": 98.793,
    "confidence": 87,
    "freshness": 100,
@@ -12372,7 +12372,7 @@
    "reliability": 85,
    "completeness": 53,
    "fetch": "live",
-   "display": "$48,206",
+   "display": "$48,807",
    "weather": "Hurricane",
    "values": [
     77658.2313,
@@ -12494,7 +12494,7 @@
     49201.9575,
     49860.8834,
     49303.1618,
-    48206.0299
+    48807.0013
    ],
    "value_dates": [
     "2026-08-31",
@@ -12678,7 +12678,7 @@
     97.7,
     97.5,
     92.4,
-    92.0
+    91.8
    ]
   },
   {
@@ -12696,17 +12696,17 @@
    "role": "core",
    "available": true,
    "date": "2026-12-28",
-   "value": 1534.4012235208404,
-   "change_1d": -2.764,
-   "change_20d": 6.299,
-   "z": 0.605,
-   "P": 95.477,
-   "M": 27.265,
-   "V": 61.598,
-   "C": 44.567,
+   "value": 1564.0771126942245,
+   "change_1d": -0.883,
+   "change_20d": 8.355,
+   "z": 0.744,
+   "P": 94.472,
+   "M": 22.857,
+   "V": 59.278,
+   "C": 44.61,
    "N": null,
-   "level_percentile": 4.523,
-   "stress": 78.556,
+   "level_percentile": 5.528,
+   "stress": 76.869,
    "stress_5d_ago": 95.097,
    "confidence": 87,
    "freshness": 100,
@@ -12714,7 +12714,7 @@
    "reliability": 85,
    "completeness": 53,
    "fetch": "live",
-   "display": "$1,534",
+   "display": "$1,564",
    "weather": "Severe Storm",
    "values": [
     2416.2418,
@@ -12836,7 +12836,7 @@
     1560.6416,
     1587.8991,
     1578.0177,
-    1534.4012
+    1564.0771
    ],
    "value_dates": [
     "2026-08-31",
@@ -13020,7 +13020,7 @@
     95.2,
     95.3,
     87.5,
-    78.6
+    76.9
    ]
   },
   {
@@ -13038,14 +13038,14 @@
    "role": "core",
    "available": true,
    "date": "2026-12-27",
-   "value": 2.3355474608956506,
+   "value": 2.33555,
    "change_1d": 0.553,
    "change_20d": 0.165,
    "z": 0.329,
    "P": 78.862,
    "M": 62.893,
    "V": 39.831,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 78.862,
    "stress": 78.862,
@@ -13178,7 +13178,7 @@
     1.8896,
     1.8619,
     1.7824,
-    2.3355
+    2.3356
    ],
    "value_dates": [
     "2026-08-30",
@@ -13380,14 +13380,14 @@
    "role": "core",
    "available": true,
    "date": "2026-12-27",
-   "value": -3.301593465338672,
+   "value": -3.30159,
    "change_1d": -0.001,
    "change_20d": -1.09,
    "z": -2.441,
    "P": 99.187,
    "M": 99.267,
    "V": 99.153,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 0.813,
    "stress": 100.0,
@@ -13722,14 +13722,14 @@
    "role": "core",
    "available": true,
    "date": "2026-12-27",
-   "value": 15.73161485974223,
+   "value": 15.7316,
    "change_1d": 0.632,
    "change_20d": 2.588,
    "z": 2.61,
    "P": 100.0,
    "M": 99.547,
    "V": 73.729,
-   "C": 44.567,
+   "C": 44.61,
    "N": null,
    "level_percentile": 100.0,
    "stress": 100.0,
@@ -14054,72 +14054,72 @@
   {
    "key": "us10y",
    "label": "US 10Y Treasury yield",
-   "value": 5.02,
-   "display": "5.02%",
-   "change": 0.0,
+   "value": 5.04,
+   "display": "5.04%",
+   "change": 0.01,
    "change_unit": "%",
    "direction": "abs",
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "source": "FRED",
    "weather": "Rain"
   },
   {
    "key": "curve10y3m",
    "label": "10Y minus 3M curve",
-   "value": 0.58,
-   "display": "0.58pp",
-   "change": 0.01,
+   "value": 0.54,
+   "display": "0.54pp",
+   "change": -0.04,
    "change_unit": "pp",
    "direction": "down",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "source": "FRED",
    "weather": "Storm Watch"
   },
   {
    "key": "hy_oas",
    "label": "US high-yield spread",
-   "value": 3.55,
-   "display": "3.55%",
-   "change": -0.03,
+   "value": 3.53,
+   "display": "3.53%",
+   "change": -0.02,
    "change_unit": "%",
    "direction": "up",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "FRED",
    "weather": "Hurricane"
   },
   {
    "key": "spx",
    "label": "S&P 500",
-   "value": 7378.44,
-   "display": "7,378",
-   "change": 0.8,
+   "value": 7430.93,
+   "display": "7,431",
+   "change": 0.7,
    "change_unit": "%",
    "direction": "down",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "FRED",
-   "weather": "Severe Storm"
+   "weather": "Storm Watch"
   },
   {
    "key": "vix",
    "label": "VIX volatility index",
-   "value": 15.68,
-   "display": "15.7",
-   "change": -1.67,
+   "value": 14.82,
+   "display": "14.8",
+   "change": -0.86,
    "change_unit": "pts",
    "direction": "up",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "source": "FRED",
    "weather": "Cloudy"
   },
   {
    "key": "usd_broad",
    "label": "Broad US dollar index",
-   "value": 125.8799,
-   "display": "125.9",
-   "change": 0.1,
+   "value": 125.3748,
+   "display": "125.4",
+   "change": -0.3,
    "change_unit": "%",
    "direction": "up",
-   "date": "2026-12-18",
+   "date": "2026-12-24",
    "source": "FRED",
    "weather": "Rain"
   },
@@ -14138,9 +14138,9 @@
   {
    "key": "gold",
    "label": "Gold",
-   "value": 3602.51001,
-   "display": "$3,603",
-   "change": -0.9,
+   "value": 3596.840088,
+   "display": "$3,597",
+   "change": -1.1,
    "change_unit": "%",
    "direction": "up",
    "date": "2026-12-28",
@@ -14150,33 +14150,33 @@
   {
    "key": "usdgbp",
    "label": "USD/GBP",
-   "value": 0.78278,
-   "display": "0.7828",
-   "change": -0.1,
+   "value": 0.78241,
+   "display": "0.7824",
+   "change": -0.0,
    "change_unit": "%",
    "direction": "abs",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "source": "Frankfurter",
    "weather": "Rain"
   },
   {
    "key": "usdinr",
    "label": "USD/INR",
-   "value": 92.89,
-   "display": "92.89",
-   "change": 0.0,
+   "value": 93.5,
+   "display": "93.50",
+   "change": 0.7,
    "change_unit": "%",
    "direction": "up",
-   "date": "2026-12-24",
+   "date": "2026-12-28",
    "source": "Frankfurter",
    "weather": "Storm Watch"
   },
   {
    "key": "btc",
    "label": "Bitcoin",
-   "value": 48206.02985120293,
-   "display": "$48,206",
-   "change": -2.2,
+   "value": 48807.00126081763,
+   "display": "$48,807",
+   "change": -1.0,
    "change_unit": "%",
    "direction": "down",
    "date": "2026-12-28",
@@ -14186,9 +14186,9 @@
   {
    "key": "eth",
    "label": "Ether",
-   "value": 1534.4012235208404,
-   "display": "$1,534",
-   "change": -2.8,
+   "value": 1564.0771126942245,
+   "display": "$1,564",
+   "change": -0.9,
    "change_unit": "%",
    "direction": "down",
    "date": "2026-12-28",
@@ -14200,7 +14200,7 @@
   {
    "severity": "high",
    "category": "credit",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "text": "US CCC & lower spread: stress 97, top 5% of its history since 2023",
    "key": "ccc_oas"
   },
@@ -14220,17 +14220,24 @@
   },
   {
    "severity": "medium",
-   "category": "equities",
-   "date": "2026-12-23",
-   "text": "VIX volatility index -12.61 pts in 20d (2.5σ)",
-   "key": "vix"
-  },
-  {
-   "severity": "medium",
    "category": "news",
    "date": "2026-12-27",
    "text": "Material-conflict event share +2.59 % of events in 20d (2.6σ)",
    "key": "news_conflict"
+  },
+  {
+   "severity": "low",
+   "category": "global",
+   "date": "2026-12-28",
+   "text": "Global: Rain → Cloudy, 39 → 37 in 5d",
+   "key": null
+  },
+  {
+   "severity": "low",
+   "category": "equities",
+   "date": "2026-12-28",
+   "text": "Equities: Storm Watch → Rain, 65 → 54 in 5d",
+   "key": "equities"
   }
  ],
  "history": {
@@ -14752,11 +14759,11 @@
    40.3,
    38.0,
    38.7,
-   39.9,
-   38.7,
-   38.3,
-   38.4,
-   38.5
+   39.6,
+   37.5,
+   36.9,
+   37.0,
+   36.6
   ],
   "classes": {
    "liquidity": [
@@ -15014,12 +15021,12 @@
     66.1,
     63.3,
     62.6,
-    63.5,
-    65.8,
-    65.8,
-    65.8,
-    65.8,
-    65.8
+    63.4,
+    63.9,
+    58.3,
+    57.6,
+    57.6,
+    57.6
    ],
    "bonds": [
     18.2,
@@ -15278,10 +15285,10 @@
     41.9,
     48.6,
     50.4,
-    51.4,
-    51.4,
-    51.4,
-    51.4
+    53.3,
+    56.0,
+    56.0,
+    53.5
    ],
    "credit": [
     21.2,
@@ -15541,9 +15548,9 @@
     63.7,
     64.6,
     63.6,
-    63.6,
-    63.6,
-    63.6
+    63.4,
+    63.4,
+    63.4
    ],
    "equities": [
     27.7,
@@ -15803,9 +15810,9 @@
     64.8,
     63.4,
     57.6,
-    57.3,
-    57.3,
-    57.3
+    54.4,
+    54.4,
+    54.4
    ],
    "fx": [
     33.4,
@@ -16067,7 +16074,7 @@
     45.8,
     46.4,
     46.4,
-    46.4
+    48.7
    ],
    "commodities": [
     32.2,
@@ -16327,9 +16334,9 @@
     60.2,
     66.3,
     63.2,
-    58.4,
-    58.3,
-    58.3
+    57.6,
+    57.5,
+    57.6
    ],
    "crypto": [
     null,
@@ -16591,7 +16598,7 @@
     96.6,
     96.5,
     90.2,
-    85.9
+    85.0
    ],
    "news": [
     null,
@@ -20929,8 +20936,8 @@
    43.5,
    44.9,
    38.0,
-   38.4,
-   38.5
+   37.0,
+   36.6
   ],
   "stlfsi": [
    0.299,
@@ -25096,127 +25103,127 @@
     "unit": "%",
     "driver": "wti",
     "note": "Most linked: 10Y breakeven inflation, Ether, Bitcoin",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -40,
       "classes": {
-       "liquidity": 83.7,
-       "bonds": 64.1,
-       "credit": 67.5,
-       "equities": 69.8,
-       "fx": 68.6,
-       "commodities": 57.6,
+       "liquidity": 80.1,
+       "bonds": 57.9,
+       "credit": 67.3,
+       "equities": 67.4,
+       "fx": 69.6,
+       "commodities": 57.5,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 49.7,
-      "global_stressed": 57.0
+      "global": 47.2,
+      "global_stressed": 54.8
      },
      {
       "shock": -20,
       "classes": {
-       "liquidity": 73.7,
-       "bonds": 51.6,
-       "credit": 65.5,
-       "equities": 63.4,
-       "fx": 56.2,
-       "commodities": 52.9,
+       "liquidity": 68.8,
+       "bonds": 45.8,
+       "credit": 65.1,
+       "equities": 60.5,
+       "fx": 56.9,
+       "commodities": 52.5,
        "crypto": 97.9,
        "news": 92.2
       },
-      "global": 42.3,
-      "global_stressed": 46.0
+      "global": 39.2,
+      "global_stressed": 42.0
      },
      {
       "shock": -10,
       "classes": {
-       "liquidity": 69.1,
-       "bonds": 48.8,
-       "credit": 64.0,
-       "equities": 60.0,
-       "fx": 50.9,
-       "commodities": 53.0,
-       "crypto": 94.4,
+       "liquidity": 62.9,
+       "bonds": 42.3,
+       "credit": 63.9,
+       "equities": 56.6,
+       "fx": 51.4,
+       "commodities": 52.4,
+       "crypto": 94.0,
        "news": 92.2
       },
-      "global": 39.2,
-      "global_stressed": 39.9
+      "global": 35.8,
+      "global_stressed": 36.9
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 10,
       "classes": {
-       "liquidity": 66.2,
-       "bonds": 58.3,
-       "credit": 62.6,
-       "equities": 53.0,
-       "fx": 45.0,
-       "commodities": 62.4,
-       "crypto": 85.0,
+       "liquidity": 57.6,
+       "bonds": 52.8,
+       "credit": 62.4,
+       "equities": 49.9,
+       "fx": 45.2,
+       "commodities": 61.1,
+       "crypto": 84.5,
        "news": 92.2
       },
-      "global": 39.0,
-      "global_stressed": 39.0
+      "global": 35.1,
+      "global_stressed": 36.0
      },
      {
       "shock": 20,
       "classes": {
-       "liquidity": 68.2,
-       "bonds": 68.4,
-       "credit": 62.3,
-       "equities": 50.0,
-       "fx": 44.3,
-       "commodities": 64.2,
-       "crypto": 88.3,
+       "liquidity": 58.5,
+       "bonds": 64.1,
+       "credit": 62.1,
+       "equities": 46.4,
+       "fx": 44.4,
+       "commodities": 63.3,
+       "crypto": 87.4,
        "news": 92.2
       },
-      "global": 40.8,
-      "global_stressed": 41.9
+      "global": 37.3,
+      "global_stressed": 36.5
      },
      {
       "shock": 30,
       "classes": {
-       "liquidity": 71.5,
-       "bonds": 76.8,
-       "credit": 62.7,
-       "equities": 46.3,
-       "fx": 45.1,
-       "commodities": 64.1,
-       "crypto": 89.7,
+       "liquidity": 61.2,
+       "bonds": 73.6,
+       "credit": 62.5,
+       "equities": 42.7,
+       "fx": 45.3,
+       "commodities": 63.7,
+       "crypto": 89.3,
        "news": 92.2
       },
-      "global": 43.1,
-      "global_stressed": 45.6
+      "global": 39.2,
+      "global_stressed": 39.4
      },
      {
       "shock": 50,
       "classes": {
-       "liquidity": 73.7,
-       "bonds": 87.4,
-       "credit": 62.6,
-       "equities": 39.9,
-       "fx": 47.4,
-       "commodities": 66.8,
-       "crypto": 87.5,
+       "liquidity": 61.7,
+       "bonds": 85.8,
+       "credit": 62.4,
+       "equities": 37.4,
+       "fx": 49.7,
+       "commodities": 66.7,
+       "crypto": 86.3,
        "news": 92.2
       },
-      "global": 44.9,
-      "global_stressed": 48.1
+      "global": 41.4,
+      "global_stressed": 42.5
      }
     ]
    },
@@ -25226,127 +25233,127 @@
     "unit": "bp",
     "driver": "us10y",
     "note": "Most linked: USD/JPY, Ether, Bitcoin",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -100,
       "classes": {
-       "liquidity": 64.5,
-       "bonds": 97.7,
-       "credit": 74.6,
-       "equities": 67.2,
-       "fx": 54.6,
-       "commodities": 56.9,
+       "liquidity": 49.3,
+       "bonds": 98.0,
+       "credit": 74.5,
+       "equities": 64.7,
+       "fx": 54.8,
+       "commodities": 56.5,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 52.2,
-      "global_stressed": 59.2
+      "global": 49.4,
+      "global_stressed": 57.4
      },
      {
       "shock": -50,
       "classes": {
-       "liquidity": 63.1,
-       "bonds": 83.5,
-       "credit": 69.5,
-       "equities": 62.0,
-       "fx": 50.3,
-       "commodities": 54.8,
-       "crypto": 96.9,
+       "liquidity": 54.2,
+       "bonds": 86.1,
+       "credit": 69.4,
+       "equities": 59.2,
+       "fx": 50.2,
+       "commodities": 54.2,
+       "crypto": 96.8,
        "news": 92.2
       },
-      "global": 46.8,
-      "global_stressed": 53.3
+      "global": 45.3,
+      "global_stressed": 51.1
      },
      {
       "shock": -25,
       "classes": {
-       "liquidity": 65.2,
-       "bonds": 58.6,
-       "credit": 66.7,
-       "equities": 59.2,
-       "fx": 45.5,
-       "commodities": 54.6,
-       "crypto": 93.7,
+       "liquidity": 56.8,
+       "bonds": 52.9,
+       "credit": 66.6,
+       "equities": 55.9,
+       "fx": 46.3,
+       "commodities": 53.8,
+       "crypto": 93.3,
        "news": 92.2
       },
-      "global": 40.3,
-      "global_stressed": 40.0
+      "global": 37.0,
+      "global_stressed": 36.7
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 25,
       "classes": {
-       "liquidity": 70.3,
-       "bonds": 78.0,
-       "credit": 61.6,
-       "equities": 53.2,
+       "liquidity": 63.9,
+       "bonds": 76.3,
+       "credit": 61.2,
+       "equities": 50.1,
        "fx": 50.7,
-       "commodities": 58.2,
-       "crypto": 85.1,
+       "commodities": 57.2,
+       "crypto": 84.5,
        "news": 92.2
       },
-      "global": 44.3,
-      "global_stressed": 51.4
+      "global": 41.4,
+      "global_stressed": 48.4
      },
      {
       "shock": 50,
       "classes": {
-       "liquidity": 74.9,
-       "bonds": 93.7,
-       "credit": 59.1,
-       "equities": 50.4,
-       "fx": 54.9,
-       "commodities": 60.3,
-       "crypto": 88.3,
+       "liquidity": 69.9,
+       "bonds": 93.3,
+       "credit": 58.8,
+       "equities": 46.9,
+       "fx": 54.6,
+       "commodities": 59.1,
+       "crypto": 87.3,
        "news": 92.2
       },
-      "global": 47.6,
-      "global_stressed": 56.5
+      "global": 45.8,
+      "global_stressed": 55.7
      },
      {
       "shock": 100,
       "classes": {
-       "liquidity": 80.2,
+       "liquidity": 77.1,
        "bonds": 99.0,
-       "credit": 56.0,
-       "equities": 44.0,
-       "fx": 59.1,
-       "commodities": 62.9,
-       "crypto": 91.2,
+       "credit": 55.7,
+       "equities": 41.6,
+       "fx": 58.6,
+       "commodities": 62.0,
+       "crypto": 90.3,
        "news": 92.2
       },
-      "global": 48.6,
-      "global_stressed": 59.7
+      "global": 47.3,
+      "global_stressed": 59.5
      },
      {
       "shock": 150,
       "classes": {
-       "liquidity": 84.9,
+       "liquidity": 83.5,
        "bonds": 99.7,
-       "credit": 52.8,
-       "equities": 40.7,
-       "fx": 62.6,
-       "commodities": 63.6,
-       "crypto": 84.9,
+       "credit": 52.5,
+       "equities": 39.5,
+       "fx": 62.1,
+       "commodities": 63.3,
+       "crypto": 83.5,
        "news": 92.2
       },
-      "global": 48.7,
-      "global_stressed": 61.4
+      "global": 48.1,
+      "global_stressed": 62.0
      }
     ]
    },
@@ -25356,112 +25363,112 @@
     "unit": "%",
     "driver": "usd_broad",
     "note": "Most linked: USD/EUR, USD/KRW, USD/MXN",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -6,
       "classes": {
-       "liquidity": 51.3,
-       "bonds": 60.7,
-       "credit": 56.8,
+       "liquidity": 38.0,
+       "bonds": 53.7,
+       "credit": 56.4,
        "equities": 31.6,
-       "fx": 61.4,
-       "commodities": 75.4,
-       "crypto": 88.2,
+       "fx": 61.2,
+       "commodities": 75.1,
+       "crypto": 86.8,
        "news": 92.2
       },
-      "global": 32.5,
-      "global_stressed": 35.3
+      "global": 27.4,
+      "global_stressed": 37.4
      },
      {
       "shock": -3,
       "classes": {
-       "liquidity": 62.8,
-       "bonds": 58.8,
-       "credit": 59.9,
-       "equities": 39.3,
-       "fx": 50.0,
-       "commodities": 71.9,
-       "crypto": 84.9,
+       "liquidity": 50.3,
+       "bonds": 52.2,
+       "credit": 59.6,
+       "equities": 36.4,
+       "fx": 53.3,
+       "commodities": 70.8,
+       "crypto": 84.2,
        "news": 92.2
       },
-      "global": 36.1,
-      "global_stressed": 34.8
+      "global": 30.9,
+      "global_stressed": 34.1
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 2,
       "classes": {
-       "liquidity": 84.3,
-       "bonds": 57.8,
-       "credit": 66.7,
-       "equities": 66.8,
-       "fx": 76.7,
-       "commodities": 58.8,
-       "crypto": 90.8,
+       "liquidity": 79.9,
+       "bonds": 52.1,
+       "credit": 66.6,
+       "equities": 64.2,
+       "fx": 77.3,
+       "commodities": 58.3,
+       "crypto": 90.3,
        "news": 92.2
       },
-      "global": 48.5,
-      "global_stressed": 58.4
+      "global": 46.0,
+      "global_stressed": 56.1
      },
      {
       "shock": 4,
       "classes": {
-       "liquidity": 87.3,
-       "bonds": 68.0,
-       "credit": 70.1,
-       "equities": 76.9,
-       "fx": 92.2,
-       "commodities": 61.6,
-       "crypto": 94.6,
+       "liquidity": 84.3,
+       "bonds": 62.9,
+       "credit": 69.9,
+       "equities": 74.9,
+       "fx": 92.6,
+       "commodities": 61.1,
+       "crypto": 94.5,
        "news": 92.2
       },
-      "global": 53.7,
-      "global_stressed": 75.9
+      "global": 52.7,
+      "global_stressed": 74.8
      },
      {
       "shock": 6,
       "classes": {
-       "liquidity": 88.4,
-       "bonds": 73.1,
-       "credit": 73.0,
-       "equities": 84.4,
-       "fx": 97.0,
-       "commodities": 62.0,
-       "crypto": 98.6,
+       "liquidity": 86.5,
+       "bonds": 68.5,
+       "credit": 72.9,
+       "equities": 83.0,
+       "fx": 97.1,
+       "commodities": 61.7,
+       "crypto": 98.5,
        "news": 92.2
       },
-      "global": 56.5,
-      "global_stressed": 80.3
+      "global": 55.4,
+      "global_stressed": 79.7
      },
      {
       "shock": 10,
       "classes": {
-       "liquidity": 89.4,
-       "bonds": 80.2,
+       "liquidity": 88.1,
+       "bonds": 77.1,
        "credit": 77.3,
-       "equities": 91.9,
-       "fx": 99.4,
-       "commodities": 62.5,
+       "equities": 91.4,
+       "fx": 99.5,
+       "commodities": 62.4,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 60.0,
-      "global_stressed": 83.6
+      "global": 59.2,
+      "global_stressed": 83.7
      }
     ]
    },
@@ -25471,112 +25478,112 @@
     "unit": "pts",
     "driver": "vix",
     "note": "Most linked: US high-yield spread, US investment-grade spread, US CCC & lower spread",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -10,
       "classes": {
-       "liquidity": 70.2,
-       "bonds": 67.7,
-       "credit": 51.9,
+       "liquidity": 57.8,
+       "bonds": 63.0,
+       "credit": 51.2,
        "equities": 34.1,
-       "fx": 46.0,
-       "commodities": 53.8,
-       "crypto": 85.3,
+       "fx": 46.6,
+       "commodities": 53.1,
+       "crypto": 84.3,
        "news": 92.2
       },
-      "global": 35.1,
-      "global_stressed": 39.5
+      "global": 30.9,
+      "global_stressed": 36.9
      },
      {
       "shock": -5,
       "classes": {
-       "liquidity": 66.2,
-       "bonds": 58.8,
-       "credit": 58.2,
-       "equities": 40.1,
-       "fx": 44.0,
-       "commodities": 54.4,
-       "crypto": 86.0,
+       "liquidity": 56.3,
+       "bonds": 53.5,
+       "credit": 57.9,
+       "equities": 37.8,
+       "fx": 44.7,
+       "commodities": 53.2,
+       "crypto": 85.2,
        "news": 92.2
       },
-      "global": 34.7,
-      "global_stressed": 38.7
+      "global": 30.5,
+      "global_stressed": 36.1
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 5,
       "classes": {
-       "liquidity": 71.6,
-       "bonds": 50.5,
+       "liquidity": 66.9,
+       "bonds": 44.0,
        "credit": 68.3,
-       "equities": 71.8,
-       "fx": 53.9,
-       "commodities": 56.6,
-       "crypto": 89.5,
+       "equities": 69.7,
+       "fx": 54.1,
+       "commodities": 56.0,
+       "crypto": 88.5,
        "news": 92.2
       },
-      "global": 44.3,
-      "global_stressed": 50.5
+      "global": 41.2,
+      "global_stressed": 46.7
      },
      {
       "shock": 10,
       "classes": {
-       "liquidity": 79.9,
-       "bonds": 54.5,
+       "liquidity": 77.0,
+       "bonds": 47.0,
        "credit": 72.6,
-       "equities": 83.6,
-       "fx": 63.2,
-       "commodities": 57.2,
-       "crypto": 92.6,
+       "equities": 82.3,
+       "fx": 63.7,
+       "commodities": 56.8,
+       "crypto": 92.1,
        "news": 92.2
       },
-      "global": 50.6,
-      "global_stressed": 59.8
+      "global": 48.4,
+      "global_stressed": 57.4
      },
      {
       "shock": 20,
       "classes": {
-       "liquidity": 87.0,
-       "bonds": 54.6,
-       "credit": 77.9,
-       "equities": 93.2,
-       "fx": 76.4,
-       "commodities": 59.9,
-       "crypto": 96.1,
+       "liquidity": 84.0,
+       "bonds": 50.2,
+       "credit": 77.8,
+       "equities": 92.9,
+       "fx": 76.8,
+       "commodities": 59.8,
+       "crypto": 96.0,
        "news": 92.2
       },
-      "global": 54.5,
-      "global_stressed": 75.0
+      "global": 53.5,
+      "global_stressed": 76.1
      },
      {
       "shock": 30,
       "classes": {
-       "liquidity": 93.7,
-       "bonds": 63.6,
+       "liquidity": 92.4,
+       "bonds": 67.3,
        "credit": 81.5,
-       "equities": 96.4,
-       "fx": 85.9,
+       "equities": 96.3,
+       "fx": 85.3,
        "commodities": 61.2,
-       "crypto": 97.8,
+       "crypto": 97.4,
        "news": 92.2
       },
-      "global": 58.5,
-      "global_stressed": 81.4
+      "global": 58.8,
+      "global_stressed": 82.1
      }
     ]
    },
@@ -25586,112 +25593,112 @@
     "unit": "bp",
     "driver": "baa10y",
     "note": "Most linked: S&P 500, 10Y breakeven inflation, Nasdaq Composite",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -50,
       "classes": {
-       "liquidity": 69.9,
-       "bonds": 86.4,
-       "credit": 55.0,
+       "liquidity": 52.6,
+       "bonds": 84.7,
+       "credit": 54.6,
        "equities": 34.1,
-       "fx": 49.9,
-       "commodities": 55.9,
-       "crypto": 85.4,
+       "fx": 50.3,
+       "commodities": 55.4,
+       "crypto": 84.2,
        "news": 92.2
       },
-      "global": 40.0,
-      "global_stressed": 40.9
+      "global": 36.3,
+      "global_stressed": 36.3
      },
      {
       "shock": -25,
       "classes": {
-       "liquidity": 67.7,
-       "bonds": 71.0,
-       "credit": 58.4,
-       "equities": 43.4,
-       "fx": 44.6,
-       "commodities": 55.4,
-       "crypto": 86.1,
+       "liquidity": 56.7,
+       "bonds": 67.4,
+       "credit": 58.1,
+       "equities": 40.1,
+       "fx": 45.1,
+       "commodities": 54.5,
+       "crypto": 85.3,
        "news": 92.2
       },
-      "global": 38.7,
-      "global_stressed": 38.6
+      "global": 34.6,
+      "global_stressed": 35.6
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 25,
       "classes": {
-       "liquidity": 73.9,
-       "bonds": 49.7,
+       "liquidity": 70.3,
+       "bonds": 43.1,
        "credit": 71.3,
-       "equities": 68.7,
-       "fx": 57.0,
-       "commodities": 55.7,
-       "crypto": 88.6,
+       "equities": 66.1,
+       "fx": 57.4,
+       "commodities": 55.2,
+       "crypto": 87.8,
        "news": 92.2
       },
-      "global": 44.7,
-      "global_stressed": 50.6
+      "global": 41.8,
+      "global_stressed": 46.9
      },
      {
       "shock": 50,
       "classes": {
-       "liquidity": 79.0,
-       "bonds": 60.9,
-       "credit": 77.0,
-       "equities": 79.4,
-       "fx": 69.4,
-       "commodities": 56.5,
-       "crypto": 90.9,
+       "liquidity": 76.9,
+       "bonds": 65.9,
+       "credit": 76.9,
+       "equities": 77.7,
+       "fx": 70.2,
+       "commodities": 56.2,
+       "crypto": 90.5,
        "news": 92.2
       },
-      "global": 51.9,
-      "global_stressed": 62.3
+      "global": 52.1,
+      "global_stressed": 64.8
      },
      {
       "shock": 100,
       "classes": {
-       "liquidity": 94.9,
-       "bonds": 91.2,
-       "credit": 86.8,
-       "equities": 90.7,
-       "fx": 84.7,
-       "commodities": 56.2,
+       "liquidity": 93.6,
+       "bonds": 92.5,
+       "credit": 86.7,
+       "equities": 90.2,
+       "fx": 84.1,
+       "commodities": 56.0,
        "crypto": 94.6,
        "news": 92.2
       },
-      "global": 64.8,
+      "global": 64.5,
       "global_stressed": 83.8
      },
      {
       "shock": 200,
       "classes": {
-       "liquidity": 98.8,
-       "bonds": 99.5,
+       "liquidity": 98.2,
+       "bonds": 99.6,
        "credit": 98.6,
-       "equities": 97.0,
-       "fx": 95.6,
+       "equities": 96.9,
+       "fx": 95.5,
        "commodities": 56.9,
        "crypto": 99.2,
        "news": 92.2
       },
-      "global": 74.5,
-      "global_stressed": 86.8
+      "global": 74.3,
+      "global_stressed": 86.7
      }
     ]
    },
@@ -25701,112 +25708,112 @@
     "unit": "%",
     "driver": "nasdaq",
     "note": "Most linked: US investment-grade spread, US high-yield spread, US CCC & lower spread",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -30,
       "classes": {
-       "liquidity": 91.1,
-       "bonds": 71.4,
+       "liquidity": 89.0,
+       "bonds": 74.8,
        "credit": 84.5,
-       "equities": 97.2,
-       "fx": 90.8,
-       "commodities": 62.9,
+       "equities": 97.1,
+       "fx": 90.3,
+       "commodities": 62.8,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 60.8,
-      "global_stressed": 83.0
+      "global": 61.1,
+      "global_stressed": 83.7
      },
      {
       "shock": -20,
       "classes": {
-       "liquidity": 85.3,
-       "bonds": 57.9,
+       "liquidity": 83.9,
+       "bonds": 58.2,
        "credit": 80.0,
-       "equities": 94.7,
-       "fx": 82.8,
-       "commodities": 63.3,
+       "equities": 94.3,
+       "fx": 82.9,
+       "commodities": 63.2,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 55.9,
-      "global_stressed": 78.3
+      "global": 55.7,
+      "global_stressed": 79.6
      },
      {
       "shock": -10,
       "classes": {
-       "liquidity": 83.4,
-       "bonds": 56.2,
-       "credit": 75.0,
-       "equities": 85.5,
-       "fx": 70.4,
-       "commodities": 60.0,
-       "crypto": 99.1,
+       "liquidity": 79.7,
+       "bonds": 48.9,
+       "credit": 74.9,
+       "equities": 84.3,
+       "fx": 70.9,
+       "commodities": 59.6,
+       "crypto": 98.9,
        "news": 92.2
       },
-      "global": 52.7,
-      "global_stressed": 69.4
+      "global": 50.9,
+      "global_stressed": 65.4
      },
      {
       "shock": -5,
       "classes": {
-       "liquidity": 74.1,
-       "bonds": 52.6,
-       "credit": 71.1,
-       "equities": 75.0,
-       "fx": 58.8,
-       "commodities": 56.8,
-       "crypto": 94.6,
+       "liquidity": 69.3,
+       "bonds": 45.7,
+       "credit": 71.0,
+       "equities": 73.1,
+       "fx": 59.1,
+       "commodities": 56.2,
+       "crypto": 94.3,
        "news": 92.2
       },
-      "global": 46.7,
-      "global_stressed": 55.1
+      "global": 44.2,
+      "global_stressed": 53.1
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 5,
       "classes": {
-       "liquidity": 66.9,
-       "bonds": 58.5,
-       "credit": 56.9,
-       "equities": 43.4,
-       "fx": 43.7,
-       "commodities": 56.4,
-       "crypto": 85.4,
+       "liquidity": 57.9,
+       "bonds": 53.1,
+       "credit": 56.6,
+       "equities": 39.7,
+       "fx": 44.4,
+       "commodities": 55.1,
+       "crypto": 84.2,
        "news": 92.2
       },
-      "global": 35.4,
-      "global_stressed": 39.1
+      "global": 31.0,
+      "global_stressed": 37.2
      },
      {
       "shock": 10,
       "classes": {
-       "liquidity": 72.2,
-       "bonds": 69.7,
-       "credit": 48.2,
+       "liquidity": 61.6,
+       "bonds": 65.1,
+       "credit": 47.2,
        "equities": 31.6,
-       "fx": 44.9,
-       "commodities": 58.6,
-       "crypto": 87.0,
+       "fx": 46.6,
+       "commodities": 57.6,
+       "crypto": 86.1,
        "news": 92.2
       },
-      "global": 35.1,
-      "global_stressed": 41.8
+      "global": 31.2,
+      "global_stressed": 39.6
      }
     ]
    },
@@ -25816,97 +25823,97 @@
     "unit": "%",
     "driver": "btc",
     "note": "Most linked: 10Y breakeven inflation, 10Y minus 3M curve, Nasdaq Composite · side gauge, outside the index",
-    "base_global": 38.5,
+    "base_global": 36.6,
     "steps": [
      {
       "shock": -50,
       "classes": {
-       "liquidity": 80.4,
-       "bonds": 66.0,
-       "credit": 69.1,
-       "equities": 72.4,
-       "fx": 65.9,
-       "commodities": 46.6,
+       "liquidity": 75.6,
+       "bonds": 64.5,
+       "credit": 69.0,
+       "equities": 69.9,
+       "fx": 67.0,
+       "commodities": 45.8,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 49.6,
-      "global_stressed": 47.8
+      "global": 47.8,
+      "global_stressed": 46.2
      },
      {
       "shock": -30,
       "classes": {
-       "liquidity": 72.6,
-       "bonds": 54.8,
-       "credit": 66.9,
-       "equities": 65.4,
-       "fx": 55.3,
-       "commodities": 47.9,
+       "liquidity": 67.0,
+       "bonds": 49.5,
+       "credit": 66.8,
+       "equities": 62.5,
+       "fx": 57.3,
+       "commodities": 46.7,
        "crypto": 100.0,
        "news": 92.2
       },
-      "global": 43.2,
-      "global_stressed": 42.8
+      "global": 40.0,
+      "global_stressed": 39.4
      },
      {
       "shock": -15,
       "classes": {
-       "liquidity": 68.1,
-       "bonds": 47.0,
-       "credit": 65.1,
-       "equities": 60.0,
-       "fx": 49.3,
-       "commodities": 50.4,
-       "crypto": 97.3,
+       "liquidity": 61.3,
+       "bonds": 40.6,
+       "credit": 64.9,
+       "equities": 56.7,
+       "fx": 50.8,
+       "commodities": 49.4,
+       "crypto": 97.2,
        "news": 92.2
       },
-      "global": 38.7,
-      "global_stressed": 38.7
+      "global": 35.1,
+      "global_stressed": 38.0
      },
      {
       "shock": 0,
       "classes": {
-       "liquidity": 65.8,
-       "bonds": 51.4,
-       "credit": 63.6,
-       "equities": 57.3,
-       "fx": 46.4,
-       "commodities": 58.3,
-       "crypto": 85.9,
+       "liquidity": 57.6,
+       "bonds": 53.5,
+       "credit": 63.4,
+       "equities": 54.4,
+       "fx": 48.7,
+       "commodities": 57.6,
+       "crypto": 85.0,
        "news": 92.2
       },
-      "global": 38.5,
-      "global_stressed": 38.5
+      "global": 36.6,
+      "global_stressed": 36.6
      },
      {
       "shock": 15,
       "classes": {
-       "liquidity": 65.7,
-       "bonds": 66.5,
-       "credit": 61.1,
-       "equities": 51.3,
-       "fx": 46.4,
-       "commodities": 68.8,
-       "crypto": 90.3,
+       "liquidity": 57.5,
+       "bonds": 62.3,
+       "credit": 60.9,
+       "equities": 48.1,
+       "fx": 45.4,
+       "commodities": 68.1,
+       "crypto": 89.9,
        "news": 92.2
       },
-      "global": 40.3,
-      "global_stressed": 39.9
+      "global": 37.3,
+      "global_stressed": 37.3
      },
      {
       "shock": 30,
       "classes": {
-       "liquidity": 68.1,
-       "bonds": 79.7,
-       "credit": 58.2,
-       "equities": 46.4,
-       "fx": 47.3,
-       "commodities": 77.2,
-       "crypto": 85.8,
+       "liquidity": 58.3,
+       "bonds": 77.0,
+       "credit": 58.0,
+       "equities": 41.7,
+       "fx": 45.7,
+       "commodities": 76.7,
+       "crypto": 83.8,
        "news": 92.2
       },
-      "global": 43.4,
-      "global_stressed": 43.1
+      "global": 39.4,
+      "global_stressed": 39.1
      }
     ]
    }
@@ -25918,15 +25925,15 @@
     "start": "2008-09-12",
     "end": "2008-10-27",
     "global_then": 96.8,
-    "global_if_today": 93.1,
+    "global_if_today": 91.5,
     "classes": {
      "liquidity": 99.0,
-     "bonds": 81.6,
-     "credit": 91.3,
-     "equities": 91.2,
+     "bonds": 79.2,
+     "credit": 91.0,
+     "equities": 90.7,
      "fx": 96.3,
      "commodities": 57.3,
-     "crypto": 85.9,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 24
@@ -25937,15 +25944,15 @@
     "start": "2011-07-22",
     "end": "2011-08-19",
     "global_then": 50.9,
-    "global_if_today": 61.9,
+    "global_if_today": 60.2,
     "classes": {
-     "liquidity": 76.5,
-     "bonds": 77.9,
-     "credit": 71.2,
-     "equities": 89.1,
-     "fx": 66.0,
-     "commodities": 57.5,
-     "crypto": 85.9,
+     "liquidity": 71.5,
+     "bonds": 80.6,
+     "credit": 70.9,
+     "equities": 88.5,
+     "fx": 64.0,
+     "commodities": 57.4,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 24
@@ -25956,15 +25963,15 @@
     "start": "2015-08-10",
     "end": "2015-08-24",
     "global_then": 32.4,
-    "global_if_today": 35.9,
+    "global_if_today": 33.3,
     "classes": {
-     "liquidity": 71.7,
-     "bonds": 66.9,
-     "credit": 68.1,
-     "equities": 88.2,
-     "fx": 83.8,
-     "commodities": 54.3,
-     "crypto": 85.9,
+     "liquidity": 66.4,
+     "bonds": 60.1,
+     "credit": 67.9,
+     "equities": 87.6,
+     "fx": 82.6,
+     "commodities": 53.8,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 24
@@ -25977,13 +25984,13 @@
     "global_then": 90.7,
     "global_if_today": 88.8,
     "classes": {
-     "liquidity": 99.9,
+     "liquidity": 99.8,
      "bonds": 99.7,
-     "credit": 91.4,
+     "credit": 91.1,
      "equities": 98.1,
      "fx": 82.6,
-     "commodities": 57.7,
-     "crypto": 85.9,
+     "commodities": 57.8,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 25
@@ -25994,15 +26001,15 @@
     "start": "2022-08-15",
     "end": "2022-10-12",
     "global_then": 78.9,
-    "global_if_today": 78.5,
+    "global_if_today": 77.7,
     "classes": {
-     "liquidity": 91.5,
+     "liquidity": 85.0,
      "bonds": 94.7,
-     "credit": 63.7,
-     "equities": 93.0,
-     "fx": 92.6,
-     "commodities": 56.3,
-     "crypto": 85.9,
+     "credit": 63.4,
+     "equities": 92.4,
+     "fx": 91.8,
+     "commodities": 55.8,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 25
@@ -26013,15 +26020,15 @@
     "start": "2023-03-08",
     "end": "2023-03-17",
     "global_then": 58.3,
-    "global_if_today": 53.0,
+    "global_if_today": 49.7,
     "classes": {
-     "liquidity": 66.9,
-     "bonds": 96.4,
-     "credit": 71.9,
-     "equities": 72.7,
-     "fx": 54.6,
-     "commodities": 56.5,
-     "crypto": 85.9,
+     "liquidity": 52.9,
+     "bonds": 96.5,
+     "credit": 71.7,
+     "equities": 70.6,
+     "fx": 54.8,
+     "commodities": 56.4,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 25
@@ -26032,15 +26039,15 @@
     "start": "2024-07-31",
     "end": "2024-08-05",
     "global_then": 49.4,
-    "global_if_today": 60.5,
+    "global_if_today": 57.5,
     "classes": {
-     "liquidity": 59.5,
-     "bonds": 80.8,
+     "liquidity": 45.4,
+     "bonds": 82.8,
      "credit": 74.6,
-     "equities": 90.9,
-     "fx": 58.3,
-     "commodities": 57.3,
-     "crypto": 85.9,
+     "equities": 90.6,
+     "fx": 58.1,
+     "commodities": 56.9,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 28
@@ -26051,15 +26058,15 @@
     "start": "2025-04-02",
     "end": "2025-04-08",
     "global_then": 38.8,
-    "global_if_today": 42.2,
+    "global_if_today": 40.7,
     "classes": {
-     "liquidity": 68.3,
+     "liquidity": 61.2,
      "bonds": 52.8,
      "credit": 77.3,
-     "equities": 94.7,
-     "fx": 59.8,
+     "equities": 94.5,
+     "fx": 58.8,
      "commodities": 56.5,
-     "crypto": 85.9,
+     "crypto": 85.0,
      "news": 92.2
     },
     "markets": 28
@@ -26068,7 +26075,7 @@
   "method": "Conditional expectation through the covariance of 20-day moves (normal and stressed periods); episodes replay each market's move between the dates on today's levels"
  },
  "event_risk": {
-  "generated_at": "2026-12-28T08:50:54+00:00",
+  "generated_at": "2026-12-28T23:31:11+00:00",
   "source": "Official central-bank calendars",
   "reviewed_on": "2026-11-25",
   "calendar_sources": {
